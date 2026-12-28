@@ -8,7 +8,7 @@
  * @prop --zwe-accordion-duration: Length of the open and close animation.
  */
 
-@use "../../../theme/tokens";
+@use "@theme/tokens";
 
 $padding-inline: var(--zwe-accordion-padding-inline, tokens.space(3));
 $duration: var(--zwe-accordion-duration, tokens.$duration);

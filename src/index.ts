@@ -1,3 +1,4 @@
+// Stencil copies this file into the package without resolving aliases, so it uses ./ paths.
 export type { Components, JSX } from './components';
 export type {
   HeadingLevel,

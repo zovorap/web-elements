@@ -8,6 +8,7 @@
     "custom-elements",
     "stencil",
     "accordion",
+    "button",
     "icons",
     "accessible",
     "ui"
@@ -53,15 +54,15 @@
   },
   "scripts": {
     "build": "stencil build --prod",
-    "test": "npm run build && vitest run",
+    "test": "vitest run",
     "start": "npm run build && node scripts/start.mjs",
-    "demo": "npm run build && vite demo",
-    "demo:build": "npm run build && vite build demo",
+    "demo": "npm run build && vite",
+    "demo:build": "npm run build && vite build",
     "demo:single": "npm run demo:build && node scripts/inline-demo.mjs",
     "format": "biome lint --write --only=style/useBlockStatements && biome format --write",
     "lint": "biome check",
     "lint:fix": "biome check --fix",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm run build && npm test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

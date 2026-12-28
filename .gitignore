@@ -6,3 +6,4 @@ www/
 demo/generated/
 demo-dist/
 *.tgz
+.vitest/

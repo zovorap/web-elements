@@ -2,8 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 // Prints elements in snapshots as HTML, with their shadow DOM.
 import '@stencil/vitest';
-import '../../../../dist/components/zwe-accordion.js';
-import '../../../../dist/components/zwe-accordion-item.js';
+import '@components/accordion/accordion';
+import '@components/accordion/accordion-item/accordion-item';
+import '@components/icon/icon';
 
 type Item = HTMLZweAccordionItemElement;
 

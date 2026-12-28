@@ -1,10 +1,11 @@
 // Serves the demo and rebuilds the elements on every change, so the page always shows the latest source.
 import { spawn } from 'node:child_process';
-import { basename, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, resolve, sep } from 'node:path';
 import { createServer } from 'vite';
 
-const path = to => fileURLToPath(new URL(to, import.meta.url));
+// npm runs this from the package folder.
+const source = resolve('src');
+const stencil = resolve('node_modules/@stencil/core/bin/stencil');
 
 // The build writes these into src itself, and tests don't affect the page.
 const ignored = file =>
@@ -24,10 +25,8 @@ function build() {
   }
 
   building = true;
-  const stencil = path('../node_modules/@stencil/core/bin/stencil');
 
   spawn(process.execPath, [stencil, 'build', '--prod'], {
-    cwd: path('..'),
     stdio: 'inherit',
   }).on('exit', () => {
     building = false;
@@ -40,16 +39,16 @@ function build() {
 }
 
 // Vite reloads the page by itself when a built file that the demo imports changes.
-const server = await createServer({ root: path('../demo') });
+const server = await createServer();
 await server.listen();
 server.printUrls();
 
 let timer;
-server.watcher.add(path('../src'));
+server.watcher.add(source);
 
 server.watcher.on('all', (_event, file) => {
   // Editors can save several files at once, so wait a moment before building.
-  if (relative(path('../src'), file).startsWith('..') || ignored(file)) {
+  if (!resolve(file).startsWith(source + sep) || ignored(file)) {
     return;
   }
 

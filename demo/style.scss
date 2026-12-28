@@ -316,6 +316,13 @@ button.plain {
   }
 }
 
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .columns {
   display: grid;
   gap: 40px;

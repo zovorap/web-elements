@@ -1,0 +1,175 @@
+// Button styles for the page's own tags, such as <button> and <a>. This is CSS only, not an element.
+//
+// The demo page reads the @class lines below.
+//
+// @class zwe-button: Styles the tag as a button. Always add one of the five looks below.
+// @class --primary: Filled. For the main action of a page or a dialog.
+// @class --secondary: Outlined. For an action next to the main one.
+// @class --tertiary: Soft background. For actions that should stay in the background.
+// @class --text: Only the label. For the least important actions, such as Cancel.
+// @class --danger: Filled in a warning color. For actions that delete or can't be undone.
+// @class --small: Makes any of them smaller.
+// @class --disabled: Looks disabled and ignores the mouse. The `disabled` attribute does the same.
+//
+// Every rule except the focus ring counts as a single class, thanks to :where(). So it wins over
+// a page's rules for plain tags, and one class of the page is enough to change it.
+
+@use "@theme/tokens";
+
+// Without a theme, these colors keep a filled button readable on any page.
+$color-focus: var(--zwe-color-accent, CanvasText);
+$color-filled: var(--zwe-color-accent, CanvasText);
+$color-danger: var(--zwe-color-danger, #b3261e);
+
+// Mixes in the text color of the theme, so a color stands out more on a light and on a dark page.
+@function stronger($color, $keep, $fallback) {
+  @return color-mix(in srgb, $color $keep, var(--zwe-color-text, $fallback));
+}
+
+@function tint($amount) {
+  @return color-mix(in srgb, currentColor $amount, transparent);
+}
+
+@mixin hovered {
+  // Touch screens keep the last tapped button hovered, so they only get the pressed state.
+  @media (hover: hover) {
+    &:where(:hover:not(:disabled, [disabled], .--disabled)) {
+      @content;
+    }
+  }
+}
+
+@mixin pressed {
+  &:where(:active:not(:disabled, [disabled], .--disabled)) {
+    // Shows at once, because a click is shorter than the animation. It fades out on release.
+    transition-duration: 0s;
+    box-shadow: none;
+
+    @content;
+  }
+}
+
+@mixin raised {
+  @include hovered {
+    box-shadow:
+      0 1px 3px tokens.$color-shadow,
+      0 5px 12px tokens.$color-shadow;
+  }
+}
+
+@mixin filled($background, $label) {
+  color: $label;
+  background-color: $background;
+
+  @include raised;
+
+  @include pressed {
+    background-color: stronger($background, 75%, gray);
+  }
+}
+
+// The hover state goes in the block, so that the pressed state comes after it and wins.
+@mixin unfilled($label, $background, $active) {
+  color: $label;
+  background-color: $background;
+
+  @content;
+
+  @include pressed {
+    color: stronger($label, 75%, currentColor);
+    background-color: tint($active);
+  }
+}
+
+.zwe-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  // The icon's negative margin takes one unit of this back.
+  gap: tokens.space(3);
+  margin: 0;
+  padding: calc(#{tokens.space(3)} - 1px) calc(#{tokens.space(4)} - 1px);
+  // Transparent borders become visible in high contrast mode, where backgrounds disappear.
+  border: 1px solid transparent;
+  border-radius: var(--zwe-radius, 0.25rem);
+  font: inherit;
+  font-family: tokens.$font-family;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: tokens.$duration;
+
+  &:where(.--primary) {
+    @include filled($color-filled, var(--zwe-color-background, Canvas));
+  }
+
+  &:where(.--secondary) {
+    @include unfilled(tokens.$color-accent, transparent, 16%) {
+      @include raised;
+    }
+
+    border-color: currentColor;
+  }
+
+  &:where(.--tertiary) {
+    @include unfilled(currentColor, tokens.$color-hover, 22%) {
+      @include raised;
+    }
+  }
+
+  &:where(.--text) {
+    @include unfilled(tokens.$color-accent, transparent, 16%) {
+      // There is no surface to raise, so hovering shows one instead.
+      @include hovered {
+        background-color: tokens.$color-hover;
+      }
+    }
+  }
+
+  &:where(.--danger) {
+    @include filled($color-danger, var(--zwe-color-background, #fff));
+  }
+
+  &:where(.--small) {
+    padding: calc(#{tokens.space(1.5)} - 1px) calc(#{tokens.space(2.5)} - 1px);
+    font-size: 0.875em;
+  }
+
+  &:where(:disabled, [disabled], .--disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Browsers only block clicks on real form controls, so a link needs this.
+  &:where([disabled], .--disabled):where(:not(:disabled)) {
+    pointer-events: none;
+  }
+
+  &:where([hidden]) {
+    display: none;
+  }
+
+  // Stronger than one class, because many pages have their own :focus-visible rule.
+  &:focus-visible {
+    outline: 2px solid $color-focus;
+    outline-offset: 2px;
+  }
+}
+
+// CSS can't tell whether there is text next to an icon. The margin moves the icon closer to the
+// edge, which suits a label beside it and makes a button with only an icon exactly square.
+:where(.zwe-button) > zwe-icon {
+  margin-inline: calc(#{tokens.space(1)} * -1);
+  font-size: 1.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zwe-button {
+    transition: none;
+  }
+}

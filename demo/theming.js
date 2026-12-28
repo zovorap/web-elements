@@ -1,4 +1,4 @@
-import tokens from '../src/theme/tokens.scss?raw';
+import tokens from '@theme/tokens.scss?raw';
 
 const accordion = `
   <zwe-accordion>

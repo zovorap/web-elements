@@ -11,6 +11,12 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "skipLibCheck": true,
+    "paths": {
+      "@components/*": ["./src/components/*"],
+      "@demo/*": ["./demo/*"],
+      "@styles/*": ["./src/assets/styles/*"],
+      "@theme/*": ["./src/assets/styles/theme/*"]
+    },
     "strict": true,
     "target": "es2022"
   },

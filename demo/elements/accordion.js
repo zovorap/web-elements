@@ -1,5 +1,5 @@
-import '../../dist/components/zwe-accordion.js';
-import '../../dist/components/zwe-accordion-item.js';
+import '@zovorap/web-elements/components/zwe-accordion.js';
+import '@zovorap/web-elements/components/zwe-accordion-item.js';
 
 export default {
   id: 'accordion',

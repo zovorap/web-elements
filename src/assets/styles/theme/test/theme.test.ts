@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import '../../../dist/web-elements/web-elements.css';
-import '../../../dist/components/zwe-accordion.js';
-import '../../../dist/components/zwe-accordion-item.js';
+import '@styles/styles.scss';
+import '@components/accordion/accordion';
+import '@components/accordion/accordion-item/accordion-item';
+import '@components/icon/icon';
 
 const root = document.createElement('main');
 root.style.fontFamily = 'sans-serif';

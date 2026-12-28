@@ -1,5 +1,5 @@
-import '../../dist/components/zwe-icon.js';
-import docs from '../generated/docs.json';
+import '@zovorap/web-elements/components/zwe-icon.js';
+import docs from '@demo/generated/docs.json';
 
 const names = docs.components
   .find(component => component.tag === 'zwe-icon')
@@ -42,11 +42,11 @@ export default {
       title: 'Alone in a button',
       text: 'Without text next to it, an icon needs a `label`, so that screen readers can say what the button does.',
       html: `
-<button class="plain" type="button" style="justify-self: start; font-size: 20px">
+<button class="zwe-button --secondary" type="button" style="justify-self: start">
   <zwe-icon name="trash" label="Delete"></zwe-icon>
 </button>`,
       code: `
-<button type="button">
+<button class="zwe-button --secondary" type="button">
   <zwe-icon name="trash" label="Delete"></zwe-icon>
 </button>`,
     },

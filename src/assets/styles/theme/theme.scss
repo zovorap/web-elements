@@ -10,6 +10,7 @@
   --zwe-color-border: rgb(241 245 242 / 0.24);
   --zwe-color-hover: rgb(241 245 242 / 0.09);
   --zwe-color-accent: #6fdca6;
+  --zwe-color-danger: #ff9b8f;
 }
 
 // Light is also the starting point of custom themes.
@@ -20,6 +21,7 @@
   --zwe-color-border: rgb(11 13 12 / 0.22);
   --zwe-color-hover: rgb(11 13 12 / 0.07);
   --zwe-color-accent: #0b7a4b;
+  --zwe-color-danger: #b3261e;
   color: var(--zwe-color-text);
   background-color: var(--zwe-color-background);
 }

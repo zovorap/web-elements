@@ -5,6 +5,7 @@ Library of web elements. They are accessible custom elements built with [Stencil
 | Element   | Tags                                  |
 | --------- | ------------------------------------- |
 | Accordion | `zwe-accordion`, `zwe-accordion-item` |
+| Button    | CSS class `zwe-button`                |
 | Icon      | `zwe-icon`                            |
 
 ## Use
@@ -58,19 +59,47 @@ To make your own theme, give it a name and set the variables you want to change.
 
 To change a color in every theme, use the selector `[data-zwe-theme]`.
 
-| Variable                 | What it changes                                              |
-| ------------------------ | ------------------------------------------------------------ |
-| `--zwe-color-text`       | Text color of a themed area                                  |
-| `--zwe-color-background` | Background of a themed area                                  |
-| `--zwe-color-border`     | Lines and outlines                                           |
-| `--zwe-color-hover`      | Background of a control while hovered                        |
-| `--zwe-color-accent`     | Icons and the keyboard focus ring                            |
-| `--zwe-font-family`      | Font of the elements. Follows the page by default            |
-| `--zwe-space`            | Unit that all spacing is a multiple of, `0.25rem` by default |
-| `--zwe-radius`           | Corner rounding, `0` by default                              |
-| `--zwe-duration`         | Length of animations, `200ms` by default                     |
+| Variable                 | What it changes                                                          |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `--zwe-color-text`       | Text color of a themed area                                              |
+| `--zwe-color-background` | Background of a themed area, and the label of filled buttons             |
+| `--zwe-color-border`     | Lines and outlines                                                       |
+| `--zwe-color-hover`      | Background of hovered headings and text buttons, and of tertiary buttons |
+| `--zwe-color-accent`     | Icons, buttons and the keyboard focus ring                               |
+| `--zwe-color-danger`     | Buttons for actions that delete or can't be undone                       |
+| `--zwe-color-shadow`     | Shadows, `rgb(0 0 0 / 0.3)` by default. The same in light and dark       |
+| `--zwe-font-family`      | Font of the elements. Follows the page by default                        |
+| `--zwe-space`            | Unit that all spacing is a multiple of, `0.25rem` by default             |
+| `--zwe-radius`           | Corner rounding, `0` by default and `0.25rem` on buttons                 |
+| `--zwe-duration`         | Length of animations, `200ms` by default                                 |
 
 An element's own variables, such as `--zwe-accordion-border-color`, win over the theme.
+
+## Buttons
+
+Buttons are CSS classes for your own tags. They come with the theme's stylesheet, and work with or without a theme:
+
+```js
+import '@zovorap/web-elements/theme.css';
+```
+
+```html
+<button class="zwe-button --primary" type="button">Save</button>
+<a class="zwe-button --secondary --small" href="/help">Help</a>
+```
+
+Always add one of `--primary`, `--secondary`, `--tertiary`, `--text` or `--danger`. Add `--small` for a smaller button.
+
+To disable a button, use the `disabled` attribute. The class `--disabled` looks the same and stops mouse clicks, but not the keyboard. On a link, also leave out `href` and add `aria-disabled="true"`.
+
+Put a `<zwe-icon>` before or after the label, or use it alone with a `label` for screen readers:
+
+```html
+<button class="zwe-button --danger" type="button"><zwe-icon name="trash"></zwe-icon> Delete</button>
+<button class="zwe-button --text" type="button"><zwe-icon name="x" label="Close"></zwe-icon></button>
+```
+
+The classes don't reach into the shadow DOM of other custom elements. Import the stylesheet there too if you need them.
 
 ## Icons
 
@@ -90,7 +119,7 @@ Needs Node.js 22.12 or later.
 | -------------------- | --------------------------------------------------------------------------------------------------------- |
 | `npm start`          | Serves the demo page while you work. It rebuilds the elements and reloads the page when you save a change |
 | `npm run demo`       | Builds the elements once and serves the demo page                                                         |
-| `npm test`           | Builds the elements and tests them in Chromium. Run `npx playwright install chromium` once first          |
+| `npm test`           | Tests the source files in Chromium, without a build. Run `npx playwright install chromium` once first     |
 | `npm run format`     | Formats the code and adds missing braces                                                                  |
 | `npm run lint`       | Checks formatting and code style. `npm run lint:fix` fixes what it safely can                             |
 | `npm run build`      | Builds the package                                                                                        |
@@ -98,9 +127,22 @@ Needs Node.js 22.12 or later.
 
 Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files.
 
-Each component keeps its tests and snapshots in its own `test` folder. After an intended markup change, run `npx vitest run -u` to update the snapshots.
+Import from other folders with an alias instead of a `../` path, in TypeScript, JavaScript and SCSS. Files in the same folder use `./`. The aliases are listed under `paths` in `tsconfig.json`, and every tool reads them from there:
 
-Shared theme variables live in `src/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/theme/theme.scss`.
+| Alias         | Folder                    |
+| ------------- | ------------------------- |
+| `@components` | `src/components`          |
+| `@styles`     | `src/assets/styles`       |
+| `@theme`      | `src/assets/styles/theme` |
+| `@demo`       | `demo`                    |
+
+The demo imports the built elements by the package's own name, the same way npm users do.
+
+Each component keeps its tests and snapshots in its own `test` folder. Tests import from `src`, never from `dist`. An element that uses another one, such as `zwe-icon`, needs both imported in its test. After an intended markup change, run `npx vitest run -u` to update the snapshots.
+
+Shared theme variables live in `src/assets/styles/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/assets/styles/theme/theme.scss`.
+
+Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`.
 
 To add an icon, add its name and path to `src/components/icon/icon.const.ts`. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
 

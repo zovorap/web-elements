@@ -1,8 +1,9 @@
 // Turns the built demo into one HTML file that works without a server.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const dir = new URL('../demo-dist/', import.meta.url);
-const read = path => readFileSync(new URL(path, dir), 'utf8');
+const inDemo = path => resolve('demo-dist', path);
+const read = path => readFileSync(inDemo(path), 'utf8');
 
 const html = read('index.html')
   .replace(
@@ -18,4 +19,4 @@ const html = read('index.html')
     return `<script type="module">${read(path).replaceAll('</script', '<\\/script')}</script></body>`;
   });
 
-writeFileSync(new URL('single.html', dir), html);
+writeFileSync(inDemo('single.html'), html);

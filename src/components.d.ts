@@ -5,9 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { HeadingLevel, ToggleDetail } from "./components/accordion/accordion.model";
+import { HeadingLevel } from "./components/accordion/accordion.model";
+import { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
 import { IconName } from "./components/icon/icon.model";
-export { HeadingLevel, ToggleDetail } from "./components/accordion/accordion.model";
+export { HeadingLevel } from "./components/accordion/accordion.model";
+export { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
 export { IconName } from "./components/icon/icon.model";
 export namespace Components {
     /**

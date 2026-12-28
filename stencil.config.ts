@@ -1,15 +1,16 @@
 import type { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
+import { sassImporter } from './scripts/aliases.mjs';
 
 export const config: Config = {
   namespace: 'web-elements',
-  plugins: [sass()],
+  plugins: [sass({ importer: sassImporter })],
   // Becomes dist/web-elements/web-elements.css, which npm users import as theme.css.
-  globalStyle: 'src/theme/theme.scss',
-  // The theme belongs on the page. Elements inherit its variables and don't need their own copy.
+  globalStyle: 'src/assets/styles/styles.scss',
+  // These styles belong on the page. Elements inherit the theme variables and don't need their own copy.
   extras: { addGlobalStyleToComponents: false },
   outputTargets: [
-    // Lazy-loaded build: one script tag registers every element.
+    // Lazy-loaded build: one script tag registers every element. Stencil reads the loader path from dist.
     { type: 'dist', esmLoaderPath: '../loader' },
     // One importable module per element, for bundlers.
     {

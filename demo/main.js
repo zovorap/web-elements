@@ -1,4 +1,4 @@
-import '../dist/web-elements/web-elements.css';
+import '@zovorap/web-elements/theme.css';
 import docs from './generated/docs.json';
 import elements from './elements/index.js';
 import theming from './theming.js';
@@ -98,6 +98,15 @@ function reference(tag) {
     </div>`;
 }
 
+/** The reference of styles that are CSS classes and not an element. */
+const classReference = classes => `
+  <div class="reference">
+    <div><h3>Classes</h3>${table(
+      ['Class', 'What it does'],
+      classes.map(c => [mono(c.name), prose(c.docs)]),
+    )}</div>
+  </div>`;
+
 function elementView(el) {
   return `
     <div class="view" id="${el.id}" hidden>
@@ -117,7 +126,7 @@ function elementView(el) {
         <h2>Examples</h2>
         ${exampleList(el.examples)}
       </section>
-      <section class="section" id="${el.id}-reference"><h2>Reference</h2>${el.tags.map(reference).join('')}</section>
+      <section class="section" id="${el.id}-reference"><h2>Reference</h2>${el.tags.map(reference).join('')}${el.classes ? classReference(el.classes) : ''}</section>
       <section class="columns" id="${el.id}-accessibility">
         ${
           el.keyboard
@@ -259,6 +268,21 @@ function setUpPlayground(el) {
     );
   };
 
+  // Options that the demo file defines itself, for styles that have no element to read them from.
+  const options = (el.options ?? []).map((option, i) => ({
+    ...option,
+    id: `${el.id}-option-${i}`,
+  }));
+
+  const optionField = ({ id, label, choices }) =>
+    field(
+      id,
+      label,
+      choices
+        ? `<select id="${id}">${choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
+        : `<input id="${id}" type="checkbox">`,
+    );
+
   const styles = [
     ...new Map(
       el.tags.flatMap(tag => docsFor(tag).styles).map(s => [s.name, s]),
@@ -288,6 +312,9 @@ function setUpPlayground(el) {
       : '');
 
   form.innerHTML =
+    (options.length
+      ? `<fieldset><legend>Options</legend>${options.map(optionField).join('')}</fieldset>`
+      : '') +
     el.tags
       .map((tag, i) => {
         const copies = live.querySelectorAll(tag).length;
@@ -327,6 +354,12 @@ function setUpPlayground(el) {
         input.value = value ?? '';
       }
     }
+
+    for (const { id, choices, read } of options) {
+      document.getElementById(id)[choices ? 'value' : 'checked'] = read(
+        live.firstElementChild,
+      );
+    }
   };
 
   form.addEventListener('input', ({ target: input }) => {
@@ -338,6 +371,15 @@ function setUpPlayground(el) {
       live.firstElementChild.style.setProperty(
         input.dataset.style,
         input.value,
+      );
+    }
+
+    const option = options.find(o => o.id === input.id);
+
+    if (option) {
+      option.write(
+        live.firstElementChild,
+        option.choices ? input.value : input.checked,
       );
     }
 

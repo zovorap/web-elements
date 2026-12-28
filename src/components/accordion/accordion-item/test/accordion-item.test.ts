@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 // Prints elements in snapshots as HTML, with their shadow DOM.
 import '@stencil/vitest';
-import '../../../../../dist/components/zwe-accordion-item.js';
+import '@components/accordion/accordion-item/accordion-item';
+import '@components/icon/icon';
 
 const root = document.createElement('main');
 const settle = () => new Promise(resolve => setTimeout(resolve, 50));
