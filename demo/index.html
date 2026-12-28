@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-zwe-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <title>Web elements</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Try every element in the library, change its options live and read its documentation." />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" />
+    <link rel="stylesheet" href="./style.scss" />
+  </head>
+  <body>
+    <nav aria-label="Library">
+      <a class="brand" href="#start">Web elements</a>
+      <div id="links"></div>
+      <label class="theme">
+        Theme
+        <select id="theme">
+          <option value="auto">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </nav>
+    <main id="main"></main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

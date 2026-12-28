@@ -1,0 +1,187 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot 1`] = `
+<zwe-accordion class="hydrated">
+  <mock:shadow-root>
+    <slot></slot>
+  </mock:shadow-root>
+  <zwe-accordion-item id="a" heading="First" open class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <h3 class="heading">
+        <button id="button" part="button" type="button" aria-expanded="true" aria-controls="panel">
+          <span class="label">
+            <slot name="heading">
+              First
+            </slot>
+          </span>
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </h3>
+      <div id="panel" class="panel" role="region" aria-labelledby="button">
+        <div class="clip">
+          <div part="content" class="content">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </mock:shadow-root>
+    One
+  </zwe-accordion-item>
+  <zwe-accordion-item id="b" heading="Second" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <h3 class="heading">
+        <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+          <span class="label">
+            <slot name="heading">
+              Second
+            </slot>
+          </span>
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </h3>
+      <div id="panel" class="panel" role="region" aria-labelledby="button">
+        <div class="clip">
+          <div part="content" class="content">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </mock:shadow-root>
+    Two
+    <input id="field">
+  </zwe-accordion-item>
+  <zwe-accordion-item id="c" heading="Third" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <h3 class="heading">
+        <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+          <span class="label">
+            <slot name="heading">
+              Third
+            </slot>
+          </span>
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </h3>
+      <div id="panel" class="panel" role="region" aria-labelledby="button">
+        <div class="clip">
+          <div part="content" class="content">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </mock:shadow-root>
+    Three
+  </zwe-accordion-item>
+</zwe-accordion>
+`;
+
+exports[`markup > matches the snapshot with multiple and a heading level 1`] = `
+<zwe-accordion multiple heading-level="4" class="hydrated">
+  <mock:shadow-root>
+    <slot></slot>
+  </mock:shadow-root>
+  <zwe-accordion-item id="a" heading="First" open class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <h4 class="heading">
+        <button id="button" part="button" type="button" aria-expanded="true" aria-controls="panel">
+          <span class="label">
+            <slot name="heading">
+              First
+            </slot>
+          </span>
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </h4>
+      <div id="panel" class="panel" role="region" aria-labelledby="button">
+        <div class="clip">
+          <div part="content" class="content">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </mock:shadow-root>
+    One
+  </zwe-accordion-item>
+  <zwe-accordion-item id="b" heading="Second" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <h4 class="heading">
+        <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+          <span class="label">
+            <slot name="heading">
+              Second
+            </slot>
+          </span>
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </h4>
+      <div id="panel" class="panel" role="region" aria-labelledby="button">
+        <div class="clip">
+          <div part="content" class="content">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </mock:shadow-root>
+    Two
+    <input id="field">
+  </zwe-accordion-item>
+  <zwe-accordion-item id="c" heading="Third" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <h4 class="heading">
+        <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+          <span class="label">
+            <slot name="heading">
+              Third
+            </slot>
+          </span>
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </h4>
+      <div id="panel" class="panel" role="region" aria-labelledby="button">
+        <div class="clip">
+          <div part="content" class="content">
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    </mock:shadow-root>
+    Three
+  </zwe-accordion-item>
+</zwe-accordion>
+`;

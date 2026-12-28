@@ -1,0 +1,79 @@
+{
+  "name": "@zovorap/web-elements",
+  "version": "0.1.0",
+  "description": "Accessible, framework-free web elements built with Stencil.",
+  "license": "MIT",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "stencil",
+    "accordion",
+    "icons",
+    "accessible",
+    "ui"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/web-elements/web-elements.esm.js",
+  "jsdelivr": "./dist/web-elements/web-elements.esm.js",
+  "customElements": "./dist/custom-elements.json",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js"
+    },
+    "./components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    },
+    "./theme.css": "./dist/web-elements/web-elements.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "loader/",
+    "THIRD_PARTY_LICENSES.md",
+    "!dist/cjs",
+    "!**/*.cjs.js"
+  ],
+  "sideEffects": [
+    "./dist/components/*.js",
+    "./dist/web-elements/*.js",
+    "./dist/web-elements/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "stencil build --prod",
+    "test": "npm run build && vitest run",
+    "start": "npm run build && node scripts/start.mjs",
+    "demo": "npm run build && vite demo",
+    "demo:build": "npm run build && vite build demo",
+    "demo:single": "npm run demo:build && node scripts/inline-demo.mjs",
+    "format": "biome lint --write --only=style/useBlockStatements && biome format --write",
+    "lint": "biome check",
+    "lint:fix": "biome check --fix",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@stencil/core": "^4.45.8",
+    "@stencil/sass": "^3.3.4",
+    "@stencil/vitest": "^1.16.3",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.66.1",
+    "publint": "^0.3.25",
+    "sass-embedded": "^1.109.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "collection": "dist/collection/collection-manifest.json"
+}

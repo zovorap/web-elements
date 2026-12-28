@@ -1,0 +1,11 @@
+@use "../../theme/tokens";
+
+:host {
+  display: block;
+  border-block-start: 1px solid
+    var(--zwe-accordion-border-color, tokens.$color-border);
+}
+
+:host([hidden]) {
+  display: none;
+}

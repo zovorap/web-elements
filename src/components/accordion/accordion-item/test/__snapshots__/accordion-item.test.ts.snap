@@ -1,0 +1,157 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: closed 1`] = `
+<zwe-accordion-item heading="Title" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <h3 class="heading">
+      <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+        <span class="label">
+          <slot name="heading">
+            Title
+          </slot>
+        </span>
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </button>
+    </h3>
+    <div id="panel" class="panel" role="region" aria-labelledby="button">
+      <div class="clip">
+        <div part="content" class="content">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  Text
+</zwe-accordion-item>
+`;
+
+exports[`markup > matches the snapshot: disabled 1`] = `
+<zwe-accordion-item heading="Title" disabled class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <h3 class="heading">
+      <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel" disabled>
+        <span class="label">
+          <slot name="heading">
+            Title
+          </slot>
+        </span>
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </button>
+    </h3>
+    <div id="panel" class="panel" role="region" aria-labelledby="button">
+      <div class="clip">
+        <div part="content" class="content">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  Text
+</zwe-accordion-item>
+`;
+
+exports[`markup > matches the snapshot: heading level 2 1`] = `
+<zwe-accordion-item heading="Title" heading-level="2" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <h2 class="heading">
+      <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+        <span class="label">
+          <slot name="heading">
+            Title
+          </slot>
+        </span>
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </button>
+    </h2>
+    <div id="panel" class="panel" role="region" aria-labelledby="button">
+      <div class="clip">
+        <div part="content" class="content">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  Text
+</zwe-accordion-item>
+`;
+
+exports[`markup > matches the snapshot: heading slot 1`] = `
+<zwe-accordion-item class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <h3 class="heading">
+      <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel">
+        <span class="label">
+          <slot name="heading"></slot>
+        </span>
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </button>
+    </h3>
+    <div id="panel" class="panel" role="region" aria-labelledby="button">
+      <div class="clip">
+        <div part="content" class="content">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <b slot="heading">
+    Title
+  </b>
+  Text
+</zwe-accordion-item>
+`;
+
+exports[`markup > matches the snapshot: open 1`] = `
+<zwe-accordion-item heading="Title" open class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <h3 class="heading">
+      <button id="button" part="button" type="button" aria-expanded="true" aria-controls="panel">
+        <span class="label">
+          <slot name="heading">
+            Title
+          </slot>
+        </span>
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </button>
+    </h3>
+    <div id="panel" class="panel" role="region" aria-labelledby="button">
+      <div class="clip">
+        <div part="content" class="content">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  Text
+</zwe-accordion-item>
+`;

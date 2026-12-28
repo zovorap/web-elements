@@ -1,0 +1,31 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: decorative 1`] = `
+<zwe-icon name="check" class="hydrated">
+  <mock:shadow-root>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </mock:shadow-root>
+</zwe-icon>
+`;
+
+exports[`markup > matches the snapshot: labelled 1`] = `
+<zwe-icon name="check" label="Done" class="hydrated">
+  <mock:shadow-root>
+    <svg viewBox="0 0 24 24" role="img" aria-label="Done">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </mock:shadow-root>
+</zwe-icon>
+`;
+
+exports[`markup > matches the snapshot: unknown name 1`] = `
+<zwe-icon name="nope" class="hydrated">
+  <mock:shadow-root>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path></path>
+    </svg>
+  </mock:shadow-root>
+</zwe-icon>
+`;

@@ -1,0 +1,495 @@
+import '../dist/web-elements/web-elements.css';
+import docs from './generated/docs.json';
+import elements from './elements/index.js';
+import theming from './theming.js';
+
+const PACKAGE = __PACKAGE__;
+const CDN = `https://cdn.jsdelivr.net/npm/${PACKAGE}@${__VERSION__}/dist/web-elements/web-elements.esm.js`;
+
+const esc = text =>
+  String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/** Escapes text and turns `backticks` into code and [text](#id) into links. */
+const prose = text =>
+  esc(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>');
+const code = text =>
+  `<div class="code"><pre tabindex="0"><code>${esc(text.trim())}</code></pre><button class="plain" type="button" data-copy>Copy</button></div>`;
+const docsFor = tag => docs.components.find(component => component.tag === tag);
+
+/** A table that turns into labelled rows on phones. Cells hold HTML. */
+const table = (columns, rows) => `
+  <table>
+    <thead><tr>${columns.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+    <tbody>${rows
+      .map(
+        row =>
+          `<tr>${row.map((cell, i) => `<td${i > 1 && cell ? ` data-label="${columns[i]}:"` : ''}>${cell}</td>`).join('')}</tr>`,
+      )
+      .join('')}</tbody>
+  </table>`;
+const mono = text => (text ? `<code>${esc(text)}</code>` : '');
+
+const exampleList = examples =>
+  examples
+    .map(
+      x =>
+        `<div class="example"><div><h3>${esc(x.title)}</h3><p>${prose(x.text)}</p>${x.html ?? ''}</div>${code(x.code ?? x.html)}</div>`,
+    )
+    .join('');
+
+function reference(tag) {
+  const d = docsFor(tag);
+  const blocks = [
+    [
+      'Properties',
+      d.props,
+      ['Attribute', 'What it does', 'Type', 'Default'],
+      p => [
+        mono(p.attr ?? p.name),
+        prose(p.docs),
+        // A long list of values reads better as the name of its type.
+        mono(p.values.length > 10 ? p.complexType.original : p.type),
+        mono(p.default),
+      ],
+    ],
+    [
+      'Events',
+      d.events,
+      ['Event', 'When it fires', 'Detail'],
+      e => [mono(e.event), prose(e.docs), mono(e.detail)],
+    ],
+    [
+      'Methods',
+      d.methods,
+      ['Method', 'What it does', 'Signature'],
+      m => [mono(m.name), prose(m.docs), mono(m.signature)],
+    ],
+    [
+      'Slots',
+      d.slots,
+      ['Slot', 'What goes in it'],
+      s => [s.name ? mono(s.name) : 'Default', prose(s.docs)],
+    ],
+    [
+      'Parts',
+      d.parts,
+      ['Part', 'What it is'],
+      p => [mono(p.name), prose(p.docs)],
+    ],
+    [
+      'CSS custom properties',
+      d.styles,
+      ['Name', 'What it changes'],
+      s => [mono(s.name), prose(s.docs)],
+    ],
+  ];
+
+  return `
+    <div class="reference">
+      <div><h3><code>&lt;${tag}&gt;</code></h3><p>${prose(d.docs)}</p></div>
+      ${blocks
+        .filter(([, list]) => list.length)
+        .map(
+          ([title, list, columns, row]) =>
+            `<div><h4>${title}</h4>${table(columns, list.map(row))}</div>`,
+        )
+        .join('')}
+    </div>`;
+}
+
+function elementView(el) {
+  return `
+    <div class="view" id="${el.id}" hidden>
+      <div class="field">
+        <div class="head"><h1>${esc(el.title)}</h1><p>${prose(el.summary)}</p></div>
+        <div class="stage">
+          <div>
+            <h2>Try it</h2>
+            <div class="live">${el.playground}</div>
+            <div class="markup">${code(' ')}</div>
+          </div>
+          <form class="controls" aria-label="${esc(el.title)} options"></form>
+        </div>
+      </div>
+      ${el.gallery ? `<section class="section" id="${el.id}-gallery"><h2>${esc(el.gallery.title)}</h2>${el.gallery.html}</section>` : ''}
+      <section class="section" id="${el.id}-examples">
+        <h2>Examples</h2>
+        ${exampleList(el.examples)}
+      </section>
+      <section class="section" id="${el.id}-reference"><h2>Reference</h2>${el.tags.map(reference).join('')}</section>
+      <section class="columns" id="${el.id}-accessibility">
+        ${
+          el.keyboard
+            ? `<div class="section"><h2>Keyboard</h2>${table(
+                ['Key', 'What it does'],
+                el.keyboard.map(row => row.map(esc)),
+              )}</div>`
+            : ''
+        }
+        <div class="section"><h2>Accessibility</h2><ul class="notes">${el.accessibility.map(n => `<li>${prose(n)}</li>`).join('')}</ul></div>
+      </section>
+    </div>`;
+}
+
+const first = elements[0];
+const firstImports = first.tags
+  .map(tag => `import '${PACKAGE}/components/${tag}.js';`)
+  .join('\n');
+const startView = `
+  <div class="view" id="start" hidden>
+    <div class="field">
+      <div class="head">
+        <h1>Web elements that work in any framework</h1>
+        <p>Accessible custom elements built with Stencil. The guide below is itself one of them.</p>
+      </div>
+      <div class="stage">
+        <zwe-accordion heading-level="2" multiple>
+          <zwe-accordion-item heading="Install from npm" open>
+            ${code(`npm install ${PACKAGE}`)}
+            <p style="padding-top:16px">Then import the elements you use. Each import registers its own element.</p>
+            <div style="padding-top:16px">${code(firstImports)}</div>
+          </zwe-accordion-item>
+          <zwe-accordion-item heading="Use it without a build step">
+            <p style="padding-bottom:16px">Add one script tag. Elements load when the page first uses them.</p>
+            ${code(`<script type="module" src="${CDN}"></script>`)}
+          </zwe-accordion-item>
+          <zwe-accordion-item heading="Use it in React">
+            <p style="padding-bottom:16px">React 19 passes properties and events to custom elements directly.</p>
+            ${code(`${firstImports}
+
+export function Questions() {
+  return (
+    <zwe-accordion multiple>
+      <zwe-accordion-item
+        heading="Can I return something?"
+        onzweToggle={event => console.log(event.detail.open)}
+      >
+        Yes, within 30 days.
+      </zwe-accordion-item>
+    </zwe-accordion>
+  );
+}`)}
+          </zwe-accordion-item>
+        </zwe-accordion>
+        <div class="controls">
+          <h2>Elements</h2>
+          ${elements.map(el => `<div><h3><a href="#${el.id}">${esc(el.title)}</a></h3><p style="padding-top:6px">${prose(el.summary)}</p></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+const themingView = `
+  <div class="view" id="theming" hidden>
+    <div class="field">
+      <div class="head"><h1>Theming</h1><p>${prose(theming.summary)}</p></div>
+    </div>
+    <section class="section"><h2>Set a theme</h2>${exampleList(theming.examples(PACKAGE))}</section>
+    <section class="section">
+      <h2>Theme variables</h2>
+      <p>${prose(theming.variablesNote)}</p>
+      ${table(
+        ['Name', 'What it changes'],
+        theming.variables.map(v => [mono(v.name), prose(v.docs)]),
+      )}
+    </section>
+  </div>`;
+
+document.querySelector('#links').innerHTML = [
+  { id: 'start', title: 'Getting started' },
+  { id: 'theming', title: 'Theming' },
+  ...elements,
+]
+  .map(({ id, title }) => `<a href="#${id}">${esc(title)}</a>`)
+  .join('');
+document.querySelector('#main').innerHTML =
+  startView + themingView + elements.map(elementView).join('');
+
+/** The playground's current markup, without what the elements add to themselves. */
+function currentMarkup(live) {
+  const copy = live.cloneNode(true);
+
+  for (const node of copy.querySelectorAll('.hydrated')) {
+    node.classList.remove('hydrated');
+
+    if (!node.className) {
+      node.removeAttribute('class');
+    }
+  }
+
+  return copy.innerHTML.trim().replace(/=""/g, '');
+}
+
+/** Builds the option fields of an element from its documentation, and keeps them in step with the live copy. */
+function setUpPlayground(el) {
+  const view = document.getElementById(el.id);
+  const live = view.querySelector('.live');
+  const form = view.querySelector('form');
+  const chosen = {};
+  const target = tag => live.querySelectorAll(tag)[chosen[tag] ?? 0];
+  const fields = [];
+
+  const field = (id, label, input) =>
+    `<label class="control" for="${id}"><span>${esc(label)}</span>${input}</label>`;
+
+  const propField = (tag, prop) => {
+    const id = `${tag}-${prop.name}`;
+    fields.push({ id, tag, prop });
+    const choices = prop.values
+      .filter(v => v.value !== undefined)
+      .map(v => v.value);
+
+    if (prop.type === 'boolean') {
+      return field(id, prop.attr, `<input id="${id}" type="checkbox">`);
+    }
+
+    if (choices.length) {
+      return field(
+        id,
+        prop.attr,
+        `<select id="${id}">${choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`,
+      );
+    }
+
+    return field(
+      id,
+      prop.attr,
+      `<input id="${id}" type="${prop.type === 'number' ? 'number' : 'text'}">`,
+    );
+  };
+
+  const styles = [
+    ...new Map(
+      el.tags.flatMap(tag => docsFor(tag).styles).map(s => [s.name, s]),
+    ).values(),
+  ];
+  const events = el.tags.flatMap(tag => docsFor(tag).events);
+
+  const panels =
+    (styles.length
+      ? `<zwe-accordion-item heading="Styling"><fieldset>${styles
+          .map(({ name }) => {
+            const color = /(color|background)$/.test(name);
+            const label = name
+              .replace(/^--zwe-[a-z]+-/, '')
+              .replaceAll('-', ' ');
+
+            return field(
+              `style${name}`,
+              label,
+              `<input id="style${name}" data-style="${name}" type="${color ? 'color' : 'text'}" ${color ? 'value="#0b7a4b"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
+            );
+          })
+          .join('')}</fieldset></zwe-accordion-item>`
+      : '') +
+    (events.length
+      ? `<zwe-accordion-item heading="Events" open><ol class="log" aria-live="polite"><li>Open an item to see its events.</li></ol></zwe-accordion-item>`
+      : '');
+
+  form.innerHTML =
+    el.tags
+      .map((tag, i) => {
+        const copies = live.querySelectorAll(tag).length;
+        const picker =
+          copies > 1
+            ? field(
+                `${tag}-pick`,
+                'Item to change',
+                `<select id="${tag}-pick" data-pick="${tag}">${Array.from({ length: copies }, (_, n) => `<option value="${n}">Item ${n + 1}</option>`).join('')}</select>`,
+              )
+            : '';
+        // A child's option that its parent also has is set by the parent.
+        const inherited =
+          i > 0 ? docsFor(el.tags[0]).props.map(p => p.name) : [];
+        const props = docsFor(tag).props.filter(
+          p => p.attr && !inherited.includes(p.name),
+        );
+
+        return `<fieldset><legend><code>&lt;${tag}&gt;</code></legend>${picker}${props.map(p => propField(tag, p)).join('')}</fieldset>`;
+      })
+      .join('') +
+    (panels
+      ? `<zwe-accordion heading-level="2">${panels}</zwe-accordion>`
+      : '') +
+    `<button class="plain" type="reset">Reset</button>`;
+
+  const refresh = () => {
+    view.querySelector('.markup code').textContent = currentMarkup(live);
+
+    for (const { id, tag, prop } of fields) {
+      const input = document.getElementById(id);
+      const value = target(tag)[prop.name];
+
+      if (prop.type === 'boolean') {
+        input.checked = value;
+      } else if (input !== document.activeElement) {
+        input.value = value ?? '';
+      }
+    }
+  };
+
+  form.addEventListener('input', ({ target: input }) => {
+    if (input.dataset.pick) {
+      chosen[input.dataset.pick] = Number(input.value);
+    }
+
+    if (input.dataset.style) {
+      live.firstElementChild.style.setProperty(
+        input.dataset.style,
+        input.value,
+      );
+    }
+
+    const match = fields.find(f => f.id === input.id);
+
+    if (match) {
+      const { tag, prop } = match;
+      const node = target(tag);
+
+      if (prop.type === 'boolean') {
+        node[prop.name] = input.checked;
+      } else {
+        // Only write attributes that differ from the default, so the markup stays short.
+        const isDefault =
+          input.value === String(prop.default).replace(/^'|'$/g, '');
+
+        if (isDefault) {
+          node.removeAttribute(prop.attr);
+        } else {
+          node.setAttribute(prop.attr, input.value);
+        }
+
+        node[prop.name] =
+          /\d/.test(prop.type) || prop.type === 'number'
+            ? Number(input.value)
+            : input.value;
+      }
+    }
+
+    refresh();
+  });
+
+  form.addEventListener('submit', event => event.preventDefault());
+
+  const log = form.querySelector('.log');
+
+  for (const { event } of events) {
+    live.addEventListener(event, e => {
+      if (!log.dataset.used) {
+        log.replaceChildren();
+      }
+
+      log.dataset.used = 'yes';
+      const line = document.createElement('li');
+      const position =
+        [...live.querySelectorAll(e.target.localName)].indexOf(e.target) + 1;
+      line.textContent = `${event}, item ${position}: ${JSON.stringify(e.detail)}`;
+      log.prepend(line);
+
+      while (log.children.length > 3) {
+        log.lastChild.remove();
+      }
+    });
+  }
+
+  // Start again from the original markup.
+  form.addEventListener('reset', () => {
+    live.innerHTML = el.playground;
+
+    for (const tag in chosen) {
+      delete chosen[tag];
+    }
+
+    // The browser empties the fields after this event.
+    setTimeout(refresh);
+  });
+
+  const observer = new MutationObserver(refresh);
+  observer.observe(live, { attributes: true, childList: true, subtree: true });
+  requestAnimationFrame(refresh);
+}
+
+elements.forEach(setUpPlayground);
+
+document.addEventListener('click', async ({ target }) => {
+  const button = target.closest?.('[data-copy]');
+
+  if (!button) {
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(
+      button.parentElement.querySelector('code').textContent,
+    );
+    button.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(
+      button.parentElement.querySelector('code'),
+    );
+    button.textContent = 'Selected';
+  }
+
+  setTimeout(() => (button.textContent = 'Copy'), 1500);
+});
+
+/** Applies the chosen theme and remembers it. Some previews block storage, so that part may fail. */
+const themePicker = document.querySelector('#theme');
+
+function applyTheme() {
+  // A page that embeds the demo can set data-theme. "System" follows it.
+  const system = document.documentElement.dataset.theme ?? 'auto';
+  document.documentElement.dataset.zweTheme =
+    themePicker.value === 'auto' ? system : themePicker.value;
+}
+
+themePicker.addEventListener('change', () => {
+  applyTheme();
+
+  try {
+    localStorage.setItem('zwe-theme', themePicker.value);
+  } catch {}
+});
+
+try {
+  const saved = localStorage.getItem('zwe-theme');
+
+  if (saved) {
+    themePicker.value = saved;
+  }
+} catch {}
+
+new MutationObserver(applyTheme).observe(document.documentElement, {
+  attributeFilter: ['data-theme'],
+});
+applyTheme();
+
+/** Shows the page that the address points to, or the page around the section it points to. */
+function route() {
+  const spot =
+    document.getElementById(location.hash.slice(1)) ??
+    document.getElementById('start');
+  const view = spot.closest('.view') ?? document.getElementById('start');
+
+  for (const other of document.querySelectorAll('.view')) {
+    other.hidden = other !== view;
+  }
+
+  for (const link of document.querySelectorAll('#links a')) {
+    if (link.hash === `#${view.id}`) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+
+  if (spot === view) {
+    scrollTo(0, 0);
+  } else {
+    spot.scrollIntoView();
+  }
+}
+
+addEventListener('hashchange', route);
+route();

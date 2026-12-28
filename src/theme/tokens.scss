@@ -1,0 +1,32 @@
+// The theme variables that every element shares, with what an element uses when no theme sets them.
+// Use these in an element's styles as the fallback of its own variable:
+//   color: var(--zwe-accordion-icon-color, tokens.$color-accent);
+//
+// The demo page reads the @prop lines below.
+//
+// @prop --zwe-color-text: Text color of a themed area.
+// @prop --zwe-color-background: Background of a themed area.
+// @prop --zwe-color-border: Lines and outlines.
+// @prop --zwe-color-hover: Background of a control while hovered.
+// @prop --zwe-color-accent: Icons and the keyboard focus ring.
+// @prop --zwe-font-family: Font of the elements. Follows the page by default.
+// @prop --zwe-space: Unit that all spacing is a multiple of, `0.25rem` by default. Lower it for a denser look.
+// @prop --zwe-radius: Corner rounding, `0` by default.
+// @prop --zwe-duration: Length of animations, `200ms` by default.
+
+$color-border: var(
+  --zwe-color-border,
+  color-mix(in srgb, currentColor 22%, transparent)
+);
+$color-hover: var(
+  --zwe-color-hover,
+  color-mix(in srgb, currentColor 7%, transparent)
+);
+$color-accent: var(--zwe-color-accent, currentColor);
+$font-family: var(--zwe-font-family, inherit);
+$radius: var(--zwe-radius, 0);
+$duration: var(--zwe-duration, 200ms);
+
+@function space($multiple) {
+  @return calc(var(--zwe-space, 0.25rem) * #{$multiple});
+}

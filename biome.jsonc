@@ -1,0 +1,101 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!**/components.d.ts",
+      "!src/**/readme.md",
+      "!**/package-lock.json",
+      "!**/coverage",
+      "!**/demo-dist",
+      "!**/demo/generated",
+      "!**/dist",
+      "!**/loader",
+      "!**/.stencil",
+      "!**/www"
+    ]
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "bracketSpacing": true
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "useButtonType": "off",
+        "useKeyWithClickEvents": "off",
+        "noLabelWithoutControl": "off",
+        "useHeadingContent": "off"
+      },
+      "complexity": {
+        "noExtraBooleanCast": "off",
+        "useLiteralKeys": "off"
+      },
+      "correctness": {
+        "noSwitchDeclarations": "off",
+        // Biome does not see that Stencil's JSX uses `h`. TypeScript reports unused imports anyway.
+        "noUnusedImports": "off"
+      },
+      "style": {
+        "useBlockStatements": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useExponentiationOperator": "off",
+        "useEnumInitializers": "off",
+        "useNumberNamespace": "off",
+        "noParameterAssign": "off",
+        "noUselessElse": "off",
+        "useSelfClosingElements": "off"
+      },
+      "suspicious": {
+        "noAssignInExpressions": "off",
+        "noArrayIndexKey": "off",
+        "noExplicitAny": "off",
+        "noGlobalIsNan": "off",
+        "noImplicitAnyLet": "off"
+      },
+      "security": {
+        "noBlankTarget": "off"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "trailingCommas": "all",
+      "semicolons": "always",
+      "arrowParentheses": "asNeeded",
+      "bracketSameLine": false,
+      "quoteStyle": "single",
+      "attributePosition": "auto",
+      "bracketSpacing": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/test/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    }
+  ]
+}

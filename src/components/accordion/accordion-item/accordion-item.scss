@@ -1,0 +1,108 @@
+/**
+ * @prop --zwe-accordion-border-color: Color of the lines between items.
+ * @prop --zwe-accordion-hover-background: Heading background while hovered.
+ * @prop --zwe-accordion-focus-color: Color of the keyboard focus ring.
+ * @prop --zwe-accordion-icon-color: Color of the arrow.
+ * @prop --zwe-accordion-padding-block: Space above and below the heading.
+ * @prop --zwe-accordion-padding-inline: Space at the start and end of the heading and content.
+ * @prop --zwe-accordion-duration: Length of the open and close animation.
+ */
+
+@use "../../../theme/tokens";
+
+$padding-inline: var(--zwe-accordion-padding-inline, tokens.space(3));
+$duration: var(--zwe-accordion-duration, tokens.$duration);
+
+:host {
+  display: block;
+  font-family: tokens.$font-family;
+  border-block-end: 1px solid
+    var(--zwe-accordion-border-color, tokens.$color-border);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.space(4);
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--zwe-accordion-padding-block, tokens.space(3.5)) $padding-inline;
+  border-radius: tokens.$radius;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--zwe-accordion-hover-background, tokens.$color-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--zwe-accordion-focus-color, tokens.$color-accent);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    background: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  color: var(--zwe-accordion-icon-color, tokens.$color-accent);
+  font-size: 1.25rem;
+  stroke-width: 2.4;
+  transition: transform $duration ease;
+
+  :host([open]) & {
+    transform: rotate(180deg);
+  }
+}
+
+// Animating the grid row lets the panel grow to its content's own height.
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows $duration ease,
+    visibility $duration;
+
+  :host([open]) & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+.clip {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.content {
+  padding: tokens.space(1) $padding-inline tokens.space(5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .panel {
+    transition: none;
+  }
+}

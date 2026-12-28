@@ -1,0 +1,35 @@
+// The light and dark themes. Pages opt in with data-zwe-theme, on <html> or on any part of the page.
+// Everything is inside :where(), so a rule of the page always wins.
+// Colors are written out per theme instead of with light-dark(), because build tools that rewrite
+// light-dark() for older browsers would break a dark area inside a light page.
+
+@mixin dark {
+  color-scheme: dark;
+  --zwe-color-text: #f1f5f2;
+  --zwe-color-background: #0b0d0c;
+  --zwe-color-border: rgb(241 245 242 / 0.24);
+  --zwe-color-hover: rgb(241 245 242 / 0.09);
+  --zwe-color-accent: #6fdca6;
+}
+
+// Light is also the starting point of custom themes.
+:where([data-zwe-theme]) {
+  color-scheme: light;
+  --zwe-color-text: #0b0d0c;
+  --zwe-color-background: #fff;
+  --zwe-color-border: rgb(11 13 12 / 0.22);
+  --zwe-color-hover: rgb(11 13 12 / 0.07);
+  --zwe-color-accent: #0b7a4b;
+  color: var(--zwe-color-text);
+  background-color: var(--zwe-color-background);
+}
+
+:where([data-zwe-theme="dark"]) {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where([data-zwe-theme="auto"]) {
+    @include dark;
+  }
+}
