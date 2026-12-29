@@ -1,0 +1,141 @@
+// Default styles for the page's own tags, such as headings, links and tables.
+//
+// Every selector is inside :where(), so any rule of the page wins, also one for a plain tag.
+// Colors come from the theme. Without one, text and lines follow the page.
+
+@use "@theme/tokens";
+
+$font-code: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+// Pseudo-elements don't work inside :where().
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+:where(body) {
+  margin: 0;
+  font-family: var(--zwe-font-family, system-ui, sans-serif);
+  line-height: 1.55;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: tokens.space(8) tokens.space(3);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:where(h1) {
+  font-size: 2.25rem;
+}
+
+:where(h2) {
+  font-size: 1.75rem;
+}
+
+:where(h3) {
+  font-size: 1.25rem;
+}
+
+:where(h4, h5, h6) {
+  font-size: 1rem;
+}
+
+:where(p, ul, ol, dl, blockquote, figure, pre, table) {
+  margin-block: 0 tokens.space(4);
+}
+
+:where(ul, ol) {
+  padding-inline-start: tokens.space(6);
+}
+
+:where(li) > :where(ul, ol) {
+  margin-block-end: 0;
+}
+
+:where(blockquote, figure) {
+  margin-inline: 0;
+}
+
+:where(blockquote) {
+  padding-inline-start: tokens.space(4);
+  border-inline-start: 3px solid tokens.$color-border;
+}
+
+:where(hr) {
+  margin-block: tokens.space(8);
+  border: 0;
+  border-block-start: 1px solid tokens.$color-border;
+}
+
+// Keeps the outer edges of a card, a dialog or an accordion item even.
+:where(h1, h2, h3, h4, h5, h6):where(:first-child) {
+  margin-block-start: 0;
+}
+
+:where(p, ul, ol, dl, blockquote, figure, pre, table):where(:last-child) {
+  margin-block-end: 0;
+}
+
+:where(a[href]) {
+  color: var(--zwe-color-accent, LinkText);
+}
+
+:where(small) {
+  font-size: 0.875em;
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: $font-code;
+  font-size: 0.9em;
+}
+
+:where(code, kbd, samp) {
+  overflow-wrap: anywhere;
+}
+
+:where(pre) {
+  padding: tokens.space(4);
+  border-radius: tokens.$radius;
+  background-color: tokens.$color-hover;
+  overflow-x: auto;
+}
+
+// The block around it already has the size, and scrolls instead of breaking lines.
+:where(pre) > :where(code, kbd, samp) {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+:where(table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:where(th, td) {
+  padding: tokens.space(2.5) tokens.space(4) tokens.space(2.5) 0;
+  border-block-end: 1px solid tokens.$color-border;
+  text-align: start;
+  vertical-align: top;
+}
+
+:where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+// Browsers give form fields their own small font.
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(input, progress) {
+  accent-color: var(--zwe-color-accent, auto);
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--zwe-color-accent, currentColor);
+  outline-offset: 2px;
+}

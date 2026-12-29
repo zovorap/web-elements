@@ -1,4 +1,5 @@
-import '@zovorap/web-elements/theme.css';
+import '@zovorap/web-elements/app.css';
+import appStyles from './app-styles.js';
 import docs from './generated/docs.json';
 import elements from './elements/index.js';
 import theming from './theming.js';
@@ -205,19 +206,39 @@ const themingView = `
     </section>
   </div>`;
 
+const appStylesView = `
+  <div class="view" id="app-styles" hidden>
+    <div class="field">
+      <div class="head"><h1>App styles</h1><p>${prose(appStyles.summary)}</p></div>
+    </div>
+    <section class="section"><h2>Use them</h2>${exampleList(appStyles.examples(PACKAGE))}</section>
+    <section class="section">
+      <h2>What it styles</h2>
+      ${table(
+        ['Tag', 'What it gets'],
+        appStyles.tags.map(row => row.map(prose)),
+      )}
+    </section>
+  </div>`;
+
 const menuGroup = (title, pages) => `
   <section>
     <h2>${title}</h2>
     <ul>${pages.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
   </section>`;
 
+// Links to the package and not to this exact version, which may not be published yet.
+document.querySelector('#version').innerHTML =
+  `<a href="https://www.npmjs.com/package/${PACKAGE}" aria-label="v${__VERSION__} on npm" target="_blank">v${__VERSION__}</a>`;
+
 document.querySelector('#links').innerHTML =
   menuGroup('Guide', [
     { id: 'start', title: 'Getting started' },
     { id: 'theming', title: 'Theming' },
+    { id: 'app-styles', title: 'App styles' },
   ]) + menuGroup('Elements', elements);
 document.querySelector('#main').innerHTML =
-  startView + themingView + elements.map(elementView).join('');
+  startView + themingView + appStylesView + elements.map(elementView).join('');
 
 /** The playground's current markup, without what the elements add to themselves. */
 function currentMarkup(live) {

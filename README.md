@@ -71,16 +71,44 @@ To change a color in every theme, use the selector `[data-zwe-theme]`.
 | `--zwe-color-accent`     | Icons, buttons and the keyboard focus ring                               |
 | `--zwe-color-danger`     | Buttons for actions that delete or can't be undone                       |
 | `--zwe-color-shadow`     | Shadows, `rgb(0 0 0 / 0.3)` by default. The same in light and dark       |
-| `--zwe-font-family`      | Font of the elements. Follows the page by default                        |
+| `--zwe-font-family`      | Font of the elements, and of the page with `app.css`                     |
 | `--zwe-space`            | Unit that all spacing is a multiple of, `0.25rem` by default             |
 | `--zwe-radius`           | Corner rounding, `0` by default and `0.25rem` on buttons                 |
 | `--zwe-duration`         | Length of animations, `200ms` by default                                 |
 
 An element's own variables, such as `--zwe-accordion-border-color`, win over the theme.
 
+## App styles
+
+`app.css` styles a whole app with one import. It has everything in `theme.css`, and default styles for plain tags: headings, text, links, lists, code, tables and the focus ring.
+
+```js
+import '@zovorap/web-elements/app.css';
+```
+
+```html
+<html data-zwe-theme="auto">
+```
+
+In SCSS, with a build tool that finds npm packages, such as Vite:
+
+```scss
+@use "@zovorap/web-elements/app.css";
+```
+
+Without a build step:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zovorap/web-elements@0.1/dist/web-elements/app.css">
+```
+
+Your own rules win over the ones for plain tags, whichever loads first. A selector such as `h1` is enough.
+
+Use `theme.css` instead if you want the themes and buttons, but no changes to your own tags. You never need both.
+
 ## Buttons
 
-Buttons are CSS classes for your own tags. They come with the theme's stylesheet, and work with or without a theme:
+Buttons are CSS classes for your own tags. They come with `theme.css` and `app.css`, and work with or without a theme:
 
 ```js
 import '@zovorap/web-elements/theme.css';

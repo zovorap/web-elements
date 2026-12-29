@@ -22,7 +22,6 @@
 }
 
 * {
-  box-sizing: border-box;
   min-width: 0;
 }
 
@@ -31,57 +30,34 @@ html {
 }
 
 body {
-  margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px / 1.55 Inter,
-    system-ui,
-    sans-serif;
+  font-family: Inter, system-ui, sans-serif;
   overflow-x: clip;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--display);
-  line-height: 1.1;
+// The basic look comes from the library's own app.css. The rest of this file is only for this page.
+// The sample on the page about app.css shows it unchanged.
+:is(h1, h2, h3, h4, p, pre, table):not(.defaults *) {
+  // The grids of this page set the space between things.
   margin: 0;
-  text-wrap: balance;
 }
 
-h1 {
+:is(h1, h2, h3):not(.defaults *) {
+  font-family: var(--display);
+  line-height: 1.1;
+}
+
+h1:not(.defaults *) {
   font-size: clamp(34px, 5vw, 52px);
 }
 
-h2 {
-  font-size: 28px;
-}
-
-h3 {
-  font-size: 19px;
-}
-
 p {
-  margin: 0;
   max-width: 66ch;
 }
 
-a {
-  color: inherit;
-}
-
-code {
-  font: 0.9em / 1.5 var(--mono);
-  overflow-wrap: anywhere;
-}
-
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
 .brand {
+  color: inherit;
   font: 700 18px var(--display);
   text-decoration: none;
   white-space: nowrap;
@@ -150,7 +126,13 @@ main:focus {
 
   .brand {
     display: none;
-    padding: 24px 24px 8px;
+    padding: 24px 24px 0;
+  }
+
+  .version {
+    padding: 16px 24px 0;
+    font-size: 14px;
+    color: var(--soft);
   }
 }
 
@@ -320,7 +302,6 @@ select {
   width: 22px;
   height: 22px;
   margin: 0;
-  accent-color: light-dark(#0f766e, #4fc4b8);
 }
 
 button.plain {
@@ -348,15 +329,10 @@ button.plain {
   color: var(--ink);
 
   pre {
-    margin: 0;
     padding: 18px;
     flex: 1;
-    overflow-x: auto;
-
-    code {
-      overflow-wrap: normal;
-      font-size: 14px;
-    }
+    background: none;
+    font-size: 14px;
   }
 
   button {
@@ -434,26 +410,11 @@ button.plain {
   }
 }
 
-h4 {
-  margin: 0;
-  font-size: 16px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
+table:not(.defaults *) {
   font-size: 15px;
 }
 
-th,
-td {
-  text-align: start;
-  vertical-align: top;
-  padding: 10px 16px 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-th {
+th:not(.defaults *) {
   color: var(--soft);
   font-weight: 500;
 }
@@ -465,7 +426,7 @@ ul.notes {
   gap: 10px;
 }
 
-small {
+small:not(.defaults *) {
   color: var(--soft);
   font-weight: 400;
   margin-inline-start: 8px;
@@ -499,6 +460,10 @@ small {
     .brand {
       display: block;
     }
+
+    .version {
+      padding-top: 4px;
+    }
   }
 }
 
@@ -515,18 +480,18 @@ small {
 }
 
 @media (max-width: 600px) {
-  thead {
+  thead:not(.defaults *) {
     display: none;
   }
 
-  tr {
+  tr:not(.defaults *) {
     display: grid;
     gap: 4px;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  td {
+  td:not(.defaults *) {
     border: 0;
     padding: 0;
   }

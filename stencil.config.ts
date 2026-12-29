@@ -1,6 +1,7 @@
 import type { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
 import { sassImporter } from './scripts/aliases.mjs';
+import { appStyles } from './scripts/app-styles.mjs';
 
 export const config: Config = {
   namespace: 'web-elements',
@@ -20,6 +21,8 @@ export const config: Config = {
       externalRuntime: false,
       generateTypeDeclarations: true,
     },
+    // Makes dist/web-elements/app.css, which npm users import as app.css.
+    appStyles,
     { type: 'docs-readme', footer: '' },
     // Read by the demo page to build its reference tables and controls.
     { type: 'docs-json', file: 'demo/generated/docs.json' },
