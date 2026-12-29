@@ -5,13 +5,14 @@
     <title>Web elements</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Try every element in the library, change its options live and read its documentation." />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" />
     <link rel="stylesheet" href="./style.scss" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
-      <a class="brand" href="#start">Web elements</a>
+      <a class="brand" href="#start"><span class="logo" aria-hidden="true"></span>Web elements</a>
       <button class="plain" type="button" popovertarget="menu">
         <zwe-icon name="menu"></zwe-icon>
         Menu
@@ -19,7 +20,7 @@
     </header>
     <!-- Always visible on wide screens. On narrow ones it is a popover that the button above opens. -->
     <nav class="menu" id="menu" aria-label="Library" popover>
-      <a class="brand" href="#start">Web elements</a>
+      <a class="brand" href="#start"><span class="logo" aria-hidden="true"></span>Web elements</a>
       <p class="version" id="version"></p>
       <div id="links"></div>
       <label class="theme">

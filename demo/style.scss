@@ -57,10 +57,22 @@ p {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: inherit;
   font: 700 18px var(--display);
   text-decoration: none;
   white-space: nowrap;
+}
+
+// main.js puts the logo in here.
+.logo {
+  --logo-block: light-dark(#2fa89c, #a5e6de);
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
 }
 
 .skip {
@@ -458,11 +470,13 @@ small:not(.defaults *) {
     height: 100dvh;
 
     .brand {
-      display: block;
+      display: flex;
     }
 
+    // A line like the one above the theme picker, so the list scrolls between the two.
     .version {
-      padding-top: 4px;
+      padding-block: 4px 20px;
+      border-bottom: 1px solid var(--line);
     }
   }
 }

@@ -2,7 +2,7 @@
 
 ## Lucide
 
-The drawings of `zwe-icon` come from [Lucide](https://lucide.dev). They were joined into single paths.
+The drawings of `zwe-icon` come from [Lucide](https://lucide.dev). They were joined into single paths. The `web-elements` icon is this library's own logo and not part of Lucide.
 
 ```
 ISC License

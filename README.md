@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/zovorap/web-elements/main/demo/assets/logo-light.svg" alt="" width="96" height="96">
+
 # web-elements
 
 Library of web elements. They are accessible custom elements built with [Stencil](https://stenciljs.com), so they work with or without a framework.

@@ -1,5 +1,6 @@
 import '@zovorap/web-elements/app.css';
 import appStyles from './app-styles.js';
+import logo from './assets/logo.svg?raw';
 import docs from './generated/docs.json';
 import elements from './elements/index.js';
 import theming from './theming.js';
@@ -226,6 +227,11 @@ const menuGroup = (title, pages) => `
     <h2>${title}</h2>
     <ul>${pages.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
   </section>`;
+
+// Inside the page, the logo follows the theme picker and the accent color.
+for (const place of document.querySelectorAll('.logo')) {
+  place.innerHTML = logo;
+}
 
 // Links to the package and not to this exact version, which may not be published yet.
 document.querySelector('#version').innerHTML =

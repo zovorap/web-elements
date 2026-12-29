@@ -1,4 +1,5 @@
 // The drawings of zwe-icon, from Lucide (https://lucide.dev). See THIRD_PARTY_LICENSES.md.
+// Only `web-elements` is our own: the library's logo in one color.
 //
 // To add an icon, add a line with its name and its path on a 24 by 24 grid. The name then works
 // everywhere, including in types, docs and the demo.
@@ -60,5 +61,7 @@ export const icons = {
     'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01',
   upload: 'M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4',
   user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z',
+  'web-elements':
+    'M7 5l-5 7 5 7M17 5l5 7-5 7M10 9h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z',
   x: 'M18 6 6 18M6 6l12 12',
 };
