@@ -2,6 +2,8 @@
 
 Library of web elements. They are accessible custom elements built with [Stencil](https://stenciljs.com), so they work with or without a framework.
 
+Try them on the [demo page](https://webelements.web.app).
+
 | Element        | Tags                                  |
 | -------------- | ------------------------------------- |
 | Accordion      | `zwe-accordion`, `zwe-accordion-item` |

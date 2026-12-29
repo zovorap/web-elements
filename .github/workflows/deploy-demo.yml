@@ -1,0 +1,34 @@
+# Builds the demo page and publishes it to https://webelements.web.app
+name: Deploy demo
+
+on:
+  push:
+    branches: [ main ]
+  # Adds a "Run workflow" button on the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push waits for the running deploy instead of stopping it halfway.
+concurrency:
+  group: demo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run demo:build
+      # The site comes from firebase.json, the key from the repository's secrets.
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: zovorap-web-elements
+          channelId: live
