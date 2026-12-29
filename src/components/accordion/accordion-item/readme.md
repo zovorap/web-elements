@@ -13,17 +13,17 @@ A heading that shows or hides its content. Use it inside `zwe-accordion`, or on 
 
 | Property       | Attribute       | Description                                                                       | Type                    | Default |
 | -------------- | --------------- | --------------------------------------------------------------------------------- | ----------------------- | ------- |
-| `disabled`     | `disabled`      | Stops people from opening or closing the item. It can still be changed from code. | `boolean`               | `false` |
 | `heading`      | `heading`       | Heading text.                                                                     | `string`                | `''`    |
 | `headingLevel` | `heading-level` | Heading level, from 2 to 6. Inside `zwe-accordion`, the parent sets this.         | `2 \| 3 \| 4 \| 5 \| 6` | `3`     |
-| `open`         | `open`          | Whether the content is visible.                                                   | `boolean`               | `false` |
+| `isDisabled`   | `is-disabled`   | Stops people from opening or closing the item. It can still be changed from code. | `boolean`               | `false` |
+| `isOpen`       | `is-open`       | Whether the content is visible.                                                   | `boolean`               | `false` |
 
 
 ## Events
 
-| Event       | Description                                                             | Type                              |
-| ----------- | ----------------------------------------------------------------------- | --------------------------------- |
-| `zweToggle` | Fires after the item opens or closes, whether by a person or from code. | `CustomEvent<{ open: boolean; }>` |
+| Event       | Description                                                             | Type                                |
+| ----------- | ----------------------------------------------------------------------- | ----------------------------------- |
+| `zweToggle` | Fires after the item opens or closes, whether by a person or from code. | `CustomEvent<{ isOpen: boolean; }>` |
 
 
 ## Slots

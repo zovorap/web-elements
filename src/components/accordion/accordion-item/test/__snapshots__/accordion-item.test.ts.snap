@@ -32,7 +32,7 @@ exports[`markup > matches the snapshot: closed 1`] = `
 `;
 
 exports[`markup > matches the snapshot: disabled 1`] = `
-<zwe-accordion-item heading="Title" disabled class="hydrated">
+<zwe-accordion-item heading="Title" is-disabled class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
     <h3 class="heading">
       <button id="button" part="button" type="button" aria-expanded="false" aria-controls="panel" disabled>
@@ -126,7 +126,7 @@ exports[`markup > matches the snapshot: heading slot 1`] = `
 `;
 
 exports[`markup > matches the snapshot: open 1`] = `
-<zwe-accordion-item heading="Title" open class="hydrated">
+<zwe-accordion-item heading="Title" is-open class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
     <h3 class="heading">
       <button id="button" part="button" type="button" aria-expanded="true" aria-controls="panel">

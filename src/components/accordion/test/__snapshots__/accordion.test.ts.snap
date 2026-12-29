@@ -5,7 +5,7 @@ exports[`markup > matches the snapshot 1`] = `
   <mock:shadow-root>
     <slot></slot>
   </mock:shadow-root>
-  <zwe-accordion-item id="a" heading="First" open class="hydrated">
+  <zwe-accordion-item id="a" heading="First" is-open class="hydrated">
     <mock:shadow-root shadowrootdelegatesfocus>
       <h3 class="heading">
         <button id="button" part="button" type="button" aria-expanded="true" aria-controls="panel">
@@ -93,12 +93,12 @@ exports[`markup > matches the snapshot 1`] = `
 </zwe-accordion>
 `;
 
-exports[`markup > matches the snapshot with multiple and a heading level 1`] = `
-<zwe-accordion multiple heading-level="4" class="hydrated">
+exports[`markup > matches the snapshot with is-multiple and a heading level 1`] = `
+<zwe-accordion is-multiple heading-level="4" class="hydrated">
   <mock:shadow-root>
     <slot></slot>
   </mock:shadow-root>
-  <zwe-accordion-item id="a" heading="First" open class="hydrated">
+  <zwe-accordion-item id="a" heading="First" is-open class="hydrated">
     <mock:shadow-root shadowrootdelegatesfocus>
       <h4 class="heading">
         <button id="button" part="button" type="button" aria-expanded="true" aria-controls="panel">

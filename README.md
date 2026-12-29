@@ -2,11 +2,12 @@
 
 Library of web elements. They are accessible custom elements built with [Stencil](https://stenciljs.com), so they work with or without a framework.
 
-| Element   | Tags                                  |
-| --------- | ------------------------------------- |
-| Accordion | `zwe-accordion`, `zwe-accordion-item` |
-| Button    | CSS class `zwe-button`                |
-| Icon      | `zwe-icon`                            |
+| Element        | Tags                                  |
+| -------------- | ------------------------------------- |
+| Accordion      | `zwe-accordion`, `zwe-accordion-item` |
+| Busy indicator | `zwe-busy-indicator`                  |
+| Button         | CSS class `zwe-button`                |
+| Icon           | `zwe-icon`                            |
 
 ## Use
 
@@ -21,7 +22,7 @@ import '@zovorap/web-elements/components/zwe-accordion-item.js';
 
 ```html
 <zwe-accordion>
-  <zwe-accordion-item heading="Can I return something?" open>Yes, within 30 days.</zwe-accordion-item>
+  <zwe-accordion-item heading="Can I return something?" is-open>Yes, within 30 days.</zwe-accordion-item>
   <zwe-accordion-item heading="Do you ship abroad?">To most of Europe.</zwe-accordion-item>
 </zwe-accordion>
 ```
@@ -101,6 +102,33 @@ Put a `<zwe-icon>` before or after the label, or use it alone with a `label` for
 
 The classes don't reach into the shadow DOM of other custom elements. Import the stylesheet there too if you need them.
 
+## Busy indicator
+
+It covers the closest parent that has a CSS `position`. Turn it on and off with `is-busy`:
+
+```html
+<section style="position: relative">
+  <zwe-busy-indicator id="orders" label="Loading orders"></zwe-busy-indicator>
+  …
+</section>
+```
+
+```js
+const indicator = document.querySelector('#orders');
+
+indicator.isBusy = true;
+await loadOrders();
+indicator.isBusy = false;
+```
+
+It appears after `delay` (500 ms) and then stays for at least `min-duration` (1000 ms), so short waits show nothing and it never just flashes.
+
+Use `placement="page"` to cover the whole page, or `placement="inline"` to put it in text or in a button. Choose between `type="spinner"` and `type="dots"`. Set `label` to show a text with it. Without one, screen readers announce "Loading".
+
+When text next to it already says what is happening, such as "Saving" in a button, add `aria-hidden="true"`, so that screen readers skip it.
+
+It blocks the mouse but not the keyboard. Put `inert` on the content below it while people have to wait.
+
 ## Icons
 
 ```html
@@ -126,6 +154,8 @@ Needs Node.js 22.12 or later.
 | `npm run demo:build` | Builds the demo page into `demo-dist`                                                                     |
 
 Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files.
+
+Names of boolean properties, constants and members start with `is`, `has`, `should` or a similar word, such as `isOpen`. The attribute follows the property: `is-open`.
 
 Import from other folders with an alias instead of a `../` path, in TypeScript, JavaScript and SCSS. Files in the same folder use `./`. The aliases are listed under `paths` in `tsconfig.json`, and every tool reads them from there:
 

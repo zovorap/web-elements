@@ -28,11 +28,11 @@ describe('markup', () => {
     ['closed', '<zwe-accordion-item heading="Title">Text</zwe-accordion-item>'],
     [
       'open',
-      '<zwe-accordion-item heading="Title" open>Text</zwe-accordion-item>',
+      '<zwe-accordion-item heading="Title" is-open>Text</zwe-accordion-item>',
     ],
     [
       'disabled',
-      '<zwe-accordion-item heading="Title" disabled>Text</zwe-accordion-item>',
+      '<zwe-accordion-item heading="Title" is-disabled>Text</zwe-accordion-item>',
     ],
     [
       'heading slot',
@@ -54,17 +54,17 @@ describe('behavior', () => {
       '<zwe-accordion-item heading="Title">Text</zwe-accordion-item>',
     );
     await userEvent.click(button);
-    expect(item.open).toBe(true);
+    expect(item.isOpen).toBe(true);
     await userEvent.click(button);
-    expect(item.open).toBe(false);
+    expect(item.isOpen).toBe(false);
   });
 
   it('ignores clicks while disabled', async () => {
     const { item, button } = await mount(
-      '<zwe-accordion-item heading="Title" disabled>Text</zwe-accordion-item>',
+      '<zwe-accordion-item heading="Title" is-disabled>Text</zwe-accordion-item>',
     );
     button.click();
-    expect(item.open).toBe(false);
+    expect(item.isOpen).toBe(false);
   });
 
   it('hides closed content and exposes the state', async () => {
@@ -74,7 +74,7 @@ describe('behavior', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(getComputedStyle(panel).visibility).toBe('hidden');
     expect(panel.offsetHeight).toBe(0);
-    item.open = true;
+    item.isOpen = true;
     await settle();
     expect(button.getAttribute('aria-expanded')).toBe('true');
     expect(getComputedStyle(panel).visibility).toBe('visible');

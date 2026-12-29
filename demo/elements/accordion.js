@@ -10,7 +10,7 @@ export default {
 
   playground: `
 <zwe-accordion>
-  <zwe-accordion-item heading="When will my order arrive?" open>
+  <zwe-accordion-item heading="When will my order arrive?" is-open>
     Orders placed before 2 pm leave the same day and take two to four working days.
   </zwe-accordion-item>
   <zwe-accordion-item heading="Can I return something?">
@@ -31,11 +31,11 @@ export default {
   examples: [
     {
       title: 'Several open at once',
-      text: 'Opening an item normally closes the others. Add `multiple` when people need to compare sections.',
+      text: 'Opening an item normally closes the others. Add `is-multiple` when people need to compare sections.',
       html: `
-<zwe-accordion multiple>
-  <zwe-accordion-item heading="Free plan" open>Three projects and one member.</zwe-accordion-item>
-  <zwe-accordion-item heading="Team plan" open>Unlimited projects and ten members.</zwe-accordion-item>
+<zwe-accordion is-multiple>
+  <zwe-accordion-item heading="Free plan" is-open>Three projects and one member.</zwe-accordion-item>
+  <zwe-accordion-item heading="Team plan" is-open>Unlimited projects and ten members.</zwe-accordion-item>
 </zwe-accordion>`,
     },
     {
@@ -59,7 +59,7 @@ export default {
       html: `
 <zwe-accordion>
   <zwe-accordion-item heading="Your details">Name and email address.</zwe-accordion-item>
-  <zwe-accordion-item heading="Review" disabled>Finish your details first.</zwe-accordion-item>
+  <zwe-accordion-item heading="Review" is-disabled>Finish your details first.</zwe-accordion-item>
 </zwe-accordion>`,
     },
     {
@@ -86,7 +86,7 @@ export default {
   }
 </style>
 <zwe-accordion class="boxed">
-  <zwe-accordion-item heading="Opening hours" open>Every day from 9 to 18.</zwe-accordion-item>
+  <zwe-accordion-item heading="Opening hours" is-open>Every day from 9 to 18.</zwe-accordion-item>
   <zwe-accordion-item heading="Getting here">Tram 4 stops at the door.</zwe-accordion-item>
 </zwe-accordion>`,
     },

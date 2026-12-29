@@ -7,7 +7,7 @@ const looks = ['--primary', '--secondary', '--tertiary', '--text', '--danger'];
 const toggle = name => ({
   label: name,
   read: button => button.classList.contains(name),
-  write: (button, on) => button.classList.toggle(name, on),
+  write: (button, isOn) => button.classList.toggle(name, isOn),
 });
 
 const contents = {
@@ -62,8 +62,8 @@ export default {
     {
       label: 'disabled attribute',
       read: button => button.disabled,
-      write: (button, on) => {
-        button.disabled = on;
+      write: (button, isOn) => {
+        button.disabled = isOn;
       },
     },
   ],
@@ -122,12 +122,12 @@ export default {
       text: 'Colors, spacing and corners follow the [theme](#theming). For one kind of button, normal CSS with a class of your own works. Load it after `theme.css`.',
       html: `
 <style>
-  .round {
+  .--round {
     border-radius: 99px;
   }
 </style>
 <div class="row">
-  <button class="zwe-button --primary round" type="button">Sign up</button>
+  <button class="zwe-button --primary --round" type="button">Sign up</button>
 </div>`,
     },
   ],

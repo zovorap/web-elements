@@ -21,12 +21,12 @@ export class ZweAccordion {
   @Element() el!: HTMLElement;
 
   /** Lets several items stay open at the same time. */
-  @Prop({ reflect: true }) multiple = false;
+  @Prop({ reflect: true }) isMultiple = false;
 
   /** Heading level given to every item, from 2 to 6. Pick the one that fits your page outline. */
   @Prop() headingLevel: HeadingLevel = 3;
 
-  @Watch('multiple')
+  @Watch('isMultiple')
   @Watch('headingLevel')
   sync() {
     const items = this.items();
@@ -35,9 +35,9 @@ export class ZweAccordion {
       item.headingLevel = this.headingLevel;
     }
 
-    if (!this.multiple) {
-      for (const item of items.filter(item => item.open).slice(1)) {
-        item.open = false;
+    if (!this.isMultiple) {
+      for (const item of items.filter(item => item.isOpen).slice(1)) {
+        item.isOpen = false;
       }
     }
   }
@@ -48,13 +48,13 @@ export class ZweAccordion {
     const target = event.target as HTMLZweAccordionItemElement;
 
     // Toggles from a nested accordion bubble through here too.
-    if (this.multiple || !event.detail.open || !items.includes(target)) {
+    if (this.isMultiple || !event.detail.isOpen || !items.includes(target)) {
       return;
     }
 
     for (const item of items) {
       if (item !== target) {
-        item.open = false;
+        item.isOpen = false;
       }
     }
   }
@@ -73,7 +73,7 @@ export class ZweAccordion {
 
     // Only react on an item's own button, never on fields or links inside a panel.
     const origin = event.composedPath()[0] as HTMLElement;
-    const items = this.items().filter(item => !item.disabled);
+    const items = this.items().filter(item => !item.isDisabled);
     const index = items.findIndex(
       item => item === event.target && item.shadowRoot?.contains(origin),
     );
@@ -97,18 +97,18 @@ export class ZweAccordion {
     items[next].focus();
   }
 
-  private items() {
-    return Array.from(this.el.children).filter(
-      (child): child is HTMLZweAccordionItemElement =>
-        child.localName === ITEM_TAG,
-    );
-  }
-
   render() {
     return (
       <Host>
         <slot onSlotchange={() => this.sync()}></slot>
       </Host>
+    );
+  }
+
+  private items() {
+    return Array.from(this.el.children).filter(
+      (child): child is HTMLZweAccordionItemElement =>
+        child.localName === ITEM_TAG,
     );
   }
 }

@@ -2,7 +2,7 @@ import tokens from '@theme/tokens.scss?raw';
 
 const accordion = `
   <zwe-accordion>
-    <zwe-accordion-item heading="Opening hours" open>Every day from 9 to 18.</zwe-accordion-item>
+    <zwe-accordion-item heading="Opening hours" is-open>Every day from 9 to 18.</zwe-accordion-item>
     <zwe-accordion-item heading="Getting here">Tram 4 stops at the door.</zwe-accordion-item>
   </zwe-accordion>`;
 

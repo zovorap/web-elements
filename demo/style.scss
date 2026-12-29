@@ -157,6 +157,8 @@ nav {
 }
 
 .live {
+  // The busy indicator covers this box, unless it is set to cover the page.
+  position: relative;
   min-height: 270px;
   font-size: 17px;
 }
@@ -167,6 +169,12 @@ nav {
   display: grid;
   gap: 22px;
   align-content: start;
+}
+
+// Stays above a busy indicator that covers the page, so that people can turn it off again.
+.stage:has(.live [placement="page"]) > .controls {
+  position: relative;
+  z-index: 1001;
 }
 
 fieldset {

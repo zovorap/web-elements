@@ -70,7 +70,7 @@ button {
   stroke-width: 2.4;
   transition: transform $duration ease;
 
-  :host([open]) & {
+  :host([is-open]) & {
     transform: rotate(180deg);
   }
 }
@@ -84,7 +84,7 @@ button {
     grid-template-rows $duration ease,
     visibility $duration;
 
-  :host([open]) & {
+  :host([is-open]) & {
     grid-template-rows: 1fr;
     visibility: visible;
   }

@@ -1,0 +1,173 @@
+/**
+ * @prop --zwe-busy-indicator-color: Color of the animation. The accent color by default, and the text color with `inline`.
+ * @prop --zwe-busy-indicator-size: Size of the animation. `3rem` by default, and as large as the text with `inline`.
+ * @prop --zwe-busy-indicator-background: Layer over the content. A see-through page background by default.
+ * @prop --zwe-busy-indicator-duration: Length of one turn of the outer circle, `0.8s` by default, or of one round of the dots, `1s` by default. The inner circle takes three quarters of it.
+ */
+
+@use "@theme/tokens";
+
+$duration-spinner: var(--zwe-busy-indicator-duration, 0.8s);
+$duration-dots: var(--zwe-busy-indicator-duration, 1s);
+
+// The host has no box of its own, so it takes no space while nothing is going on.
+:host {
+  display: contents;
+  border-radius: inherit;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+// Only for screen readers.
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.box {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.space(3);
+  border-radius: inherit;
+  background: var(
+    --zwe-busy-indicator-background,
+    color-mix(in srgb, var(--zwe-color-background, Canvas) 75%, transparent)
+  );
+  font-family: tokens.$font-family;
+  cursor: progress;
+
+  &.--page {
+    position: fixed;
+    z-index: 1000;
+    border-radius: 0;
+  }
+
+  &.--inline {
+    position: static;
+    display: inline-flex;
+    flex: none;
+    flex-direction: row;
+    gap: tokens.space(2);
+    // A margin on the host would do nothing without a box, so it is applied here.
+    margin: inherit;
+    background: none;
+    vertical-align: -0.125em;
+    cursor: inherit;
+  }
+}
+
+.animation {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--zwe-busy-indicator-color, tokens.$color-accent);
+  font-size: var(--zwe-busy-indicator-size, 3rem);
+
+  // The text color stays visible inside a filled button, the accent color would not.
+  .--inline & {
+    color: var(--zwe-busy-indicator-color, currentColor);
+    font-size: var(--zwe-busy-indicator-size, 1em);
+  }
+}
+
+// Two circles that turn in opposite directions. The lines are in the icon's own unit, 1/24 of its size.
+.--spinner {
+  // The outer line is a twentieth of the circle's width, and the inner one three quarters of that.
+  --outer-line: 0.95;
+  --inner-line: 1.26;
+  display: grid;
+  place-items: center;
+
+  // At the size of text, such thin lines would be hard to see.
+  .--inline & {
+    --outer-line: 2;
+    --inner-line: 3;
+  }
+
+  > * {
+    grid-area: 1 / 1;
+    stroke-width: var(--outer-line);
+    animation: spin $duration-spinner linear infinite;
+  }
+
+  > .inner {
+    font-size: 0.55em;
+    stroke-width: var(--inner-line);
+    opacity: 0.55;
+    animation-duration: calc(#{$duration-spinner} * 0.75);
+    animation-direction: reverse;
+  }
+}
+
+.--dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  > * {
+    inline-size: 0.26em;
+    block-size: 0.26em;
+    border-radius: 50%;
+    background: currentColor;
+    // High contrast mode would paint them in the background color.
+    forced-color-adjust: none;
+    animation: pulse $duration-dots ease-in-out infinite both;
+  }
+
+  > :nth-child(2) {
+    animation-delay: calc(#{$duration-dots} * 0.15);
+  }
+
+  > :nth-child(3) {
+    animation-delay: calc(#{$duration-dots} * 0.3);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.4);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+// It still has to look busy, so it fades slowly instead of moving.
+@media (prefers-reduced-motion: reduce) {
+  .animation {
+    animation: fade calc(#{$duration-dots} * 2.5) ease-in-out infinite;
+
+    > * {
+      animation: none;
+    }
+  }
+}

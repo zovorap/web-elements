@@ -31,10 +31,10 @@ export class ZweAccordionItem {
   @Prop() heading = '';
 
   /** Whether the content is visible. */
-  @Prop({ reflect: true, mutable: true }) open = false;
+  @Prop({ reflect: true, mutable: true }) isOpen = false;
 
   /** Stops people from opening or closing the item. It can still be changed from code. */
-  @Prop({ reflect: true }) disabled = false;
+  @Prop({ reflect: true }) isDisabled = false;
 
   /** Heading level, from 2 to 6. Inside `zwe-accordion`, the parent sets this. */
   @Prop() headingLevel: HeadingLevel = 3;
@@ -42,9 +42,9 @@ export class ZweAccordionItem {
   /** Fires after the item opens or closes, whether by a person or from code. */
   @Event({ cancelable: false }) zweToggle!: EventEmitter<ToggleDetail>;
 
-  @Watch('open')
-  onOpenChange(open: boolean) {
-    this.zweToggle.emit({ open });
+  @Watch('isOpen')
+  onOpenChange(isOpen: boolean) {
+    this.zweToggle.emit({ isOpen });
   }
 
   render() {
@@ -57,10 +57,10 @@ export class ZweAccordionItem {
             id="button"
             part="button"
             type="button"
-            aria-expanded={String(this.open)}
+            aria-expanded={String(this.isOpen)}
             aria-controls="panel"
-            disabled={this.disabled}
-            onClick={() => (this.open = !this.open)}
+            disabled={this.isDisabled}
+            onClick={() => (this.isOpen = !this.isOpen)}
           >
             <span class="label">
               <slot name="heading">{this.heading}</slot>

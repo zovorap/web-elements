@@ -7,9 +7,11 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeadingLevel } from "./components/accordion/accordion.model";
 import { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
+import { BusyPlacement, BusyType } from "./components/busy-indicator/busy-indicator.model";
 import { IconName } from "./components/icon/icon.model";
 export { HeadingLevel } from "./components/accordion/accordion.model";
 export { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
+export { BusyPlacement, BusyType } from "./components/busy-indicator/busy-indicator.model";
 export { IconName } from "./components/icon/icon.model";
 export namespace Components {
     /**
@@ -25,17 +27,12 @@ export namespace Components {
           * Lets several items stay open at the same time.
           * @default false
          */
-        "multiple": boolean;
+        "isMultiple": boolean;
     }
     /**
      * A heading that shows or hides its content. Use it inside `zwe-accordion`, or on its own.
      */
     interface ZweAccordionItem {
-        /**
-          * Stops people from opening or closing the item. It can still be changed from code.
-          * @default false
-         */
-        "disabled": boolean;
         /**
           * Heading text.
           * @default ''
@@ -47,10 +44,51 @@ export namespace Components {
          */
         "headingLevel": HeadingLevel;
         /**
+          * Stops people from opening or closing the item. It can still be changed from code.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
           * Whether the content is visible.
           * @default false
          */
-        "open": boolean;
+        "isOpen": boolean;
+    }
+    /**
+     * Shows that something is loading or being saved, over a part of the page, over all of it, or in a line of text.
+     * Turn it on and off with `is-busy`. Short waits show nothing, and it never just flashes.
+     */
+    interface ZweBusyIndicator {
+        /**
+          * How many milliseconds to wait before it appears, so that short waits show nothing.
+          * @default 500
+         */
+        "delay": number;
+        /**
+          * Whether something is going on.
+          * @default false
+         */
+        "isBusy": boolean;
+        /**
+          * Text below the animation, or next to it with `inline`. Without it, screen readers announce "Loading".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * How many milliseconds it stays at least once it has appeared, so that it doesn't flash.
+          * @default 1000
+         */
+        "minDuration": number;
+        /**
+          * What it covers: the closest parent with a CSS `position`, the whole `page`, or nothing with `inline`.
+          * @default 'parent'
+         */
+        "placement": BusyPlacement;
+        /**
+          * How it looks.
+          * @default 'spinner'
+         */
+        "type": BusyType;
     }
     /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
@@ -103,6 +141,16 @@ declare global {
         new (): HTMLZweAccordionItemElement;
     };
     /**
+     * Shows that something is loading or being saved, over a part of the page, over all of it, or in a line of text.
+     * Turn it on and off with `is-busy`. Short waits show nothing, and it never just flashes.
+     */
+    interface HTMLZweBusyIndicatorElement extends Components.ZweBusyIndicator, HTMLStencilElement {
+    }
+    var HTMLZweBusyIndicatorElement: {
+        prototype: HTMLZweBusyIndicatorElement;
+        new (): HTMLZweBusyIndicatorElement;
+    };
+    /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
      * and the line thickness with `stroke-width`.
      */
@@ -115,6 +163,7 @@ declare global {
     interface HTMLElementTagNameMap {
         "zwe-accordion": HTMLZweAccordionElement;
         "zwe-accordion-item": HTMLZweAccordionItemElement;
+        "zwe-busy-indicator": HTMLZweBusyIndicatorElement;
         "zwe-icon": HTMLZweIconElement;
     }
 }
@@ -134,17 +183,12 @@ declare namespace LocalJSX {
           * Lets several items stay open at the same time.
           * @default false
          */
-        "multiple"?: boolean;
+        "isMultiple"?: boolean;
     }
     /**
      * A heading that shows or hides its content. Use it inside `zwe-accordion`, or on its own.
      */
     interface ZweAccordionItem {
-        /**
-          * Stops people from opening or closing the item. It can still be changed from code.
-          * @default false
-         */
-        "disabled"?: boolean;
         /**
           * Heading text.
           * @default ''
@@ -156,14 +200,55 @@ declare namespace LocalJSX {
          */
         "headingLevel"?: HeadingLevel;
         /**
-          * Fires after the item opens or closes, whether by a person or from code.
+          * Stops people from opening or closing the item. It can still be changed from code.
+          * @default false
          */
-        "onZweToggle"?: (event: ZweAccordionItemCustomEvent<ToggleDetail>) => void;
+        "isDisabled"?: boolean;
         /**
           * Whether the content is visible.
           * @default false
          */
-        "open"?: boolean;
+        "isOpen"?: boolean;
+        /**
+          * Fires after the item opens or closes, whether by a person or from code.
+         */
+        "onZweToggle"?: (event: ZweAccordionItemCustomEvent<ToggleDetail>) => void;
+    }
+    /**
+     * Shows that something is loading or being saved, over a part of the page, over all of it, or in a line of text.
+     * Turn it on and off with `is-busy`. Short waits show nothing, and it never just flashes.
+     */
+    interface ZweBusyIndicator {
+        /**
+          * How many milliseconds to wait before it appears, so that short waits show nothing.
+          * @default 500
+         */
+        "delay"?: number;
+        /**
+          * Whether something is going on.
+          * @default false
+         */
+        "isBusy"?: boolean;
+        /**
+          * Text below the animation, or next to it with `inline`. Without it, screen readers announce "Loading".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * How many milliseconds it stays at least once it has appeared, so that it doesn't flash.
+          * @default 1000
+         */
+        "minDuration"?: number;
+        /**
+          * What it covers: the closest parent with a CSS `position`, the whole `page`, or nothing with `inline`.
+          * @default 'parent'
+         */
+        "placement"?: BusyPlacement;
+        /**
+          * How it looks.
+          * @default 'spinner'
+         */
+        "type"?: BusyType;
     }
     /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
@@ -182,14 +267,22 @@ declare namespace LocalJSX {
     }
 
     interface ZweAccordionAttributes {
-        "multiple": boolean;
+        "isMultiple": boolean;
         "headingLevel": HeadingLevel;
     }
     interface ZweAccordionItemAttributes {
         "heading": string;
-        "open": boolean;
-        "disabled": boolean;
+        "isOpen": boolean;
+        "isDisabled": boolean;
         "headingLevel": HeadingLevel;
+    }
+    interface ZweBusyIndicatorAttributes {
+        "isBusy": boolean;
+        "placement": BusyPlacement;
+        "type": BusyType;
+        "label": string;
+        "delay": number;
+        "minDuration": number;
     }
     interface ZweIconAttributes {
         "name": IconName;
@@ -199,6 +292,7 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "zwe-accordion": Omit<ZweAccordion, keyof ZweAccordionAttributes> & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes]?: ZweAccordion[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `attr:${K}`]?: ZweAccordionAttributes[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `prop:${K}`]?: ZweAccordion[K] };
         "zwe-accordion-item": Omit<ZweAccordionItem, keyof ZweAccordionItemAttributes> & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes]?: ZweAccordionItem[K] } & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes as `attr:${K}`]?: ZweAccordionItemAttributes[K] } & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes as `prop:${K}`]?: ZweAccordionItem[K] };
+        "zwe-busy-indicator": Omit<ZweBusyIndicator, keyof ZweBusyIndicatorAttributes> & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes]?: ZweBusyIndicator[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `attr:${K}`]?: ZweBusyIndicatorAttributes[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `prop:${K}`]?: ZweBusyIndicator[K] };
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
     }
 }
@@ -214,6 +308,11 @@ declare module "@stencil/core" {
              * A heading that shows or hides its content. Use it inside `zwe-accordion`, or on its own.
              */
             "zwe-accordion-item": LocalJSX.IntrinsicElements["zwe-accordion-item"] & JSXBase.HTMLAttributes<HTMLZweAccordionItemElement>;
+            /**
+             * Shows that something is loading or being saved, over a part of the page, over all of it, or in a line of text.
+             * Turn it on and off with `is-busy`. Short waits show nothing, and it never just flashes.
+             */
+            "zwe-busy-indicator": LocalJSX.IntrinsicElements["zwe-busy-indicator"] & JSXBase.HTMLAttributes<HTMLZweBusyIndicatorElement>;
             /**
              * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
              * and the line thickness with `stroke-width`.

@@ -9,7 +9,7 @@ root.style.fontFamily = 'sans-serif';
 // The mouse can rest here after another test file, and its hover color would end up in the snapshots.
 root.style.pointerEvents = 'none';
 const accordion =
-  '<zwe-accordion><zwe-accordion-item heading="Title" open>Text</zwe-accordion-item></zwe-accordion>';
+  '<zwe-accordion><zwe-accordion-item heading="Title" is-open>Text</zwe-accordion-item></zwe-accordion>';
 
 async function mount(html: string) {
   root.innerHTML = html;

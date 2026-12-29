@@ -153,8 +153,8 @@ const startView = `
         <p>Accessible custom elements built with Stencil. The guide below is itself one of them.</p>
       </div>
       <div class="stage">
-        <zwe-accordion heading-level="2" multiple>
-          <zwe-accordion-item heading="Install from npm" open>
+        <zwe-accordion heading-level="2" is-multiple>
+          <zwe-accordion-item heading="Install from npm" is-open>
             ${code(`npm install ${PACKAGE}`)}
             <p style="padding-top:16px">Then import the elements you use. Each import registers its own element.</p>
             <div style="padding-top:16px">${code(firstImports)}</div>
@@ -169,10 +169,10 @@ const startView = `
 
 export function Questions() {
   return (
-    <zwe-accordion multiple>
+    <zwe-accordion is-multiple>
       <zwe-accordion-item
         heading="Can I return something?"
-        onzweToggle={event => console.log(event.detail.open)}
+        onzweToggle={event => console.log(event.detail.isOpen)}
       >
         Yes, within 30 days.
       </zwe-accordion-item>
@@ -294,21 +294,21 @@ function setUpPlayground(el) {
     (styles.length
       ? `<zwe-accordion-item heading="Styling"><fieldset>${styles
           .map(({ name }) => {
-            const color = /(color|background)$/.test(name);
+            const isColor = /(color|background)$/.test(name);
             const label = name
-              .replace(/^--zwe-[a-z]+-/, '')
+              .replace(`--${el.tags[0]}-`, '')
               .replaceAll('-', ' ');
 
             return field(
               `style${name}`,
               label,
-              `<input id="style${name}" data-style="${name}" type="${color ? 'color' : 'text'}" ${color ? 'value="#0b7a4b"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
+              `<input id="style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0b7a4b"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
             );
           })
           .join('')}</fieldset></zwe-accordion-item>`
       : '') +
     (events.length
-      ? `<zwe-accordion-item heading="Events" open><ol class="log" aria-live="polite"><li>Open an item to see its events.</li></ol></zwe-accordion-item>`
+      ? `<zwe-accordion-item heading="Events" is-open><ol class="log" aria-live="polite"><li>Open an item to see its events.</li></ol></zwe-accordion-item>`
       : '');
 
   form.innerHTML =
@@ -418,11 +418,11 @@ function setUpPlayground(el) {
 
   for (const { event } of events) {
     live.addEventListener(event, e => {
-      if (!log.dataset.used) {
+      if (!log.dataset.isUsed) {
         log.replaceChildren();
       }
 
-      log.dataset.used = 'yes';
+      log.dataset.isUsed = 'yes';
       const line = document.createElement('li');
       const position =
         [...live.querySelectorAll(e.target.localName)].indexOf(e.target) + 1;

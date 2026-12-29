@@ -8,7 +8,9 @@
     "custom-elements",
     "stencil",
     "accordion",
+    "busy-indicator",
     "button",
+    "spinner",
     "icons",
     "accessible",
     "ui"

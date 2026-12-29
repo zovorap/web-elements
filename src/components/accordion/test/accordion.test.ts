@@ -13,7 +13,7 @@ const item = (id: string) => root.querySelector<Item>(`#${id}`)!;
 const button = (id: string) => item(id).shadowRoot!.querySelector('button')!;
 const openIds = () =>
   [...root.querySelectorAll<Item>('zwe-accordion-item')]
-    .filter(i => i.open)
+    .filter(i => i.isOpen)
     .map(i => i.id);
 const settle = () => new Promise(resolve => setTimeout(resolve, 50));
 
@@ -24,7 +24,7 @@ async function mount(html: string) {
 
 const three = (attrs = '') => `
   <zwe-accordion ${attrs}>
-    <zwe-accordion-item id="a" heading="First" open>One</zwe-accordion-item>
+    <zwe-accordion-item id="a" heading="First" is-open>One</zwe-accordion-item>
     <zwe-accordion-item id="b" heading="Second">Two <input id="field"></zwe-accordion-item>
     <zwe-accordion-item id="c" heading="Third">Three</zwe-accordion-item>
   </zwe-accordion>`;
@@ -38,8 +38,8 @@ describe('markup', () => {
     expect(root.firstElementChild).toMatchSnapshot();
   });
 
-  it('matches the snapshot with multiple and a heading level', async () => {
-    await mount(three('multiple heading-level="4"'));
+  it('matches the snapshot with is-multiple and a heading level', async () => {
+    await mount(three('is-multiple heading-level="4"'));
     expect(root.firstElementChild).toMatchSnapshot();
   });
 });
@@ -53,23 +53,23 @@ describe('opening and closing', () => {
     expect(openIds()).toEqual([]);
   });
 
-  it('keeps several items open with multiple', async () => {
-    await mount(three('multiple'));
+  it('keeps several items open with is-multiple', async () => {
+    await mount(three('is-multiple'));
     await userEvent.click(button('c'));
     expect(openIds()).toEqual(['a', 'c']);
   });
 
-  it('keeps only the first open item when multiple is turned off', async () => {
-    await mount(three('multiple'));
-    item('c').open = true;
-    root.querySelector('zwe-accordion')!.multiple = false;
+  it('keeps only the first open item when is-multiple is turned off', async () => {
+    await mount(three('is-multiple'));
+    item('c').isOpen = true;
+    root.querySelector('zwe-accordion')!.isMultiple = false;
     await settle();
     expect(openIds()).toEqual(['a']);
   });
 
   it('applies the rule to items opened from code', async () => {
     await mount(three());
-    item('c').open = true;
+    item('c').isOpen = true;
     await settle();
     expect(openIds()).toEqual(['c']);
   });
@@ -77,7 +77,7 @@ describe('opening and closing', () => {
   it('does not let a nested accordion close its parent item', async () => {
     await mount(`
       <zwe-accordion>
-        <zwe-accordion-item id="a" heading="Outer" open>
+        <zwe-accordion-item id="a" heading="Outer" is-open>
           <zwe-accordion><zwe-accordion-item id="inner" heading="Inner">Text</zwe-accordion-item></zwe-accordion>
         </zwe-accordion-item>
       </zwe-accordion>`);
@@ -89,7 +89,7 @@ describe('opening and closing', () => {
     await mount(three());
     const log = vi.fn();
     root.addEventListener('zweToggle', e =>
-      log((e.target as Item).id, (e as CustomEvent).detail.open),
+      log((e.target as Item).id, (e as CustomEvent).detail.isOpen),
     );
     await userEvent.click(button('b'));
     await settle();
@@ -103,7 +103,7 @@ describe('opening and closing', () => {
 describe('keyboard', () => {
   it('moves between headings with arrows, Home and End, skipping disabled items', async () => {
     await mount(three());
-    item('b').disabled = true;
+    item('b').isDisabled = true;
     await settle();
     const focused = () => document.activeElement?.id;
     button('a').focus();
@@ -128,7 +128,7 @@ describe('keyboard', () => {
 
   it('leaves arrow keys alone inside a panel', async () => {
     await mount(three());
-    item('b').open = true;
+    item('b').isOpen = true;
     await settle();
     root.querySelector<HTMLElement>('#field')!.focus();
     await userEvent.keyboard('{ArrowDown}');

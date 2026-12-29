@@ -14,7 +14,7 @@ Groups accordion items, so that opening one closes the others and arrow keys mov
 | Property       | Attribute       | Description                                                                               | Type                    | Default |
 | -------------- | --------------- | ----------------------------------------------------------------------------------------- | ----------------------- | ------- |
 | `headingLevel` | `heading-level` | Heading level given to every item, from 2 to 6. Pick the one that fits your page outline. | `2 \| 3 \| 4 \| 5 \| 6` | `3`     |
-| `multiple`     | `multiple`      | Lets several items stay open at the same time.                                            | `boolean`               | `false` |
+| `isMultiple`   | `is-multiple`   | Lets several items stay open at the same time.                                            | `boolean`               | `false` |
 
 
 ## Slots

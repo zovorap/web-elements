@@ -161,9 +161,9 @@ $color-danger: var(--zwe-color-danger, #b3261e);
   }
 }
 
-// CSS can't tell whether there is text next to an icon. The margin moves the icon closer to the
-// edge, which suits a label beside it and makes a button with only an icon exactly square.
-:where(.zwe-button) > zwe-icon {
+// CSS can't tell whether there is text next to an icon or a busy indicator. The margin moves it
+// closer to the edge, which suits a label beside it and makes a button with only an icon exactly square.
+:where(.zwe-button) > :is(zwe-icon, zwe-busy-indicator) {
   margin-inline: calc(#{tokens.space(1)} * -1);
   font-size: 1.25em;
 }

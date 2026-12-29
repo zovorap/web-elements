@@ -8,31 +8,31 @@ const source = resolve('src');
 const stencil = resolve('node_modules/@stencil/core/bin/stencil');
 
 // The build writes these into src itself, and tests don't affect the page.
-const ignored = file =>
+const isIgnored = file =>
   ['readme.md', 'components.d.ts'].includes(basename(file)) ||
   /[\\/]test[\\/]/.test(file);
 
-let building = false;
-let changedMeanwhile = false;
+let isBuilding = false;
+let hasChangedMeanwhile = false;
 
 // Runs a full build each time. Stencil's own watch mode is a little faster, but its partial
 // rebuilds drop the CSS custom properties from the docs that the demo and the readmes use.
 function build() {
-  if (building) {
-    changedMeanwhile = true;
+  if (isBuilding) {
+    hasChangedMeanwhile = true;
 
     return;
   }
 
-  building = true;
+  isBuilding = true;
 
   spawn(process.execPath, [stencil, 'build', '--prod'], {
     stdio: 'inherit',
   }).on('exit', () => {
-    building = false;
+    isBuilding = false;
 
-    if (changedMeanwhile) {
-      changedMeanwhile = false;
+    if (hasChangedMeanwhile) {
+      hasChangedMeanwhile = false;
       build();
     }
   });
@@ -48,7 +48,7 @@ server.watcher.add(source);
 
 server.watcher.on('all', (_event, file) => {
   // Editors can save several files at once, so wait a moment before building.
-  if (!resolve(file).startsWith(source + sep) || ignored(file)) {
+  if (!resolve(file).startsWith(source + sep) || isIgnored(file)) {
     return;
   }
 
