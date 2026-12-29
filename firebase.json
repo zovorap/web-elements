@@ -1,0 +1,6 @@
+{
+  "hosting": {
+    "site": "webelements",
+    "public": "demo-dist"
+  }
+}

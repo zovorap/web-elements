@@ -5,22 +5,22 @@
 
 @mixin dark {
   color-scheme: dark;
-  --zwe-color-text: #f1f5f2;
-  --zwe-color-background: #0b0d0c;
-  --zwe-color-border: rgb(241 245 242 / 0.24);
-  --zwe-color-hover: rgb(241 245 242 / 0.09);
-  --zwe-color-accent: #6fdca6;
+  --zwe-color-text: #f3f3f4;
+  --zwe-color-background: #1f2023;
+  --zwe-color-border: rgb(243 243 244 / 0.24);
+  --zwe-color-hover: rgb(243 243 244 / 0.09);
+  --zwe-color-accent: #4fc4b8;
   --zwe-color-danger: #ff9b8f;
 }
 
 // Light is also the starting point of custom themes.
 :where([data-zwe-theme]) {
   color-scheme: light;
-  --zwe-color-text: #0b0d0c;
+  --zwe-color-text: #333;
   --zwe-color-background: #fff;
-  --zwe-color-border: rgb(11 13 12 / 0.22);
-  --zwe-color-hover: rgb(11 13 12 / 0.07);
-  --zwe-color-accent: #0b7a4b;
+  --zwe-color-border: rgb(51 51 51 / 0.22);
+  --zwe-color-hover: rgb(51 51 51 / 0.07);
+  --zwe-color-accent: #0f766e;
   --zwe-color-danger: #b3261e;
   color: var(--zwe-color-text);
   background-color: var(--zwe-color-background);

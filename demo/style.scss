@@ -2,11 +2,14 @@
   color-scheme: light dark;
   --bg: var(--zwe-color-background);
   --ink: var(--zwe-color-text);
-  --soft: light-dark(#55605a, #a5b3ab);
-  --line: light-dark(#d9dedb, #2b332f);
-  --field: light-dark(#b8f5d0, #143325);
-  --code: light-dark(#f3f5f4, #151a17);
+  --soft: light-dark(#5c5d61, #adaeb3);
+  --line: light-dark(#dcdcde, #3f4045);
+  --field: light-dark(#d6f2ef, #17423f);
+  --code: light-dark(#f4f4f5, #2b2c30);
   --display: "Space Grotesk", "Arial Black", sans-serif;
+  --bar: 60px;
+  // The space that the menu takes next to the page.
+  --menu: 0px;
   --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
 
   &[data-zwe-theme="light"] {
@@ -24,7 +27,7 @@
 }
 
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: calc(var(--bar) + 12px);
 }
 
 body {
@@ -78,40 +81,126 @@ code {
   outline-offset: 2px;
 }
 
-nav {
+.brand {
+  font: 700 18px var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  z-index: 3;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--bg);
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
+// Holds the menu button on narrow screens.
+.bar {
   position: sticky;
   top: 0;
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px 24px;
+  justify-content: space-between;
+  height: var(--bar);
   padding: 0 clamp(16px, 4vw, 48px);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 
-  a {
+  button {
     display: inline-flex;
     align-items: center;
-    min-height: 52px;
-    text-decoration: none;
-  }
-
-  .brand {
-    font: 700 18px var(--display);
-    white-space: nowrap;
+    gap: 8px;
   }
 }
 
+.menu {
+  // Replaces the browser's own popover styles.
+  inset: var(--bar) auto 0 0;
+  width: min(300px, 85vw);
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // Leaves the bar uncovered, because its button also closes the menu.
+  &::backdrop {
+    inset-block-start: var(--bar);
+    background: rgb(0 0 0 / 45%);
+  }
+
+  .brand {
+    display: none;
+    padding: 24px 24px 8px;
+  }
+}
+
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+
+// Only the list scrolls, so the brand and the theme picker stay in place.
 #links {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
+  flex: 1;
+  padding: 16px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  section + section {
+    margin-top: 24px;
+  }
+
+  h2 {
+    padding: 0 12px 6px;
+    font:
+      500 14px Inter,
+      system-ui,
+      sans-serif;
+    color: var(--soft);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   a {
-    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 12px;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--code);
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
 
     &[aria-current] {
-      box-shadow: inset 0 -3px currentColor;
+      background: var(--field);
       font-weight: 600;
     }
   }
@@ -128,7 +217,7 @@ nav {
 
 .view > * {
   padding: clamp(28px, 4vw, 56px)
-    max(clamp(16px, 4vw, 48px), calc((100vw - 1240px) / 2));
+    max(clamp(16px, 4vw, 48px), calc((100vw - var(--menu) - 1240px) / 2));
 }
 
 .field {
@@ -216,13 +305,10 @@ select {
 .theme {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-inline-start: auto;
+  gap: 12px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
   font-size: 14px;
-
-  select {
-    width: auto;
-  }
 }
 
 .control input[type="color"] {
@@ -234,7 +320,7 @@ select {
   width: 22px;
   height: 22px;
   margin: 0;
-  accent-color: light-dark(#0b0d0c, #b8f5d0);
+  accent-color: light-dark(#0f766e, #4fc4b8);
 }
 
 button.plain {
@@ -386,7 +472,37 @@ small {
   font-size: 14px;
 }
 
-@media (min-width: 860px) {
+// The same width is in main.js.
+@media (min-width: 900px) {
+  :root {
+    --bar: 0px;
+    --menu: 264px;
+  }
+
+  body {
+    display: grid;
+    grid-template-columns: var(--menu) minmax(0, 1fr);
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .menu {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: 100dvh;
+
+    .brand {
+      display: block;
+    }
+  }
+}
+
+@media (min-width: 1100px) {
   .stage {
     grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
   }
@@ -399,20 +515,6 @@ small {
 }
 
 @media (max-width: 600px) {
-  html {
-    scroll-padding-top: 124px;
-  }
-
-  nav {
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
-
-  #links {
-    order: 1;
-    flex-basis: 100%;
-  }
-
   thead {
     display: none;
   }

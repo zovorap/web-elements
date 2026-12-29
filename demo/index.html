@@ -9,7 +9,16 @@
     <link rel="stylesheet" href="./style.scss" />
   </head>
   <body>
-    <nav aria-label="Library">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href="#start">Web elements</a>
+      <button class="plain" type="button" popovertarget="menu">
+        <zwe-icon name="menu"></zwe-icon>
+        Menu
+      </button>
+    </header>
+    <!-- Always visible on wide screens. On narrow ones it is a popover that the button above opens. -->
+    <nav class="menu" id="menu" aria-label="Library" popover>
       <a class="brand" href="#start">Web elements</a>
       <div id="links"></div>
       <label class="theme">
@@ -21,7 +30,7 @@
         </select>
       </label>
     </nav>
-    <main id="main"></main>
+    <main id="main" tabindex="-1"></main>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

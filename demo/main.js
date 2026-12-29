@@ -205,13 +205,17 @@ const themingView = `
     </section>
   </div>`;
 
-document.querySelector('#links').innerHTML = [
-  { id: 'start', title: 'Getting started' },
-  { id: 'theming', title: 'Theming' },
-  ...elements,
-]
-  .map(({ id, title }) => `<a href="#${id}">${esc(title)}</a>`)
-  .join('');
+const menuGroup = (title, pages) => `
+  <section>
+    <h2>${title}</h2>
+    <ul>${pages.map(({ id, title }) => `<li><a href="#${id}">${esc(title)}</a></li>`).join('')}</ul>
+  </section>`;
+
+document.querySelector('#links').innerHTML =
+  menuGroup('Guide', [
+    { id: 'start', title: 'Getting started' },
+    { id: 'theming', title: 'Theming' },
+  ]) + menuGroup('Elements', elements);
 document.querySelector('#main').innerHTML =
   startView + themingView + elements.map(elementView).join('');
 
@@ -302,7 +306,7 @@ function setUpPlayground(el) {
             return field(
               `style${name}`,
               label,
-              `<input id="style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0b7a4b"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
+              `<input id="style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0f766e"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
             );
           })
           .join('')}</fieldset></zwe-accordion-item>`
@@ -521,6 +525,8 @@ function route() {
   for (const link of document.querySelectorAll('#links a')) {
     if (link.hash === `#${view.id}`) {
       link.setAttribute('aria-current', 'page');
+      // In a long menu, the current page can be outside the visible part.
+      link.scrollIntoView({ block: 'nearest' });
     } else {
       link.removeAttribute('aria-current');
     }
@@ -532,6 +538,25 @@ function route() {
     spot.scrollIntoView();
   }
 }
+
+const menu = document.querySelector('#menu');
+const closeMenu = () => menu.hidePopover();
+
+// Also closes it for a link to the page that is already open.
+menu.addEventListener('click', ({ target }) => {
+  if (target.closest('a')) {
+    closeMenu();
+  }
+});
+
+// On a wide screen the menu is part of the page, so it must not stay open as a popover.
+matchMedia('(min-width: 900px)').addEventListener('change', closeMenu);
+
+// The address holds the current page, so this link moves the focus without changing it.
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('#main').focus();
+});
 
 addEventListener('hashchange', route);
 route();

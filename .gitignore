@@ -7,3 +7,5 @@ demo/generated/
 demo-dist/
 *.tgz
 .vitest/
+.firebase/
+firebase-debug.log
