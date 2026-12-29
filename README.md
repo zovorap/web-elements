@@ -207,3 +207,16 @@ Styles that need no component live in `src/assets/styles`, each in its own folde
 To add an icon, add its name and path to `src/components/icon/icon.const.ts`. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
 
 To add an element, create it in `src/components`, with its child components nested in the same folder. Then add a file for it in `demo/elements` and list that file in `demo/elements/index.js`. The demo's options and reference tables come from the comments in the element's source.
+
+## Release
+
+Push your changes to `main`, then open [Release](https://github.com/zovorap/web-elements/actions/workflows/release.yml) on GitHub and choose "Run workflow":
+
+| Type   | npm tag  | Example with the step `patch`    |
+| ------ | -------- | -------------------------------- |
+| `beta` | `beta`   | `0.1.0-beta.3` to `0.1.0-beta.4` |
+| `full` | `latest` | `0.1.0-beta.4` to `0.1.0`        |
+
+Keep the step on `patch` to continue or finish the current beta. Choose `minor` or `major` to start a bigger version, such as `0.2.0-beta.0`.
+
+The workflow lints, builds and tests the package, publishes it, and updates the demo page. If a check fails, nothing is published. It saves the new version to `main` as a commit with a tag, so run `git pull` afterwards.

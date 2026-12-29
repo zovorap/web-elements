@@ -1,0 +1,79 @@
+# Publishes the package to npm: sets the version, tests, publishes, then saves the version to main.
+# npm trusts this file by its name (package settings on npmjs.com), so there is no token to store.
+# Renaming the file breaks publishing until the name is changed on npm too.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: Release type
+        type: choice
+        options: [ beta, full ]
+        default: beta
+      step:
+        description: Version step. Keep "patch" to continue or finish the current beta
+        type: choice
+        options: [ patch, minor, major ]
+        default: patch
+
+permissions:
+  # Pushes the version commit and its tag.
+  contents: write
+  # Proves to npm that this workflow is the one publishing.
+  id-token: write
+  # Starts the demo deploy.
+  actions: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      TYPE: ${{ inputs.type }}
+      STEP: ${{ inputs.step }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - name: Set the version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ "$TYPE" = full ]; then
+            npm version "$STEP"
+          elif [ "$STEP" = patch ]; then
+            npm version prerelease --preid beta
+          else
+            npm version "pre$STEP" --preid beta
+          fi
+      # Builds and tests first (prepublishOnly). If that fails, nothing is published or pushed.
+      - name: Publish to npm
+        run: |
+          if [ "$TYPE" = full ]; then
+            npm publish --tag latest
+          else
+            npm publish --tag beta
+          fi
+      - name: Save the version to main
+        run: |
+          git push origin "v$(node -p "require('./package.json').version")"
+          # The rebase is for commits that were pushed to main during the release.
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+      # A push made by a workflow doesn't start other workflows, so the demo needs its own start.
+      - name: Update the demo page
+        run: gh workflow run deploy-demo.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
