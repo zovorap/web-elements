@@ -330,11 +330,22 @@ function setUpPlayground(el) {
               .replace(`--${el.tags[0]}-`, '')
               .replaceAll('-', ' ');
 
-            return field(
+            // The browser's color picker has no transparency, so backgrounds get a slider for it.
+            const opacity = name.endsWith('background')
+              ? field(
+                  `opacity${name}`,
+                  `${label} opacity`,
+                  `<input id="opacity${name}" data-opacity="${name}" type="range" min="0" max="100" value="${el.hints?.[name] ?? 100}">`,
+                )
+              : '';
+
+            const input = field(
               `style${name}`,
               label,
               `<input id="style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0f766e"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
             );
+
+            return input + opacity;
           })
           .join('')}</fieldset></zwe-accordion-item>`
       : '') +
@@ -393,16 +404,33 @@ function setUpPlayground(el) {
     }
   };
 
+  /** The value of a styling field, with the opacity next to it if it has one. */
+  const styleValue = name => {
+    const { value } = form.querySelector(`[data-style="${name}"]`);
+    const opacity = form.querySelector(`[data-opacity="${name}"]`)?.value;
+
+    if (!opacity || opacity === '100') {
+      return value;
+    }
+
+    const [red, green, blue] = value
+      .match(/[\da-f]{2}/g)
+      .map(part => Number.parseInt(part, 16));
+
+    return `rgb(${red} ${green} ${blue} / ${opacity}%)`;
+  };
+
   form.addEventListener('input', ({ target: input }) => {
     if (input.dataset.pick) {
       chosen[input.dataset.pick] = Number(input.value);
     }
 
-    if (input.dataset.style) {
-      live.firstElementChild.style.setProperty(
-        input.dataset.style,
-        input.value,
-      );
+    const style = input.dataset.style ?? input.dataset.opacity;
+
+    if (style) {
+      live
+        .querySelector(el.tags[0])
+        .style.setProperty(style, styleValue(style));
     }
 
     const option = options.find(o => o.id === input.id);

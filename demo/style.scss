@@ -240,8 +240,6 @@ html:has(.menu:popover-open) {
 }
 
 .live {
-  // The busy indicator covers this box, unless it is set to cover the page.
-  position: relative;
   min-height: 270px;
   font-size: 17px;
 }
@@ -252,6 +250,17 @@ html:has(.menu:popover-open) {
   display: grid;
   gap: 22px;
   align-content: start;
+}
+
+// Something for the busy indicator to cover.
+.card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: start;
+  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line);
 }
 
 // Stays above a busy indicator that covers the page, so that people can turn it off again.
@@ -281,7 +290,7 @@ legend {
   min-height: 44px;
 }
 
-.control input:not([type="checkbox"]),
+.control input:not([type="checkbox"], [type="range"]),
 select {
   width: 100%;
   min-height: 40px;
@@ -307,6 +316,12 @@ select {
 
 .control input[type="color"] {
   padding: 4px;
+  cursor: pointer;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  margin: 0;
   cursor: pointer;
 }
 

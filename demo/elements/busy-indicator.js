@@ -8,13 +8,16 @@ export default {
   tags: ['zwe-busy-indicator'],
 
   playground: `
-<zwe-busy-indicator is-busy></zwe-busy-indicator>
-<h3>Your subscription</h3>
-<p>The next payment is on the first of the month.</p>
-<button class="zwe-button --secondary" type="button">Change date</button>`,
+<div class="card" style="position: relative">
+  <zwe-busy-indicator is-busy></zwe-busy-indicator>
+  <h3>Your subscription</h3>
+  <p>Renews on 1 March.</p>
+  <button class="zwe-button --secondary" type="button">Change date</button>
+</div>`,
 
-  // What to suggest in the empty styling fields.
+  // What to suggest in the empty styling fields, and the opacity in percent that a background starts with.
   hints: {
+    '--zwe-busy-indicator-background': '75',
     '--zwe-busy-indicator-size': '3rem',
     '--zwe-busy-indicator-duration': '0.8s',
   },
@@ -24,10 +27,10 @@ export default {
       title: 'Spinner or dots',
       text: 'It covers the closest parent that has a CSS `position`, and blocks the mouse there. Give a parent that is still empty a `min-height`, so that the indicator fits.',
       html: `
-<div style="position: relative; min-height: 120px">
+<div class="card" style="position: relative; min-height: 140px">
   <zwe-busy-indicator is-busy></zwe-busy-indicator>
 </div>
-<div style="position: relative; min-height: 120px">
+<div class="card" style="position: relative; min-height: 140px">
   <zwe-busy-indicator is-busy type="dots" label="Loading orders"></zwe-busy-indicator>
 </div>`,
     },
@@ -35,8 +38,10 @@ export default {
       title: 'Only for longer waits',
       text: 'It appears after `delay`, 500 milliseconds by default, and then stays for at least `min-duration`, 1000 by default. So a quick answer shows nothing, and a slower one never makes it flash.',
       html: `
-<div style="position: relative; min-height: 120px">
+<div class="card" style="position: relative">
   <zwe-busy-indicator id="orders"></zwe-busy-indicator>
+  <h3>Orders</h3>
+  <p>Three orders are on their way.</p>
   <div class="row">
     <button class="zwe-button --secondary" type="button" onclick="orders.isBusy = true; setTimeout(() => (orders.isBusy = false), 300)">Wait 0.3 s</button>
     <button class="zwe-button --secondary" type="button" onclick="orders.isBusy = true; setTimeout(() => (orders.isBusy = false), 600)">Wait 0.6 s</button>
@@ -85,7 +90,7 @@ export default {
     },
     {
       title: 'Your own style',
-      text: 'Color, size, background and speed are CSS custom properties, and they win over the [theme](#theming). For anything else, style the parts with `::part()`.',
+      text: 'Color, size, background and speed are CSS custom properties, and they win over the [theme](#theming). Use a background with some transparency, so that the content stays visible. For anything else, style the parts with `::part()`.',
       html: `
 <style>
   .night {
@@ -95,8 +100,10 @@ export default {
     --zwe-busy-indicator-duration: 2s;
   }
 </style>
-<div style="position: relative; min-height: 140px">
+<div class="card" style="position: relative">
+  <h3>Opening hours</h3>
   <p>Every day from 9 to 18.</p>
+  <p>Closed on public holidays.</p>
   <zwe-busy-indicator class="night" is-busy></zwe-busy-indicator>
 </div>`,
     },
