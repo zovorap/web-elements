@@ -1,0 +1,19 @@
+@use "@styles/choice/choice";
+@use "@theme/tokens";
+
+@include choice.group;
+
+// Stands out from the options: bold, on its own line, and with the options indented below it.
+.select-all {
+  display: block;
+  inline-size: fit-content;
+  margin-block-end: tokens.space(1);
+  font-weight: 600;
+
+  + .options {
+    // The box of "select all" and the space next to it, so that the boxes start below its label.
+    padding-inline-start: calc(
+      #{choice.size(checkbox)} + #{choice.$label-space}
+    );
+  }
+}

@@ -1,0 +1,119 @@
+/**
+ * @prop --zwe-checkbox-color: Color of a checked box, a hovered border and the keyboard focus ring.
+ * @prop --zwe-checkbox-mark-color: Color of the check mark.
+ * @prop --zwe-checkbox-border-color: Border color of an empty box.
+ * @prop --zwe-checkbox-size: Width and height of the box.
+ */
+
+@use "@styles/choice/choice";
+@use "@theme/tokens";
+
+$name: checkbox;
+
+@include choice.host;
+
+.choice {
+  @include choice.choice;
+}
+
+.control {
+  @include choice.control;
+}
+
+.box {
+  @include choice.box($name);
+
+  appearance: none;
+  margin: 0;
+  // Has an upper limit, so that a very round theme doesn't make it look like a radio button.
+  border-radius: min(var(--zwe-radius, 0.25rem), 0.3rem);
+  color: inherit;
+  cursor: inherit;
+
+  // Not filled, so that it doesn't look checked.
+  &:indeterminate {
+    @include choice.box-hovered($name);
+  }
+
+  &:focus-visible {
+    @include choice.focused($name);
+  }
+
+  &:checked:not(:indeterminate) {
+    @include choice.box-checked($name);
+  }
+}
+
+.choice:hover .box:enabled {
+  @include choice.box-hovered($name);
+}
+
+.mark {
+  @include choice.mark($name);
+
+  font-size: calc(#{choice.size($name)} * 0.75);
+  stroke-width: 3.5;
+
+  .box:checked + & {
+    transform: none;
+  }
+
+  // The square. Drawn as a border, because high contrast mode removes backgrounds.
+  &.--partial {
+    border: calc(#{choice.size($name)} * 0.25) solid;
+    border-radius: min(var(--zwe-radius, 0.125rem), 0.125rem);
+    color: choice.color($name);
+    transform: none;
+  }
+}
+
+.label {
+  @include choice.label;
+}
+
+@include choice.button($name);
+
+// The check mark has its own space at the start, so that a button doesn't get wider when it is checked.
+// The end has the same space, which keeps the label in the middle.
+.choice.--button {
+  padding-inline: tokens.space(8);
+
+  .mark {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: tokens.space(2.5);
+    margin-block: auto;
+    font-size: 1em;
+    block-size: 1em;
+
+    &.--partial {
+      inset-inline-start: calc(#{tokens.space(2.5)} + 0.5em - 0.3125rem);
+      box-sizing: border-box;
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border-width: 0.3125rem;
+    }
+  }
+
+  &.--small {
+    padding-inline: tokens.space(6.5);
+
+    .mark {
+      inset-inline-start: tokens.space(2);
+    }
+
+    .mark.--partial {
+      inset-inline-start: calc(#{tokens.space(2)} + 0.5em - 0.25rem);
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-width: 0.25rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .mark {
+    transition: none;
+  }
+}

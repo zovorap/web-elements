@@ -460,6 +460,11 @@ small:not(.defaults *) {
   font-size: 14px;
 }
 
+// A chosen button has its own text color.
+[variant$="buttons"] small:not(.defaults *) {
+  color: inherit;
+}
+
 // The same width is in main.js.
 @media (min-width: 900px) {
   :root {

@@ -14,8 +14,10 @@
     "paths": {
       "@components/*": ["./src/components/*"],
       "@demo/*": ["./demo/*"],
+      "@models/*": ["./src/models/*"],
       "@styles/*": ["./src/assets/styles/*"],
-      "@theme/*": ["./src/assets/styles/theme/*"]
+      "@theme/*": ["./src/assets/styles/theme/*"],
+      "@utils/*": ["./src/utils/*"]
     },
     "strict": true,
     "target": "es2022"

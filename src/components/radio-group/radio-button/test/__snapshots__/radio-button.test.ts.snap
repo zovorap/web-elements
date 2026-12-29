@@ -1,0 +1,75 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: checked 1`] = `
+<zwe-radio-button label="Small" is-checked class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <span class="choice" role="radio" aria-checked="true" aria-label="Small" tabindex="-1">
+      <span class="control">
+        <span part="box" class="box"></span>
+        <span part="mark" class="mark"></span>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          Small
+        </slot>
+      </span>
+    </span>
+  </mock:shadow-root>
+</zwe-radio-button>
+`;
+
+exports[`markup > matches the snapshot: default 1`] = `
+<zwe-radio-button label="Small" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <span class="choice" role="radio" aria-checked="false" aria-label="Small" tabindex="-1">
+      <span class="control">
+        <span part="box" class="box"></span>
+        <span part="mark" class="mark"></span>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          Small
+        </slot>
+      </span>
+    </span>
+  </mock:shadow-root>
+</zwe-radio-button>
+`;
+
+exports[`markup > matches the snapshot: disabled 1`] = `
+<zwe-radio-button label="Small" is-disabled class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <span class="choice --disabled" role="radio" aria-checked="false" aria-disabled="true" aria-label="Small">
+      <span class="control">
+        <span part="box" class="box"></span>
+        <span part="mark" class="mark"></span>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          Small
+        </slot>
+      </span>
+    </span>
+  </mock:shadow-root>
+</zwe-radio-button>
+`;
+
+exports[`markup > matches the snapshot: rich label 1`] = `
+<zwe-radio-button class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <span class="choice" role="radio" aria-checked="false" tabindex="-1">
+      <span class="control">
+        <span part="box" class="box"></span>
+        <span part="mark" class="mark"></span>
+      </span>
+      <span part="label" class="label">
+        <slot></slot>
+      </span>
+    </span>
+  </mock:shadow-root>
+  Small
+  <small>
+    30 cm
+  </small>
+</zwe-radio-button>
+`;

@@ -128,7 +128,7 @@ function elementView(el) {
         <h2>Examples</h2>
         ${exampleList(el.examples)}
       </section>
-      <section class="section" id="${el.id}-reference"><h2>Reference</h2>${el.tags.map(reference).join('')}${el.classes ? classReference(el.classes) : ''}</section>
+      <section class="section" id="${el.id}-reference"><h2>Reference</h2>${(el.referenceTags ?? el.tags).map(reference).join('')}${el.classes ? classReference(el.classes) : ''}</section>
       <section class="columns" id="${el.id}-accessibility">
         ${
           el.keyboard
@@ -274,11 +274,16 @@ function setUpPlayground(el) {
     `<label class="control" for="${id}"><span>${esc(label)}</span>${input}</label>`;
 
   const propField = (tag, prop) => {
-    const id = `${tag}-${prop.name}`;
+    // Starts with the page, because two pages can have the same element.
+    const id = `${el.id}-${tag}-${prop.name}`;
     fields.push({ id, tag, prop });
     const choices = prop.values
       .filter(v => v.value !== undefined)
       .map(v => v.value);
+
+    if (choices.length && prop.default === undefined) {
+      choices.unshift('');
+    }
 
     if (prop.type === 'boolean') {
       return field(id, prop.attr, `<input id="${id}" type="checkbox">`);
@@ -326,23 +331,22 @@ function setUpPlayground(el) {
       ? `<zwe-accordion-item heading="Styling"><fieldset>${styles
           .map(({ name }) => {
             const isColor = /(color|background)$/.test(name);
-            const label = name
-              .replace(`--${el.tags[0]}-`, '')
-              .replaceAll('-', ' ');
+            const owner = el.tags.find(tag => name.startsWith(`--${tag}-`));
+            const label = name.replace(`--${owner}-`, '').replaceAll('-', ' ');
 
             // The browser's color picker has no transparency, so backgrounds get a slider for it.
             const opacity = name.endsWith('background')
               ? field(
-                  `opacity${name}`,
+                  `${el.id}-opacity${name}`,
                   `${label} opacity`,
-                  `<input id="opacity${name}" data-opacity="${name}" type="range" min="0" max="100" value="${el.hints?.[name] ?? 100}">`,
+                  `<input id="${el.id}-opacity${name}" data-opacity="${name}" type="range" min="0" max="100" value="${el.hints?.[name] ?? 100}">`,
                 )
               : '';
 
             const input = field(
-              `style${name}`,
+              `${el.id}-style${name}`,
               label,
-              `<input id="style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0f766e"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
+              `<input id="${el.id}-style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0f766e"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
             );
 
             return input + opacity;
@@ -350,7 +354,7 @@ function setUpPlayground(el) {
           .join('')}</fieldset></zwe-accordion-item>`
       : '') +
     (events.length
-      ? `<zwe-accordion-item heading="Events" is-open><ol class="log" aria-live="polite"><li>Open an item to see its events.</li></ol></zwe-accordion-item>`
+      ? `<zwe-accordion-item heading="Events" is-open><ol class="log" aria-live="polite"><li>${esc(el.eventsHint)}</li></ol></zwe-accordion-item>`
       : '');
 
   form.innerHTML =
@@ -358,21 +362,18 @@ function setUpPlayground(el) {
       ? `<fieldset><legend>Options</legend>${options.map(optionField).join('')}</fieldset>`
       : '') +
     el.tags
-      .map((tag, i) => {
+      .map(tag => {
         const copies = live.querySelectorAll(tag).length;
         const picker =
           copies > 1
             ? field(
-                `${tag}-pick`,
+                `${el.id}-${tag}-pick`,
                 'Item to change',
-                `<select id="${tag}-pick" data-pick="${tag}">${Array.from({ length: copies }, (_, n) => `<option value="${n}">Item ${n + 1}</option>`).join('')}</select>`,
+                `<select id="${el.id}-${tag}-pick" data-pick="${tag}">${Array.from({ length: copies }, (_, n) => `<option value="${n}">Item ${n + 1}</option>`).join('')}</select>`,
               )
             : '';
-        // A child's option that its parent also has is set by the parent.
-        const inherited =
-          i > 0 ? docsFor(el.tags[0]).props.map(p => p.name) : [];
         const props = docsFor(tag).props.filter(
-          p => p.attr && !inherited.includes(p.name),
+          p => p.attr && !el.hiddenOptions?.includes(`${tag}.${p.name}`),
         );
 
         return `<fieldset><legend><code>&lt;${tag}&gt;</code></legend>${picker}${props.map(p => propField(tag, p)).join('')}</fieldset>`;
@@ -453,7 +454,7 @@ function setUpPlayground(el) {
       } else {
         // Only write attributes that differ from the default, so the markup stays short.
         const isDefault =
-          input.value === String(prop.default).replace(/^'|'$/g, '');
+          input.value === (prop.default ?? '').replace(/^'|'$/g, '');
 
         if (isDefault) {
           node.removeAttribute(prop.attr);
@@ -461,10 +462,14 @@ function setUpPlayground(el) {
           node.setAttribute(prop.attr, input.value);
         }
 
-        node[prop.name] =
-          /\d/.test(prop.type) || prop.type === 'number'
-            ? Number(input.value)
-            : input.value;
+        if (isDefault && prop.default === undefined) {
+          node[prop.name] = undefined;
+        } else {
+          node[prop.name] =
+            /\d/.test(prop.type) || prop.type === 'number'
+              ? Number(input.value)
+              : input.value;
+        }
       }
     }
 
@@ -475,8 +480,9 @@ function setUpPlayground(el) {
 
   const log = form.querySelector('.log');
 
-  for (const { event } of events) {
-    live.addEventListener(event, e => {
+  // A group and its options can have an event with the same name.
+  for (const event of new Set(events.map(({ event }) => event))) {
+    const onEvent = e => {
       if (!log.dataset.isUsed) {
         log.replaceChildren();
       }
@@ -491,7 +497,10 @@ function setUpPlayground(el) {
       while (log.children.length > 3) {
         log.lastChild.remove();
       }
-    });
+    };
+
+    // Listens on the way down, because the events of form elements don't bubble.
+    live.addEventListener(event, onEvent, { capture: true });
   }
 
   // Start again from the original markup.

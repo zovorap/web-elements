@@ -1,0 +1,69 @@
+/**
+ * @prop --zwe-radio-button-color: Color of the chosen circle, a hovered border and the keyboard focus ring.
+ * @prop --zwe-radio-button-mark-color: Color of the dot.
+ * @prop --zwe-radio-button-border-color: Border color of an empty circle.
+ * @prop --zwe-radio-button-size: Width and height of the circle.
+ */
+
+@use "@styles/choice/choice";
+
+$name: radio-button;
+
+@include choice.host;
+
+.choice {
+  @include choice.choice;
+
+  outline: none;
+}
+
+.control {
+  @include choice.control;
+}
+
+.box {
+  @include choice.box($name);
+
+  border-radius: 50%;
+
+  .choice[aria-checked="true"] & {
+    @include choice.box-checked($name);
+  }
+
+  .choice:focus-visible & {
+    @include choice.focused($name);
+  }
+
+  .choice:hover:not(.--disabled) & {
+    @include choice.box-hovered($name);
+  }
+}
+
+// Drawn as a border, because high contrast mode removes backgrounds.
+.mark {
+  @include choice.mark($name);
+
+  border: calc(#{choice.size($name)} * 0.2) solid;
+  border-radius: 50%;
+
+  .choice[aria-checked="true"] & {
+    transform: none;
+  }
+}
+
+.label {
+  @include choice.label;
+}
+
+@include choice.button($name);
+
+.choice.--button .mark {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .mark {
+    transition: none;
+  }
+}

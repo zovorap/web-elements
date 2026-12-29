@@ -11,7 +11,11 @@ Try them on the [demo page](https://webelements.web.app).
 | Accordion      | `zwe-accordion`, `zwe-accordion-item` |
 | Busy indicator | `zwe-busy-indicator`                  |
 | Button         | CSS class `zwe-button`                |
+| Checkbox       | `zwe-checkbox`                        |
+| Checkbox group | `zwe-checkbox-group`                  |
 | Icon           | `zwe-icon`                            |
+| Radio group    | `zwe-radio-group`, `zwe-radio-button` |
+| Toggle         | `zwe-toggle`                          |
 
 ## Use
 
@@ -161,6 +165,78 @@ When text next to it already says what is happening, such as "Saving" in a butto
 
 It blocks the mouse but not the keyboard. Put `inert` on the content below it while people have to wait.
 
+## Checkboxes and radio buttons
+
+A checkbox works on its own or in a group. Radio buttons always need their group:
+
+```html
+<form>
+  <zwe-checkbox-group label="Toppings" name="topping" select-all-label="All toppings">
+    <zwe-checkbox value="tomato" label="Tomato" is-checked></zwe-checkbox>
+    <zwe-checkbox value="olives" label="Olives"></zwe-checkbox>
+  </zwe-checkbox-group>
+
+  <zwe-radio-group label="Delivery" name="delivery" is-required>
+    <zwe-radio-button value="standard" label="Standard"></zwe-radio-button>
+    <zwe-radio-button value="express" label="Express"></zwe-radio-button>
+  </zwe-radio-group>
+
+  <zwe-checkbox name="terms" is-required>I agree to the <a href="/terms">terms</a></zwe-checkbox>
+</form>
+```
+
+They work in a plain `<form>` like the browser's own fields: it sends their values, resets them, and checks `is-required`. A `<fieldset disabled>` turns them off.
+
+In code, a checkbox has `isChecked`. The `value` of a radio group is a string, and the one of a checkbox group is an array:
+
+```js
+const toppings = document.querySelector('zwe-checkbox-group');
+
+toppings.value = ['tomato', 'olives'];
+toppings.addEventListener('zweChange', event =>
+  console.log(event.detail.value),
+);
+```
+
+Both groups can look like buttons. That only changes the look: people still choose several checkboxes, and one radio button. Set `variant` on the group:
+
+| `variant`              | Look                 |
+| ---------------------- | -------------------- |
+| `buttons`              | Separate buttons     |
+| `small-buttons`        | Small, separate      |
+| `merged-buttons`       | Without a gap        |
+| `small-merged-buttons` | Small, without a gap |
+
+```html
+<zwe-radio-group label="View" variant="merged-buttons" value="week">
+  <zwe-radio-button value="day" label="Day"></zwe-radio-button>
+  <zwe-radio-button value="week" label="Week"></zwe-radio-button>
+</zwe-radio-group>
+```
+
+Separate buttons continue on the next line when there is no room. Merged ones go below each other, so put the options directly in the group. Set `orientation="column"` to always stack them.
+
+With `is-indeterminate`, a single checkbox shows a square, for example when it stands for the rows of a table. In a group, only "select all" can look like that, and the group takes care of it.
+
+`zweChange` fires for what people do, not for changes from code. It doesn't bubble, so listen on the element itself.
+
+To change the tab order, use the standard `tabindex` attribute, as on the browser's own fields. On a group, it moves all options together. Don't put it on a single radio button, because the Tab key stops only once per radio group:
+
+```html
+<zwe-checkbox tabindex="2" label="Second"></zwe-checkbox>
+<zwe-radio-group tabindex="1" label="First">…</zwe-radio-group>
+```
+
+## Toggle
+
+A toggle does the same as a single checkbox and has the same properties and event, but it looks like a switch. Use it for one setting:
+
+```html
+<zwe-toggle name="notifications" label="Notifications" is-checked></zwe-toggle>
+```
+
+`label-position="start"` puts the label before the switch. There is no `is-indeterminate`, because a switch is either on or off.
+
 ## Icons
 
 ```html
@@ -185,7 +261,7 @@ Needs Node.js 22.12 or later.
 | `npm run build`      | Builds the package                                                                                        |
 | `npm run demo:build` | Builds the demo page into `demo-dist`                                                                     |
 
-Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files.
+Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. The ones that several components share are in `src/models`.
 
 Names of boolean properties, constants and members start with `is`, `has`, `should` or a similar word, such as `isOpen`. The attribute follows the property: `is-open`.
 
@@ -194,8 +270,10 @@ Import from other folders with an alias instead of a `../` path, in TypeScript, 
 | Alias         | Folder                    |
 | ------------- | ------------------------- |
 | `@components` | `src/components`          |
+| `@models`     | `src/models`              |
 | `@styles`     | `src/assets/styles`       |
 | `@theme`      | `src/assets/styles/theme` |
+| `@utils`      | `src/utils`               |
 | `@demo`       | `demo`                    |
 
 The demo imports the built elements by the package's own name, the same way npm users do.
@@ -204,11 +282,13 @@ Each component keeps its tests and snapshots in its own `test` folder. Tests imp
 
 Shared theme variables live in `src/assets/styles/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/assets/styles/theme/theme.scss`.
 
-Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`.
+Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share.
+
+Form elements have no property of their own for the tab order. With `delegatesFocus`, the standard `tabindex` attribute on the tag works. Add a test for it to every new one.
 
 To add an icon, add its name and path to `src/components/icon/icon.const.ts`. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
 
-To add an element, create it in `src/components`, with its child components nested in the same folder. Then add a file for it in `demo/elements` and list that file in `demo/elements/index.js`. The demo's options and reference tables come from the comments in the element's source.
+To add an element, create it in `src/components`, with its child components nested in the same folder. A component that also works without the other, such as a checkbox, gets its own folder. Then add a file for it in `demo/elements` and list that file in `demo/elements/index.js`. The demo's options and reference tables come from the comments in the element's source.
 
 ## Release
 

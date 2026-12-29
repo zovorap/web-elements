@@ -8,6 +8,10 @@ export default {
     'Stacks sections of content under headings, so people open only the parts they need.',
   tags: ['zwe-accordion', 'zwe-accordion-item'],
 
+  // The accordion sets this one itself.
+  hiddenOptions: ['zwe-accordion-item.headingLevel'],
+  eventsHint: 'Open an item to see its events.',
+
   playground: `
 <zwe-accordion>
   <zwe-accordion-item heading="When will my order arrive?" is-open>

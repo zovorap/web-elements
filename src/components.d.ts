@@ -8,11 +8,23 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeadingLevel } from "./components/accordion/accordion.model";
 import { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
 import { BusyPlacement, BusyType } from "./components/busy-indicator/busy-indicator.model";
+import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
+import { CheckboxChangeDetail } from "./components/checkbox/checkbox.model";
+import { Orientation } from "./models/form.model";
+import { CheckboxGroupChangeDetail } from "./components/checkbox-group/checkbox-group.model";
 import { IconName } from "./components/icon/icon.model";
+import { RadioGroupChangeDetail } from "./components/radio-group/radio-group.model";
+import { ToggleChangeDetail, ToggleLabelPosition } from "./components/toggle/toggle.model";
 export { HeadingLevel } from "./components/accordion/accordion.model";
 export { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
 export { BusyPlacement, BusyType } from "./components/busy-indicator/busy-indicator.model";
+export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
+export { CheckboxChangeDetail } from "./components/checkbox/checkbox.model";
+export { Orientation } from "./models/form.model";
+export { CheckboxGroupChangeDetail } from "./components/checkbox-group/checkbox-group.model";
 export { IconName } from "./components/icon/icon.model";
+export { RadioGroupChangeDetail } from "./components/radio-group/radio-group.model";
+export { ToggleChangeDetail, ToggleLabelPosition } from "./components/toggle/toggle.model";
 export namespace Components {
     /**
      * Groups accordion items, so that opening one closes the others and arrow keys move between them.
@@ -91,6 +103,98 @@ export namespace Components {
         "type": BusyType;
     }
     /**
+     * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
+     * It takes part in a surrounding form like the browser's own checkbox.
+     */
+    interface ZweCheckbox {
+        "buttonShape"?: ButtonShape;
+        /**
+          * Whether the box is checked.
+          * @default false
+         */
+        "isChecked": boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * @default false
+         */
+        "isGroupDisabled": boolean;
+        /**
+          * Shows a small square instead of a check mark, for a box that stands for several others. A click ends it. Has no effect inside `zwe-checkbox-group`.
+          * @default false
+         */
+        "isIndeterminate": boolean;
+        /**
+          * Whether the form can only be sent when the box is checked.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * @default false
+         */
+        "isSmallButton": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name of the field in the form. Leave it out when the group around it has one.
+         */
+        "name"?: string;
+        /**
+          * What the form sends for the name while the box is checked. In a group, every checkbox needs its own.
+          * @default 'on'
+         */
+        "value": string;
+    }
+    /**
+     * A question with several options, of which people choose any number.
+     * It takes part in a surrounding form, which gets one entry for every checked box.
+     */
+    interface ZweCheckboxGroup {
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Whether the form can only be sent when at least one box is checked.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label above the options. Screen readers announce it with them, so always set it.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name of the field in the form. Use it here or on the checkboxes, not on both.
+         */
+        "name"?: string;
+        /**
+          * Puts the options below each other or next to each other. By default, only buttons are next to each other.
+         */
+        "orientation"?: Orientation;
+        /**
+          * Adds a checkbox with this label above the others, that checks or unchecks all of them.
+          * @default ''
+         */
+        "selectAllLabel": string;
+        /**
+          * The values of the checked boxes. Set a new array to change it. Starts with the boxes that have `is-checked`.
+         */
+        "value"?: string[];
+        /**
+          * Shows the options as buttons. Merged ones have no gap, and go below each other when a row doesn't fit.
+          * @default 'default'
+         */
+        "variant": ChoiceVariant;
+    }
+    /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
      * and the line thickness with `stroke-width`.
      */
@@ -105,10 +209,143 @@ export namespace Components {
          */
         "name": IconName;
     }
+    /**
+     * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
+     * so a radio button does nothing without one.
+     */
+    interface ZweRadioButton {
+        "buttonShape"?: ButtonShape;
+        /**
+          * Whether this option is chosen. Setting the group's `value` does the same.
+          * @default false
+         */
+        "isChecked": boolean;
+        /**
+          * Stops people from choosing this option.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * @default false
+         */
+        "isGroupDisabled": boolean;
+        /**
+          * @default false
+         */
+        "isSmallButton": boolean;
+        /**
+          * @default false
+         */
+        "isTabStop": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * What the group's value becomes when this option is chosen. Every option needs its own.
+          * @default 'on'
+         */
+        "value": string;
+    }
+    /**
+     * A question with several options, of which people choose one.
+     * It takes part in a surrounding form like the browser's own radio buttons.
+     */
+    interface ZweRadioGroup {
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Whether the form can only be sent when an option is chosen.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label above the options. Screen readers announce it with them, so always set it.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Puts the options below each other or next to each other. By default, only buttons are next to each other.
+         */
+        "orientation"?: Orientation;
+        /**
+          * The value of the chosen option. Starts with the option that has `is-checked`.
+         */
+        "value"?: string;
+        /**
+          * Shows the options as buttons. Merged ones have no gap, and go below each other when a row doesn't fit.
+          * @default 'default'
+         */
+        "variant": ChoiceVariant;
+    }
+    /**
+     * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
+     * Use it for a single setting, usually one that takes effect right away.
+     */
+    interface ZweToggle {
+        /**
+          * Whether the toggle is on.
+          * @default false
+         */
+        "isChecked": boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Whether the form can only be sent when the toggle is on.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Whether the label is before (`start`) or after (`end`) the switch.
+          * @default 'end'
+         */
+        "labelPosition": ToggleLabelPosition;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * What the form sends for the name while the toggle is on.
+          * @default 'on'
+         */
+        "value": string;
+    }
 }
 export interface ZweAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweAccordionItemElement;
+}
+export interface ZweCheckboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweCheckboxElement;
+}
+export interface ZweCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweCheckboxGroupElement;
+}
+export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweRadioGroupElement;
+}
+export interface ZweToggleCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweToggleElement;
 }
 declare global {
     /**
@@ -150,6 +387,48 @@ declare global {
         prototype: HTMLZweBusyIndicatorElement;
         new (): HTMLZweBusyIndicatorElement;
     };
+    interface HTMLZweCheckboxElementEventMap {
+        "zweChange": CheckboxChangeDetail;
+    }
+    /**
+     * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
+     * It takes part in a surrounding form like the browser's own checkbox.
+     */
+    interface HTMLZweCheckboxElement extends Components.ZweCheckbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweCheckboxElementEventMap>(type: K, listener: (this: HTMLZweCheckboxElement, ev: ZweCheckboxCustomEvent<HTMLZweCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweCheckboxElementEventMap>(type: K, listener: (this: HTMLZweCheckboxElement, ev: ZweCheckboxCustomEvent<HTMLZweCheckboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweCheckboxElement: {
+        prototype: HTMLZweCheckboxElement;
+        new (): HTMLZweCheckboxElement;
+    };
+    interface HTMLZweCheckboxGroupElementEventMap {
+        "zweChange": CheckboxGroupChangeDetail;
+    }
+    /**
+     * A question with several options, of which people choose any number.
+     * It takes part in a surrounding form, which gets one entry for every checked box.
+     */
+    interface HTMLZweCheckboxGroupElement extends Components.ZweCheckboxGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweCheckboxGroupElementEventMap>(type: K, listener: (this: HTMLZweCheckboxGroupElement, ev: ZweCheckboxGroupCustomEvent<HTMLZweCheckboxGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweCheckboxGroupElementEventMap>(type: K, listener: (this: HTMLZweCheckboxGroupElement, ev: ZweCheckboxGroupCustomEvent<HTMLZweCheckboxGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweCheckboxGroupElement: {
+        prototype: HTMLZweCheckboxGroupElement;
+        new (): HTMLZweCheckboxGroupElement;
+    };
     /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
      * and the line thickness with `stroke-width`.
@@ -160,11 +439,68 @@ declare global {
         prototype: HTMLZweIconElement;
         new (): HTMLZweIconElement;
     };
+    /**
+     * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
+     * so a radio button does nothing without one.
+     */
+    interface HTMLZweRadioButtonElement extends Components.ZweRadioButton, HTMLStencilElement {
+    }
+    var HTMLZweRadioButtonElement: {
+        prototype: HTMLZweRadioButtonElement;
+        new (): HTMLZweRadioButtonElement;
+    };
+    interface HTMLZweRadioGroupElementEventMap {
+        "zweChange": RadioGroupChangeDetail;
+    }
+    /**
+     * A question with several options, of which people choose one.
+     * It takes part in a surrounding form like the browser's own radio buttons.
+     */
+    interface HTMLZweRadioGroupElement extends Components.ZweRadioGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweRadioGroupElementEventMap>(type: K, listener: (this: HTMLZweRadioGroupElement, ev: ZweRadioGroupCustomEvent<HTMLZweRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweRadioGroupElementEventMap>(type: K, listener: (this: HTMLZweRadioGroupElement, ev: ZweRadioGroupCustomEvent<HTMLZweRadioGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweRadioGroupElement: {
+        prototype: HTMLZweRadioGroupElement;
+        new (): HTMLZweRadioGroupElement;
+    };
+    interface HTMLZweToggleElementEventMap {
+        "zweChange": ToggleChangeDetail;
+    }
+    /**
+     * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
+     * Use it for a single setting, usually one that takes effect right away.
+     */
+    interface HTMLZweToggleElement extends Components.ZweToggle, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweToggleElementEventMap>(type: K, listener: (this: HTMLZweToggleElement, ev: ZweToggleCustomEvent<HTMLZweToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweToggleElementEventMap>(type: K, listener: (this: HTMLZweToggleElement, ev: ZweToggleCustomEvent<HTMLZweToggleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweToggleElement: {
+        prototype: HTMLZweToggleElement;
+        new (): HTMLZweToggleElement;
+    };
     interface HTMLElementTagNameMap {
         "zwe-accordion": HTMLZweAccordionElement;
         "zwe-accordion-item": HTMLZweAccordionItemElement;
         "zwe-busy-indicator": HTMLZweBusyIndicatorElement;
+        "zwe-checkbox": HTMLZweCheckboxElement;
+        "zwe-checkbox-group": HTMLZweCheckboxGroupElement;
         "zwe-icon": HTMLZweIconElement;
+        "zwe-radio-button": HTMLZweRadioButtonElement;
+        "zwe-radio-group": HTMLZweRadioGroupElement;
+        "zwe-toggle": HTMLZweToggleElement;
     }
 }
 declare namespace LocalJSX {
@@ -251,6 +587,122 @@ declare namespace LocalJSX {
         "type"?: BusyType;
     }
     /**
+     * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
+     * It takes part in a surrounding form like the browser's own checkbox.
+     */
+    interface ZweCheckbox {
+        "buttonShape"?: ButtonShape;
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Whether the box is checked.
+          * @default false
+         */
+        "isChecked"?: boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * @default false
+         */
+        "isGroupDisabled"?: boolean;
+        /**
+          * Shows a small square instead of a check mark, for a box that stands for several others. A click ends it. Has no effect inside `zwe-checkbox-group`.
+          * @default false
+         */
+        "isIndeterminate"?: boolean;
+        /**
+          * Whether the form can only be sent when the box is checked.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * @default false
+         */
+        "isSmallButton"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name of the field in the form. Leave it out when the group around it has one.
+         */
+        "name"?: string;
+        /**
+          * Fires after a person checks or unchecks the box, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweCheckboxCustomEvent<CheckboxChangeDetail>) => void;
+        /**
+          * What the form sends for the name while the box is checked. In a group, every checkbox needs its own.
+          * @default 'on'
+         */
+        "value"?: string;
+    }
+    /**
+     * A question with several options, of which people choose any number.
+     * It takes part in a surrounding form, which gets one entry for every checked box.
+     */
+    interface ZweCheckboxGroup {
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Whether the form can only be sent when at least one box is checked.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label above the options. Screen readers announce it with them, so always set it.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name of the field in the form. Use it here or on the checkboxes, not on both.
+         */
+        "name"?: string;
+        /**
+          * Fires after a person checks or unchecks a box, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweCheckboxGroupCustomEvent<CheckboxGroupChangeDetail>) => void;
+        /**
+          * Puts the options below each other or next to each other. By default, only buttons are next to each other.
+         */
+        "orientation"?: Orientation;
+        /**
+          * Adds a checkbox with this label above the others, that checks or unchecks all of them.
+          * @default ''
+         */
+        "selectAllLabel"?: string;
+        /**
+          * The values of the checked boxes. Set a new array to change it. Starts with the boxes that have `is-checked`.
+         */
+        "value"?: string[];
+        /**
+          * Shows the options as buttons. Merged ones have no gap, and go below each other when a row doesn't fit.
+          * @default 'default'
+         */
+        "variant"?: ChoiceVariant;
+    }
+    /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
      * and the line thickness with `stroke-width`.
      */
@@ -264,6 +716,147 @@ declare namespace LocalJSX {
           * Which icon to show. An unknown name shows nothing.
          */
         "name": IconName;
+    }
+    /**
+     * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
+     * so a radio button does nothing without one.
+     */
+    interface ZweRadioButton {
+        "buttonShape"?: ButtonShape;
+        /**
+          * Whether this option is chosen. Setting the group's `value` does the same.
+          * @default false
+         */
+        "isChecked"?: boolean;
+        /**
+          * Stops people from choosing this option.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * @default false
+         */
+        "isGroupDisabled"?: boolean;
+        /**
+          * @default false
+         */
+        "isSmallButton"?: boolean;
+        /**
+          * @default false
+         */
+        "isTabStop"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * What the group's value becomes when this option is chosen. Every option needs its own.
+          * @default 'on'
+         */
+        "value"?: string;
+    }
+    /**
+     * A question with several options, of which people choose one.
+     * It takes part in a surrounding form like the browser's own radio buttons.
+     */
+    interface ZweRadioGroup {
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Whether the form can only be sent when an option is chosen.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label above the options. Screen readers announce it with them, so always set it.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Fires after a person chooses another option, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweRadioGroupCustomEvent<RadioGroupChangeDetail>) => void;
+        /**
+          * Puts the options below each other or next to each other. By default, only buttons are next to each other.
+         */
+        "orientation"?: Orientation;
+        /**
+          * The value of the chosen option. Starts with the option that has `is-checked`.
+         */
+        "value"?: string;
+        /**
+          * Shows the options as buttons. Merged ones have no gap, and go below each other when a row doesn't fit.
+          * @default 'default'
+         */
+        "variant"?: ChoiceVariant;
+    }
+    /**
+     * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
+     * Use it for a single setting, usually one that takes effect right away.
+     */
+    interface ZweToggle {
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Whether the toggle is on.
+          * @default false
+         */
+        "isChecked"?: boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Whether the form can only be sent when the toggle is on.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Whether the label is before (`start`) or after (`end`) the switch.
+          * @default 'end'
+         */
+        "labelPosition"?: ToggleLabelPosition;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Fires after a person turns it on or off, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweToggleCustomEvent<ToggleChangeDetail>) => void;
+        /**
+          * What the form sends for the name while the toggle is on.
+          * @default 'on'
+         */
+        "value"?: string;
     }
 
     interface ZweAccordionAttributes {
@@ -284,16 +877,70 @@ declare namespace LocalJSX {
         "delay": number;
         "minDuration": number;
     }
+    interface ZweCheckboxAttributes {
+        "label": string;
+        "name": string;
+        "value": string;
+        "isChecked": boolean;
+        "isIndeterminate": boolean;
+        "isDisabled": boolean;
+        "isRequired": boolean;
+        "isGroupDisabled": boolean;
+        "buttonShape": ButtonShape;
+        "isSmallButton": boolean;
+    }
+    interface ZweCheckboxGroupAttributes {
+        "label": string;
+        "name": string;
+        "selectAllLabel": string;
+        "variant": ChoiceVariant;
+        "orientation": Orientation;
+        "isDisabled": boolean;
+        "isRequired": boolean;
+    }
     interface ZweIconAttributes {
         "name": IconName;
         "label": string;
+    }
+    interface ZweRadioButtonAttributes {
+        "label": string;
+        "value": string;
+        "isChecked": boolean;
+        "isDisabled": boolean;
+        "isGroupDisabled": boolean;
+        "isTabStop": boolean;
+        "buttonShape": ButtonShape;
+        "isSmallButton": boolean;
+    }
+    interface ZweRadioGroupAttributes {
+        "label": string;
+        "name": string;
+        "value": string;
+        "variant": ChoiceVariant;
+        "orientation": Orientation;
+        "isDisabled": boolean;
+        "isRequired": boolean;
+    }
+    interface ZweToggleAttributes {
+        "label": string;
+        "labelPosition": ToggleLabelPosition;
+        "name": string;
+        "value": string;
+        "isChecked": boolean;
+        "isDisabled": boolean;
+        "isRequired": boolean;
     }
 
     interface IntrinsicElements {
         "zwe-accordion": Omit<ZweAccordion, keyof ZweAccordionAttributes> & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes]?: ZweAccordion[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `attr:${K}`]?: ZweAccordionAttributes[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `prop:${K}`]?: ZweAccordion[K] };
         "zwe-accordion-item": Omit<ZweAccordionItem, keyof ZweAccordionItemAttributes> & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes]?: ZweAccordionItem[K] } & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes as `attr:${K}`]?: ZweAccordionItemAttributes[K] } & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes as `prop:${K}`]?: ZweAccordionItem[K] };
         "zwe-busy-indicator": Omit<ZweBusyIndicator, keyof ZweBusyIndicatorAttributes> & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes]?: ZweBusyIndicator[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `attr:${K}`]?: ZweBusyIndicatorAttributes[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `prop:${K}`]?: ZweBusyIndicator[K] };
+        "zwe-checkbox": Omit<ZweCheckbox, keyof ZweCheckboxAttributes> & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes]?: ZweCheckbox[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `attr:${K}`]?: ZweCheckboxAttributes[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `prop:${K}`]?: ZweCheckbox[K] };
+        "zwe-checkbox-group": Omit<ZweCheckboxGroup, keyof ZweCheckboxGroupAttributes> & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes]?: ZweCheckboxGroup[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `attr:${K}`]?: ZweCheckboxGroupAttributes[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `prop:${K}`]?: ZweCheckboxGroup[K] };
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
+        "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
+        "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
+        "zwe-toggle": Omit<ZweToggle, keyof ZweToggleAttributes> & { [K in keyof ZweToggle & keyof ZweToggleAttributes]?: ZweToggle[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `attr:${K}`]?: ZweToggleAttributes[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `prop:${K}`]?: ZweToggle[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -314,10 +961,35 @@ declare module "@stencil/core" {
              */
             "zwe-busy-indicator": LocalJSX.IntrinsicElements["zwe-busy-indicator"] & JSXBase.HTMLAttributes<HTMLZweBusyIndicatorElement>;
             /**
+             * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
+             * It takes part in a surrounding form like the browser's own checkbox.
+             */
+            "zwe-checkbox": LocalJSX.IntrinsicElements["zwe-checkbox"] & JSXBase.HTMLAttributes<HTMLZweCheckboxElement>;
+            /**
+             * A question with several options, of which people choose any number.
+             * It takes part in a surrounding form, which gets one entry for every checked box.
+             */
+            "zwe-checkbox-group": LocalJSX.IntrinsicElements["zwe-checkbox-group"] & JSXBase.HTMLAttributes<HTMLZweCheckboxGroupElement>;
+            /**
              * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
              * and the line thickness with `stroke-width`.
              */
             "zwe-icon": LocalJSX.IntrinsicElements["zwe-icon"] & JSXBase.HTMLAttributes<HTMLZweIconElement>;
+            /**
+             * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
+             * so a radio button does nothing without one.
+             */
+            "zwe-radio-button": LocalJSX.IntrinsicElements["zwe-radio-button"] & JSXBase.HTMLAttributes<HTMLZweRadioButtonElement>;
+            /**
+             * A question with several options, of which people choose one.
+             * It takes part in a surrounding form like the browser's own radio buttons.
+             */
+            "zwe-radio-group": LocalJSX.IntrinsicElements["zwe-radio-group"] & JSXBase.HTMLAttributes<HTMLZweRadioGroupElement>;
+            /**
+             * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
+             * Use it for a single setting, usually one that takes effect right away.
+             */
+            "zwe-toggle": LocalJSX.IntrinsicElements["zwe-toggle"] & JSXBase.HTMLAttributes<HTMLZweToggleElement>;
         }
     }
 }

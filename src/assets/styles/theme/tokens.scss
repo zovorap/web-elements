@@ -26,6 +26,10 @@ $color-hover: var(
 );
 $color-accent: var(--zwe-color-accent, currentColor);
 $color-shadow: var(--zwe-color-shadow, rgb(0 0 0 / 0.3));
+// A button that is raised above the page.
+$shadow-raised:
+  0 1px 3px $color-shadow,
+  0 5px 12px $color-shadow;
 $font-family: var(--zwe-font-family, inherit);
 $radius: var(--zwe-radius, 0);
 $duration: var(--zwe-duration, 200ms);

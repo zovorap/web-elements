@@ -1,0 +1,117 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: checked 1`] = `
+<zwe-checkbox label="News" is-checked class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice">
+      <span class="control">
+        <input part="box" class="box" type="checkbox" aria-label="News">
+        <zwe-icon part="mark" class="mark hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          News
+        </slot>
+      </span>
+    </label>
+  </mock:shadow-root>
+</zwe-checkbox>
+`;
+
+exports[`markup > matches the snapshot: disabled and required 1`] = `
+<zwe-checkbox label="News" is-disabled is-required class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice --disabled">
+      <span class="control">
+        <input part="box" class="box" type="checkbox" aria-label="News" disabled required>
+        <zwe-icon part="mark" class="mark hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          News
+        </slot>
+      </span>
+    </label>
+  </mock:shadow-root>
+</zwe-checkbox>
+`;
+
+exports[`markup > matches the snapshot: indeterminate 1`] = `
+<zwe-checkbox label="News" is-indeterminate class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice">
+      <span class="control">
+        <input part="box" class="box" type="checkbox" aria-label="News">
+        <span part="mark" class="mark --partial"></span>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          News
+        </slot>
+      </span>
+    </label>
+  </mock:shadow-root>
+</zwe-checkbox>
+`;
+
+exports[`markup > matches the snapshot: rich label 1`] = `
+<zwe-checkbox class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice">
+      <span class="control">
+        <input part="box" class="box" type="checkbox">
+        <zwe-icon part="mark" class="mark hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </span>
+      <span part="label" class="label">
+        <slot></slot>
+      </span>
+    </label>
+  </mock:shadow-root>
+  News
+  <small>
+    daily
+  </small>
+</zwe-checkbox>
+`;
+
+exports[`markup > matches the snapshot: unchecked 1`] = `
+<zwe-checkbox label="News" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice">
+      <span class="control">
+        <input part="box" class="box" type="checkbox" aria-label="News">
+        <zwe-icon part="mark" class="mark hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          News
+        </slot>
+      </span>
+    </label>
+  </mock:shadow-root>
+</zwe-checkbox>
+`;

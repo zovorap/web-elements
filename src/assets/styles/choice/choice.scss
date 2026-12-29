@@ -1,0 +1,285 @@
+// What checkboxes, radio buttons, their groups and toggles have in common. Only mixins, so it adds no CSS by itself.
+// $name is the element's name in its own variables, such as `checkbox` in --zwe-checkbox-color.
+
+@use "@theme/tokens";
+
+// Between a box and its label.
+$label-space: tokens.space(2);
+
+// The same as on .zwe-button.
+$button-radius: var(--zwe-radius, 0.25rem);
+
+// Without a theme, these two stay readable on each other on any page.
+@function color($name) {
+  @return var(--zwe-#{$name}-color, var(--zwe-color-accent, CanvasText));
+}
+
+@function mark-color($name) {
+  @return var(--zwe-#{$name}-mark-color, var(--zwe-color-background, Canvas));
+}
+
+// The theme's lines are too light for a control, which has to stand out from the page.
+@function border-color($name) {
+  @return var(
+    --zwe-#{$name}-border-color,
+    color-mix(in srgb, currentColor 60%, transparent)
+  );
+}
+
+@function size($name) {
+  @return var(--zwe-#{$name}-size, 1.25rem);
+}
+
+@mixin host {
+  :host {
+    display: inline-block;
+    max-inline-size: 100%;
+    font-family: tokens.$font-family;
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+}
+
+// The row with the box and the label.
+@mixin choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  padding-block: tokens.space(0.5);
+  cursor: pointer;
+
+  &.--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Puts the box in the middle of the first line, also when the label has several lines.
+@mixin control {
+  display: grid;
+  place-items: center;
+  block-size: 1lh;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+@mixin box($name) {
+  box-sizing: border-box;
+  inline-size: size($name);
+  block-size: size($name);
+  border: 2px solid border-color($name);
+  transition-property: background-color, border-color;
+  transition-duration: tokens.$duration;
+}
+
+@mixin box-hovered($name) {
+  border-color: color($name);
+}
+
+@mixin box-checked($name) {
+  border-color: color($name);
+  background-color: color($name);
+}
+
+@mixin focused($name) {
+  outline: 2px solid color($name);
+  outline-offset: 2px;
+}
+
+// The check mark or the dot.
+@mixin mark($name) {
+  color: mark-color($name);
+  pointer-events: none;
+  transform: scale(0);
+  transition: transform tokens.$duration;
+}
+
+@mixin label {
+  min-inline-size: 0;
+  padding-inline-start: $label-space;
+  overflow-wrap: anywhere;
+}
+
+// An option that looks like a button. The box fills it and becomes its surface.
+// Goes after the element's own rules, because it changes some of them.
+@mixin button($name) {
+  .choice.--button {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 100%;
+    // As large as .zwe-button.
+    padding: tokens.space(3) tokens.space(4);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+
+    // As large as .zwe-button.--small.
+    &.--small {
+      padding: tokens.space(1.5) tokens.space(2.5);
+      font-size: 0.875em;
+    }
+
+    .control {
+      display: contents;
+    }
+
+    .box {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      border-width: 1px;
+      border-radius: $button-radius;
+      transition-property: background-color, border-color, box-shadow;
+    }
+
+    .label {
+      position: relative;
+      padding: 0;
+    }
+
+    &.--checked .label {
+      color: mark-color($name);
+    }
+
+    // The next button would cover a ring around this one, so the ring is inside.
+    &:not(.--single) .box {
+      outline-offset: -5px;
+    }
+
+    // Every button but the first leaves out the line that it shares with the one before.
+    &:is(.--row-middle, .--row-last) .box {
+      border-inline-start: 0;
+    }
+
+    &:is(.--column-middle, .--column-last) .box {
+      border-block-start: 0;
+    }
+
+    &:is(.--row-middle, .--column-middle) .box {
+      border-radius: 0;
+    }
+
+    &.--row-first .box {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    &.--row-last .box {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    &.--column-first .box {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    &.--column-last .box {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
+    &.--checked:not(.--single) .box {
+      outline-color: mark-color($name);
+    }
+
+    // Keeps two checked buttons apart.
+    &.--checked:is(.--row-first, .--row-middle) .box {
+      border-inline-end-color: mark-color($name);
+    }
+
+    &.--checked:is(.--column-first, .--column-middle) .box {
+      border-block-end-color: mark-color($name);
+    }
+
+    // Touch screens keep the last tapped button hovered.
+    @media (hover: hover) {
+      // One raised part of a merged group would look broken, so it gets a tint.
+      &:not(.--single, .--checked, .--disabled):hover .box {
+        border-color: border-color($name);
+        background-color: tokens.$color-hover;
+      }
+
+      &.--single:hover:not(.--disabled, :active) .box {
+        box-shadow: tokens.$shadow-raised;
+      }
+    }
+
+    // High contrast mode removes the background that shows which button is checked.
+    @media (forced-colors: active) {
+      &.--checked :is(.box, .mark, .label) {
+        forced-color-adjust: none;
+        color: HighlightText;
+      }
+
+      &.--checked .box {
+        border-color: Highlight;
+        background-color: Highlight;
+      }
+    }
+  }
+}
+
+@mixin group {
+  :host {
+    display: block;
+    font-family: tokens.$font-family;
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+
+  // It passes the focus on to an option, so it never shows a ring itself.
+  .group {
+    outline: none;
+  }
+
+  // Lets the group get narrower than a row of its buttons, also where it is only as wide as its content.
+  :host([variant$="merged-buttons"]) .group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .label {
+    display: block;
+    margin-block-end: tokens.space(1);
+    font-weight: 600;
+
+    &.--disabled {
+      opacity: 0.5;
+    }
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: tokens.space(1);
+
+    &.--row {
+      flex-flow: row wrap;
+      column-gap: tokens.space(5);
+    }
+
+    &.--buttons {
+      align-items: stretch;
+      gap: tokens.space(2);
+      inline-size: fit-content;
+      max-inline-size: 100%;
+    }
+
+    &.--merged {
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+  }
+}

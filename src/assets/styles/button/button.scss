@@ -51,9 +51,7 @@ $color-danger: var(--zwe-color-danger, #b3261e);
 
 @mixin raised {
   @include hovered {
-    box-shadow:
-      0 1px 3px tokens.$color-shadow,
-      0 5px 12px tokens.$color-shadow;
+    box-shadow: tokens.$shadow-raised;
   }
 }
 

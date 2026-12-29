@@ -1,0 +1,435 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: buttons 1`] = `
+<zwe-radio-group label="Size" name="size" variant="buttons" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+      <span id="label" part="label" class="label">
+        Size
+      </span>
+      <div part="options" class="options --row --buttons">
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --single" role="radio" aria-checked="false" aria-label="Small" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --single" role="radio" aria-checked="false" aria-label="Medium" tabindex="-1">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice --button --single" role="radio" aria-checked="false" aria-label="Large" tabindex="-1">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
+
+exports[`markup > matches the snapshot: default 1`] = `
+<zwe-radio-group label="Size" name="size" variant="default" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+      <span id="label" part="label" class="label">
+        Size
+      </span>
+      <div part="options" class="options --column">
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice" role="radio" aria-checked="false" aria-label="Small" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice" role="radio" aria-checked="false" aria-label="Medium" tabindex="-1">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice" role="radio" aria-checked="false" aria-label="Large" tabindex="-1">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
+
+exports[`markup > matches the snapshot: disabled 1`] = `
+<zwe-radio-group label="Size" name="size" is-disabled variant="default" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-disabled="true">
+      <span id="label" part="label" class="label --disabled">
+        Size
+      </span>
+      <div part="options" class="options --column">
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --disabled" role="radio" aria-checked="false" aria-disabled="true" aria-label="Small">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --disabled" role="radio" aria-checked="false" aria-disabled="true" aria-label="Medium">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice --disabled" role="radio" aria-checked="false" aria-disabled="true" aria-label="Large">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
+
+exports[`markup > matches the snapshot: merged buttons 1`] = `
+<zwe-radio-group label="Size" name="size" variant="merged-buttons" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+      <span id="label" part="label" class="label">
+        Size
+      </span>
+      <div part="options" class="options --row --buttons --merged" style>
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --row-first" role="radio" aria-checked="false" aria-label="Small" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --row-middle" role="radio" aria-checked="false" aria-label="Medium" tabindex="-1">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice --button --row-last" role="radio" aria-checked="false" aria-label="Large" tabindex="-1">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
+
+exports[`markup > matches the snapshot: row, required, with a value 1`] = `
+<zwe-radio-group label="Size" name="size" orientation="row" is-required value="s" variant="default" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-required="true">
+      <span id="label" part="label" class="label">
+        Size
+      </span>
+      <div part="options" class="options --row">
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" is-checked class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice" role="radio" aria-checked="true" aria-label="Small" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice" role="radio" aria-checked="false" aria-label="Medium" tabindex="-1">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice" role="radio" aria-checked="false" aria-label="Large" tabindex="-1">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
+
+exports[`markup > matches the snapshot: small buttons 1`] = `
+<zwe-radio-group label="Size" name="size" variant="small-buttons" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+      <span id="label" part="label" class="label">
+        Size
+      </span>
+      <div part="options" class="options --row --buttons">
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --single --small" role="radio" aria-checked="false" aria-label="Small" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --single --small" role="radio" aria-checked="false" aria-label="Medium" tabindex="-1">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice --button --single --small" role="radio" aria-checked="false" aria-label="Large" tabindex="-1">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
+
+exports[`markup > matches the snapshot: small merged buttons 1`] = `
+<zwe-radio-group label="Size" name="size" variant="small-merged-buttons" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+      <span id="label" part="label" class="label">
+        Size
+      </span>
+      <div part="options" class="options --row --buttons --merged" style>
+        <slot></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --row-first --small" role="radio" aria-checked="false" aria-label="Small" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Small
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <zwe-radio-button id="m" value="m" label="Medium" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice --button --row-middle --small" role="radio" aria-checked="false" aria-label="Medium" tabindex="-1">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            Medium
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+  <div>
+    <zwe-radio-button id="l" value="l" label="Large" class="hydrated">
+      <mock:shadow-root shadowrootdelegatesfocus>
+        <span class="choice --button --row-last --small" role="radio" aria-checked="false" aria-label="Large" tabindex="-1">
+          <span class="control">
+            <span part="box" class="box"></span>
+            <span part="mark" class="mark"></span>
+          </span>
+          <span part="label" class="label">
+            <slot>
+              Large
+            </slot>
+          </span>
+        </span>
+      </mock:shadow-root>
+    </zwe-radio-button>
+  </div>
+</zwe-radio-group>
+`;
