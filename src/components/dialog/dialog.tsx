@@ -289,6 +289,7 @@ export class ZweDialog {
     }
 
     this.focusOrigin = focusedElement() ?? this.focusOrigin;
+    this.dialog.style.inlineSize = '';
     this.dialog.showModal();
     this.focusStart();
     dialogLayerService.open(this.el, () => this.onEscape());
@@ -297,6 +298,8 @@ export class ZweDialog {
   /** Hides it, and gives the focus back to where it was. */
   private leave() {
     if (this.dialog?.open) {
+      // The scrollbar of the page comes back, and would push the box aside while it fades out.
+      this.dialog.style.inlineSize = `${this.dialog.offsetWidth}px`;
       // First, because a toast that had the focus has to be back in the page by then.
       dialogLayerService.close(this.el);
       this.dialog.close();
