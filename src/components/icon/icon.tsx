@@ -1,6 +1,6 @@
 import { Component, Prop, h } from '@stencil/core';
-import { icons } from './icon.const';
-import type { IconName } from './icon.model';
+import { icons } from '@constants/icon.const';
+import type { IconName } from '@models/icon.model';
 
 /**
  * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,

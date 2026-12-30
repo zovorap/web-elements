@@ -5,26 +5,28 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { HeadingLevel } from "./components/accordion/accordion.model";
-import { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
-import { BusyPlacement, BusyType } from "./components/busy-indicator/busy-indicator.model";
+import { HeadingLevel, ToggleDetail } from "./models/accordion.model";
+import { BusyPlacement, BusyType } from "./models/busy-indicator.model";
 import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
-import { CheckboxChangeDetail } from "./components/checkbox/checkbox.model";
+import { CheckboxChangeDetail } from "./models/checkbox.model";
 import { Orientation } from "./models/form.model";
-import { CheckboxGroupChangeDetail } from "./components/checkbox-group/checkbox-group.model";
-import { IconName } from "./components/icon/icon.model";
-import { RadioGroupChangeDetail } from "./components/radio-group/radio-group.model";
-import { ToggleChangeDetail, ToggleLabelPosition } from "./components/toggle/toggle.model";
-export { HeadingLevel } from "./components/accordion/accordion.model";
-export { HeadingLevel as HeadingLevel1, ToggleDetail } from "./components/accordion/accordion.model";
-export { BusyPlacement, BusyType } from "./components/busy-indicator/busy-indicator.model";
+import { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
+import { IconName } from "./models/icon.model";
+import { MessageType } from "./models/message.model";
+import { RadioGroupChangeDetail } from "./models/radio-group.model";
+import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
+import { ToggleChangeDetail, ToggleLabelPosition } from "./models/toggle.model";
+export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
+export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
 export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
-export { CheckboxChangeDetail } from "./components/checkbox/checkbox.model";
+export { CheckboxChangeDetail } from "./models/checkbox.model";
 export { Orientation } from "./models/form.model";
-export { CheckboxGroupChangeDetail } from "./components/checkbox-group/checkbox-group.model";
-export { IconName } from "./components/icon/icon.model";
-export { RadioGroupChangeDetail } from "./components/radio-group/radio-group.model";
-export { ToggleChangeDetail, ToggleLabelPosition } from "./components/toggle/toggle.model";
+export { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
+export { IconName } from "./models/icon.model";
+export { MessageType } from "./models/message.model";
+export { RadioGroupChangeDetail } from "./models/radio-group.model";
+export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
+export { ToggleChangeDetail, ToggleLabelPosition } from "./models/toggle.model";
 export namespace Components {
     /**
      * Groups accordion items, so that opening one closes the others and arrow keys move between them.
@@ -210,6 +212,32 @@ export namespace Components {
         "name": IconName;
     }
     /**
+     * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
+     * and doesn't close.
+     */
+    interface ZweMessage {
+        /**
+          * The main message, in bold.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The same as `text`, but with simple HTML, such as links, lists and headings. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
+          * @default ''
+         */
+        "html": string;
+        /**
+          * More details below the heading.
+          * @default ''
+         */
+        "text": string;
+        /**
+          * Sets the icon and the color.
+          * @default 'info'
+         */
+        "type": MessageType;
+    }
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -287,6 +315,38 @@ export namespace Components {
         "variant": ChoiceVariant;
     }
     /**
+     * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
+     * page by itself, so most pages don't need the tag. A tag on the page only shows what its own `show` method gets.
+     * A bar shows how much time is left, if the message closes by itself. The countdown of all messages waits while
+     * the pointer or the keyboard focus is on one of them.
+     * With several of these elements on a page, their messages make room for each other.
+     */
+    interface ZweToast {
+        /**
+          * Closes the message with this id, or all messages without one.
+         */
+        "close": (id?: string) => Promise<void>;
+        /**
+          * What screen readers call the close button.
+          * @default 'Close'
+         */
+        "closeLabel": string;
+        /**
+          * What screen readers call the area with the messages.
+          * @default 'Notifications'
+         */
+        "label": string;
+        /**
+          * The edge or corner of the screen for messages that don't set their own. On a narrow screen they take the full width.
+          * @default 'top-right'
+         */
+        "position": ToastPosition;
+        /**
+          * Shows a message. Returns its id, for the `close` method.
+         */
+        "show": (options: ToastOptions) => Promise<string>;
+    }
+    /**
      * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
      * Use it for a single setting, usually one that takes effect right away.
      */
@@ -342,6 +402,10 @@ export interface ZweCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
 export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweRadioGroupElement;
+}
+export interface ZweToastCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweToastElement;
 }
 export interface ZweToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -440,6 +504,16 @@ declare global {
         new (): HTMLZweIconElement;
     };
     /**
+     * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
+     * and doesn't close.
+     */
+    interface HTMLZweMessageElement extends Components.ZweMessage, HTMLStencilElement {
+    }
+    var HTMLZweMessageElement: {
+        prototype: HTMLZweMessageElement;
+        new (): HTMLZweMessageElement;
+    };
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -470,6 +544,30 @@ declare global {
         prototype: HTMLZweRadioGroupElement;
         new (): HTMLZweRadioGroupElement;
     };
+    interface HTMLZweToastElementEventMap {
+        "zweClose": ToastCloseDetail;
+    }
+    /**
+     * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
+     * page by itself, so most pages don't need the tag. A tag on the page only shows what its own `show` method gets.
+     * A bar shows how much time is left, if the message closes by itself. The countdown of all messages waits while
+     * the pointer or the keyboard focus is on one of them.
+     * With several of these elements on a page, their messages make room for each other.
+     */
+    interface HTMLZweToastElement extends Components.ZweToast, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweToastElementEventMap>(type: K, listener: (this: HTMLZweToastElement, ev: ZweToastCustomEvent<HTMLZweToastElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweToastElementEventMap>(type: K, listener: (this: HTMLZweToastElement, ev: ZweToastCustomEvent<HTMLZweToastElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweToastElement: {
+        prototype: HTMLZweToastElement;
+        new (): HTMLZweToastElement;
+    };
     interface HTMLZweToggleElementEventMap {
         "zweChange": ToggleChangeDetail;
     }
@@ -498,8 +596,10 @@ declare global {
         "zwe-checkbox": HTMLZweCheckboxElement;
         "zwe-checkbox-group": HTMLZweCheckboxGroupElement;
         "zwe-icon": HTMLZweIconElement;
+        "zwe-message": HTMLZweMessageElement;
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
+        "zwe-toast": HTMLZweToastElement;
         "zwe-toggle": HTMLZweToggleElement;
     }
 }
@@ -718,6 +818,32 @@ declare namespace LocalJSX {
         "name": IconName;
     }
     /**
+     * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
+     * and doesn't close.
+     */
+    interface ZweMessage {
+        /**
+          * The main message, in bold.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The same as `text`, but with simple HTML, such as links, lists and headings. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
+          * @default ''
+         */
+        "html"?: string;
+        /**
+          * More details below the heading.
+          * @default ''
+         */
+        "text"?: string;
+        /**
+          * Sets the icon and the color.
+          * @default 'info'
+         */
+        "type"?: MessageType;
+    }
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -805,6 +931,34 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: ChoiceVariant;
+    }
+    /**
+     * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
+     * page by itself, so most pages don't need the tag. A tag on the page only shows what its own `show` method gets.
+     * A bar shows how much time is left, if the message closes by itself. The countdown of all messages waits while
+     * the pointer or the keyboard focus is on one of them.
+     * With several of these elements on a page, their messages make room for each other.
+     */
+    interface ZweToast {
+        /**
+          * What screen readers call the close button.
+          * @default 'Close'
+         */
+        "closeLabel"?: string;
+        /**
+          * What screen readers call the area with the messages.
+          * @default 'Notifications'
+         */
+        "label"?: string;
+        /**
+          * Fires when a message closes, with its id and the reason. It doesn't bubble.
+         */
+        "onZweClose"?: (event: ZweToastCustomEvent<ToastCloseDetail>) => void;
+        /**
+          * The edge or corner of the screen for messages that don't set their own. On a narrow screen they take the full width.
+          * @default 'top-right'
+         */
+        "position"?: ToastPosition;
     }
     /**
      * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
@@ -902,6 +1056,12 @@ declare namespace LocalJSX {
         "name": IconName;
         "label": string;
     }
+    interface ZweMessageAttributes {
+        "type": MessageType;
+        "heading": string;
+        "text": string;
+        "html": string;
+    }
     interface ZweRadioButtonAttributes {
         "label": string;
         "value": string;
@@ -921,6 +1081,11 @@ declare namespace LocalJSX {
         "isDisabled": boolean;
         "isRequired": boolean;
     }
+    interface ZweToastAttributes {
+        "position": ToastPosition;
+        "label": string;
+        "closeLabel": string;
+    }
     interface ZweToggleAttributes {
         "label": string;
         "labelPosition": ToggleLabelPosition;
@@ -938,8 +1103,10 @@ declare namespace LocalJSX {
         "zwe-checkbox": Omit<ZweCheckbox, keyof ZweCheckboxAttributes> & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes]?: ZweCheckbox[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `attr:${K}`]?: ZweCheckboxAttributes[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `prop:${K}`]?: ZweCheckbox[K] };
         "zwe-checkbox-group": Omit<ZweCheckboxGroup, keyof ZweCheckboxGroupAttributes> & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes]?: ZweCheckboxGroup[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `attr:${K}`]?: ZweCheckboxGroupAttributes[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `prop:${K}`]?: ZweCheckboxGroup[K] };
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
+        "zwe-message": Omit<ZweMessage, keyof ZweMessageAttributes> & { [K in keyof ZweMessage & keyof ZweMessageAttributes]?: ZweMessage[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `attr:${K}`]?: ZweMessageAttributes[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `prop:${K}`]?: ZweMessage[K] };
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
+        "zwe-toast": Omit<ZweToast, keyof ZweToastAttributes> & { [K in keyof ZweToast & keyof ZweToastAttributes]?: ZweToast[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `attr:${K}`]?: ZweToastAttributes[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `prop:${K}`]?: ZweToast[K] };
         "zwe-toggle": Omit<ZweToggle, keyof ZweToggleAttributes> & { [K in keyof ZweToggle & keyof ZweToggleAttributes]?: ZweToggle[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `attr:${K}`]?: ZweToggleAttributes[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `prop:${K}`]?: ZweToggle[K] };
     }
 }
@@ -976,6 +1143,11 @@ declare module "@stencil/core" {
              */
             "zwe-icon": LocalJSX.IntrinsicElements["zwe-icon"] & JSXBase.HTMLAttributes<HTMLZweIconElement>;
             /**
+             * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
+             * and doesn't close.
+             */
+            "zwe-message": LocalJSX.IntrinsicElements["zwe-message"] & JSXBase.HTMLAttributes<HTMLZweMessageElement>;
+            /**
              * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
              * so a radio button does nothing without one.
              */
@@ -985,6 +1157,14 @@ declare module "@stencil/core" {
              * It takes part in a surrounding form like the browser's own radio buttons.
              */
             "zwe-radio-group": LocalJSX.IntrinsicElements["zwe-radio-group"] & JSXBase.HTMLAttributes<HTMLZweRadioGroupElement>;
+            /**
+             * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
+             * page by itself, so most pages don't need the tag. A tag on the page only shows what its own `show` method gets.
+             * A bar shows how much time is left, if the message closes by itself. The countdown of all messages waits while
+             * the pointer or the keyboard focus is on one of them.
+             * With several of these elements on a page, their messages make room for each other.
+             */
+            "zwe-toast": LocalJSX.IntrinsicElements["zwe-toast"] & JSXBase.HTMLAttributes<HTMLZweToastElement>;
             /**
              * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
              * Use it for a single setting, usually one that takes effect right away.

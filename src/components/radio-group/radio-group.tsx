@@ -21,7 +21,7 @@ import {
 import type { ChoiceVariant } from '@models/button-group.model';
 import { isChecked, optionsOf, requiredMessage, getValue } from '@utils/form';
 import type { Orientation } from '@models/form.model';
-import type { RadioGroupChangeDetail } from './radio-group.model';
+import type { RadioGroupChangeDetail } from '@models/radio-group.model';
 
 const OPTION_TAG = 'zwe-radio-button';
 

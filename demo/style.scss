@@ -1,3 +1,5 @@
+@use "@styles/message/message";
+
 :root {
   color-scheme: light dark;
   --bg: var(--zwe-color-background);
@@ -38,17 +40,17 @@ body {
 
 // The basic look comes from the library's own app.css. The rest of this file is only for this page.
 // The sample on the page about app.css shows it unchanged.
-:is(h1, h2, h3, h4, p, pre, table):not(.defaults *) {
+:is(h1, h2, h3, h4, p, pre, table):not(.defaults *, .zwe-html *) {
   // The grids of this page set the space between things.
   margin: 0;
 }
 
-:is(h1, h2, h3):not(.defaults *) {
+:is(h1, h2, h3):not(.defaults *, .zwe-html *) {
   font-family: var(--display);
   line-height: 1.1;
 }
 
-h1:not(.defaults *) {
+h1:not(.defaults *, .zwe-html *) {
   font-size: clamp(34px, 5vw, 52px);
 }
 
@@ -420,6 +422,18 @@ button.plain {
   gap: 12px;
 }
 
+// Buttons in the colors of the toasts that they show.
+.toast-types > button {
+  @include message.colors(toast);
+
+  border-color: var(--tone);
+}
+
+.messages {
+  display: grid;
+  gap: 12px;
+}
+
 .columns {
   display: grid;
   gap: 40px;
@@ -437,11 +451,11 @@ button.plain {
   }
 }
 
-table:not(.defaults *) {
+table:not(.defaults *, .zwe-html *) {
   font-size: 15px;
 }
 
-th:not(.defaults *) {
+th:not(.defaults *, .zwe-html *) {
   color: var(--soft);
   font-weight: 500;
 }
@@ -453,7 +467,7 @@ ul.notes {
   gap: 10px;
 }
 
-small:not(.defaults *) {
+small:not(.defaults *, .zwe-html *) {
   color: var(--soft);
   font-weight: 400;
   margin-inline-start: 8px;
@@ -461,7 +475,7 @@ small:not(.defaults *) {
 }
 
 // A chosen button has its own text color.
-[variant$="buttons"] small:not(.defaults *) {
+[variant$="buttons"] small:not(.defaults *, .zwe-html *) {
   color: inherit;
 }
 
@@ -514,18 +528,18 @@ small:not(.defaults *) {
 }
 
 @media (max-width: 600px) {
-  thead:not(.defaults *) {
+  thead:not(.defaults *, .zwe-html *) {
     display: none;
   }
 
-  tr:not(.defaults *) {
+  tr:not(.defaults *, .zwe-html *) {
     display: grid;
     gap: 4px;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  td:not(.defaults *) {
+  td:not(.defaults *, .zwe-html *) {
     border: 0;
     padding: 0;
   }

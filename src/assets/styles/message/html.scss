@@ -1,0 +1,76 @@
+// What the html property of toasts and messages shows. It is part of the page, so that classes of the page work on it.
+// src/utils/html.ts adds this stylesheet to the page.
+//
+// The part outside :where() is always one tag. So this wins over what a page sets for all headings or lists, which is too
+// large for a message, but any class of the page wins over this.
+
+@use "@theme/tokens";
+
+$html: ":where(.zwe-html)";
+
+#{$html} :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: tokens.space(3) tokens.space(1);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+// Only a little larger, because a message is small.
+#{$html} h1 {
+  font-size: 1.25em;
+}
+
+#{$html} h2 {
+  font-size: 1.125em;
+}
+
+#{$html} :is(p, ul, ol, dl) {
+  margin-block: 0 tokens.space(2);
+}
+
+#{$html} :is(ul, ol) {
+  padding-inline-start: tokens.space(5);
+}
+
+#{$html} dt {
+  font-weight: 600;
+}
+
+#{$html} dd {
+  margin-inline-start: 0;
+}
+
+#{$html} :where(dd) + dt {
+  margin-block-start: tokens.space(1);
+}
+
+#{$html} hr {
+  margin-block: tokens.space(3);
+  border: 0;
+  border-block-start: 1px solid
+    color-mix(in srgb, currentColor 30%, transparent);
+}
+
+#{$html} code {
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+#{$html} a:where([href]) {
+  color: var(--tone);
+}
+
+#{$html} a:where(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+// Keeps the space around the text even.
+#{$html} :is(h1, h2, h3, h4, h5, h6, hr):where(:first-child) {
+  margin-block-start: 0;
+}
+
+#{$html} :is(p, ul, ol, dl, hr):where(:last-child),
+#{$html} :where(li) > :is(ul, ol) {
+  margin-block-end: 0;
+}

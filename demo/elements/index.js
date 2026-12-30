@@ -4,7 +4,9 @@ import button from './button.js';
 import checkbox from './checkbox.js';
 import checkboxGroup from './checkbox-group.js';
 import icon from './icon.js';
+import message from './message.js';
 import radioGroup from './radio-group.js';
+import toast from './toast.js';
 import toggle from './toggle.js';
 
 // To add an element to the demo: write a file like accordion.js and list it here.
@@ -17,6 +19,8 @@ export default [
   checkbox,
   checkboxGroup,
   icon,
+  message,
   radioGroup,
+  toast,
   toggle,
 ];

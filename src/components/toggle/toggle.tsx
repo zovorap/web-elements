@@ -11,7 +11,10 @@ import {
   h,
 } from '@stencil/core';
 import { updateCheckedForm } from '@utils/form';
-import type { ToggleChangeDetail, ToggleLabelPosition } from './toggle.model';
+import type {
+  ToggleChangeDetail,
+  ToggleLabelPosition,
+} from '@models/toggle.model';
 
 /**
  * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.

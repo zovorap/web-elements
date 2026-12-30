@@ -15,9 +15,8 @@ export default {
   <button class="zwe-button --secondary" type="button">Change date</button>
 </div>`,
 
-  // What to suggest in the empty styling fields, and the opacity in percent that a background starts with.
+  // What to suggest in the empty styling fields.
   hints: {
-    '--zwe-busy-indicator-background': '75',
     '--zwe-busy-indicator-size': '3rem',
     '--zwe-busy-indicator-duration': '0.8s',
   },

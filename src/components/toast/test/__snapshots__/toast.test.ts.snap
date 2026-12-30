@@ -1,0 +1,245 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: actions 1`] = `
+<zwe-toast label="Messages" close-label="Hide" style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Messages">
+      <div class="list --top --right">
+        <div id="id" part="toast" class="toast --info">
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+          <div class="content">
+            <div part="title" class="title">
+              Saved
+            </div>
+            <div class="actions">
+              <button part="action" class="zwe-button --secondary --small" type="button">
+                Undo
+              </button>
+            </div>
+          </div>
+          <button part="close" class="zwe-button --text --small close" type="button" aria-label="Hide">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+      </div>
+    </section>
+  </mock:shadow-root>
+</zwe-toast>
+`;
+
+exports[`markup > matches the snapshot: empty 1`] = `
+<zwe-toast style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Notifications"></section>
+  </mock:shadow-root>
+</zwe-toast>
+`;
+
+exports[`markup > matches the snapshot: error 1`] = `
+<zwe-toast style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Notifications">
+      <div class="list --top --right">
+        <div id="id" part="toast" class="toast --error" role="alert">
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM15 9l-6 6M9 9l6 6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+          <div class="content">
+            <div part="title" class="title">
+              Saved
+            </div>
+            <div part="text" class="text">
+              All changes are saved.
+            </div>
+          </div>
+          <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+      </div>
+    </section>
+  </mock:shadow-root>
+</zwe-toast>
+`;
+
+exports[`markup > matches the snapshot: html 1`] = `
+<zwe-toast style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Notifications">
+      <div class="list --top --right">
+        <div id="id" part="toast" class="toast --info">
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+          <div class="content">
+            <div part="title" class="title">
+              Saved
+            </div>
+            <div part="text" class="text --html">
+              <slot name="id"></slot>
+            </div>
+          </div>
+          <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <div part="progress" class="progress" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </mock:shadow-root>
+  <div class="zwe-html" slot="id">
+    <a href="/a">
+      Open
+      <b>
+        it
+      </b>
+    </a>
+  </div>
+</zwe-toast>
+`;
+
+exports[`markup > matches the snapshot: info 1`] = `
+<zwe-toast style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Notifications">
+      <div class="list --top --right">
+        <div id="id" part="toast" class="toast --info">
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+          <div class="content">
+            <div part="title" class="title">
+              Saved
+            </div>
+            <div part="text" class="text">
+              All changes are saved.
+            </div>
+          </div>
+          <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <div part="progress" class="progress" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </mock:shadow-root>
+</zwe-toast>
+`;
+
+exports[`markup > matches the snapshot: success 1`] = `
+<zwe-toast style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Notifications">
+      <div class="list --top --right">
+        <div id="id" part="toast" class="toast --success">
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM16 9l-5.5 5.5L8 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+          <div class="content">
+            <div part="title" class="title">
+              Saved
+            </div>
+            <div part="text" class="text">
+              All changes are saved.
+            </div>
+          </div>
+          <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <div part="progress" class="progress" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </mock:shadow-root>
+</zwe-toast>
+`;
+
+exports[`markup > matches the snapshot: warning 1`] = `
+<zwe-toast style="--zwe-duration: 0s" position="top-right" class="hydrated">
+  <mock:shadow-root>
+    <section class="region" aria-live="polite" aria-label="Notifications">
+      <div class="list --top --right">
+        <div id="id" part="toast" class="toast --warning">
+          <zwe-icon part="icon" class="icon hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+          <div class="content">
+            <div part="title" class="title">
+              Saved
+            </div>
+            <div part="text" class="text">
+              All changes are saved.
+            </div>
+          </div>
+          <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <div part="progress" class="progress" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </mock:shadow-root>
+</zwe-toast>
+`;

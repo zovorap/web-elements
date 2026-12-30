@@ -13,8 +13,10 @@
     "skipLibCheck": true,
     "paths": {
       "@components/*": ["./src/components/*"],
+      "@constants/*": ["./src/constants/*"],
       "@demo/*": ["./demo/*"],
       "@models/*": ["./src/models/*"],
+      "@services/*": ["./src/services/*"],
       "@styles/*": ["./src/assets/styles/*"],
       "@theme/*": ["./src/assets/styles/theme/*"],
       "@utils/*": ["./src/utils/*"]

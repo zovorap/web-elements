@@ -1,5 +1,5 @@
 import { Component, Host, Prop, State, Watch, h } from '@stencil/core';
-import type { BusyPlacement, BusyType } from './busy-indicator.model';
+import type { BusyPlacement, BusyType } from '@models/busy-indicator.model';
 
 /** What screen readers announce when there is no label. */
 const HIDDEN_LABEL = 'Loading';

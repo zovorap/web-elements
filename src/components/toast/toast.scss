@@ -1,0 +1,150 @@
+/**
+ * @prop --zwe-toast-info-color: Color of an `info` message: its text, icon, buttons and time bar, and a light tint of it as the background.
+ * @prop --zwe-toast-success-color: The same for a `success` message.
+ * @prop --zwe-toast-warning-color: The same for a `warning` message. Without it, the text has the text color of the page.
+ * @prop --zwe-toast-error-color: The same for an `error` message.
+ * @prop --zwe-toast-info-background: Background of an `info` message, instead of the tint.
+ * @prop --zwe-toast-success-background: Background of a `success` message, instead of the tint.
+ * @prop --zwe-toast-warning-background: Background of a `warning` message, instead of the tint.
+ * @prop --zwe-toast-error-background: Background of an `error` message, instead of the tint.
+ * @prop --zwe-toast-width: Largest width of a message, `22rem` by default.
+ */
+
+@use "@styles/button/button";
+@use "@styles/message/message";
+@use "@theme/tokens";
+
+// Always over the page, also over a busy indicator.
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  // Only the messages themselves can be clicked, not the space around them.
+  pointer-events: none;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+// Stays there without messages, because screen readers only announce what is added to a visible live region.
+.region {
+  block-size: 100%;
+}
+
+// All messages at one position. The script sets --before, the room for the messages of other lists.
+.list {
+  position: absolute;
+  inset-inline: 0;
+  box-sizing: border-box;
+  display: grid;
+  gap: tokens.space(3);
+  justify-items: center;
+  max-block-size: 100%;
+  padding: tokens.space(4);
+  overflow: hidden auto;
+
+  &.--top {
+    inset-block-start: var(--before, 0);
+  }
+
+  &.--bottom {
+    inset-block-end: var(--before, 0);
+  }
+
+  &.--left {
+    justify-items: left;
+  }
+
+  &.--right {
+    justify-items: right;
+  }
+}
+
+.toast {
+  @include message.box(toast);
+
+  --offset: -1rem;
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  inline-size: 100%;
+  max-inline-size: var(--zwe-toast-width, 22rem);
+  padding: tokens.space(3) tokens.space(3) tokens.space(4) tokens.space(4);
+  // Keeps the time bar inside the rounded corners.
+  overflow: clip;
+  box-shadow: tokens.$shadow-raised;
+  pointer-events: auto;
+  // The script reads this duration for closing.
+  animation: appear tokens.$duration ease-out;
+
+  .list.--bottom & {
+    --offset: 1rem;
+  }
+}
+
+.icon {
+  @include message.icon;
+
+  margin-block-start: tokens.space(1);
+}
+
+.content {
+  // Lines up the title with the icon and the close button.
+  padding-block-start: tokens.space(1);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  @include message.title;
+}
+
+.text {
+  @include message.text;
+
+  margin-block-start: tokens.space(1);
+
+  &.--html {
+    @include message.html;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.space(2);
+  margin-block-start: tokens.space(3);
+}
+
+.close {
+  align-self: start;
+}
+
+.progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 3px;
+  background: var(--tone);
+  // High contrast mode would paint it in the background color.
+  forced-color-adjust: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(var(--offset));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: fade-in;
+  }
+}

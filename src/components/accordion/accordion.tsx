@@ -7,7 +7,7 @@ import {
   Watch,
   h,
 } from '@stencil/core';
-import type { HeadingLevel, ToggleDetail } from './accordion.model';
+import type { HeadingLevel, ToggleDetail } from '@models/accordion.model';
 
 const ITEM_TAG = 'zwe-accordion-item';
 

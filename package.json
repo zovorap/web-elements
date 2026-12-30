@@ -17,6 +17,9 @@
     "button",
     "checkbox",
     "radio",
+    "alert",
+    "toast",
+    "notification",
     "toggle",
     "switch",
     "form",
@@ -35,7 +38,7 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/main.js"
     },
     "./loader": {
       "types": "./loader/index.d.ts",
@@ -58,6 +61,7 @@
     "!**/*.cjs.js"
   ],
   "sideEffects": [
+    "./dist/main.js",
     "./dist/components/*.js",
     "./dist/web-elements/*.js",
     "./dist/web-elements/*.css"

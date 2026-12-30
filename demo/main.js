@@ -1,6 +1,7 @@
 import '@zovorap/web-elements/app.css';
 import appStyles from './app-styles.js';
 import logo from './assets/logo.svg?raw';
+import { defaultColor } from './default-color.js';
 import docs from './generated/docs.json';
 import elements from './elements/index.js';
 import theming from './theming.js';
@@ -339,14 +340,14 @@ function setUpPlayground(el) {
               ? field(
                   `${el.id}-opacity${name}`,
                   `${label} opacity`,
-                  `<input id="${el.id}-opacity${name}" data-opacity="${name}" type="range" min="0" max="100" value="${el.hints?.[name] ?? 100}">`,
+                  `<input id="${el.id}-opacity${name}" data-opacity="${name}" type="range" min="0" max="100">`,
                 )
               : '';
 
             const input = field(
               `${el.id}-style${name}`,
               label,
-              `<input id="${el.id}-style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? 'value="#0f766e"' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
+              `<input id="${el.id}-style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? '' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
             );
 
             return input + opacity;
@@ -384,8 +385,34 @@ function setUpPlayground(el) {
       : '') +
     `<button class="plain" type="reset">Reset</button>`;
 
+  /** Fills the color fields that nobody changed with what the element uses now. */
+  const showDefaultColors = () => {
+    const changed = live.querySelector(el.tags[0])?.style;
+
+    for (const input of form.querySelectorAll('input[type="color"]')) {
+      const name = input.dataset.style;
+      const owner = el.tags.find(tag =>
+        docsFor(tag).styles.some(style => style.name === name),
+      );
+      const value =
+        !changed?.getPropertyValue(name) &&
+        defaultColor(live.querySelector(owner), name);
+
+      if (value) {
+        const opacity = form.querySelector(`[data-opacity="${name}"]`);
+        input.value = opacity ? value.color : value.solid;
+
+        if (opacity) {
+          opacity.value = value.opacity;
+        }
+      }
+    }
+  };
+
   const refresh = () => {
-    view.querySelector('.markup code').textContent = currentMarkup(live);
+    // An element that people don't use as a tag has its own code to show.
+    view.querySelector('.markup code').textContent =
+      el.playgroundCode?.(live) ?? currentMarkup(live);
 
     for (const { id, tag, prop } of fields) {
       const input = document.getElementById(id);
@@ -403,6 +430,9 @@ function setUpPlayground(el) {
         live.firstElementChild,
       );
     }
+
+    // An element shows a changed option in the next frame.
+    requestAnimationFrame(() => requestAnimationFrame(showDefaultColors));
   };
 
   /** The value of a styling field, with the opacity next to it if it has one. */
@@ -517,6 +547,14 @@ function setUpPlayground(el) {
 
   const observer = new MutationObserver(refresh);
   observer.observe(live, { attributes: true, childList: true, subtree: true });
+  // The default colors follow the theme.
+  observer.observe(document.documentElement, {
+    attributeFilter: ['data-zwe-theme'],
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener(
+    'change',
+    refresh,
+  );
   requestAnimationFrame(refresh);
 }
 

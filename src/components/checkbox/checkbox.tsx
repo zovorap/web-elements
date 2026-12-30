@@ -12,7 +12,7 @@ import {
 } from '@stencil/core';
 import type { ButtonShape } from '@models/button-group.model';
 import { updateCheckedForm } from '@utils/form';
-import type { CheckboxChangeDetail } from './checkbox.model';
+import type { CheckboxChangeDetail } from '@models/checkbox.model';
 
 const GROUP_TAG = 'zwe-checkbox-group';
 

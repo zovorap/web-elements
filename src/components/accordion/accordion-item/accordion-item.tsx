@@ -7,10 +7,7 @@ import {
   Watch,
   h,
 } from '@stencil/core';
-import type {
-  HeadingLevel,
-  ToggleDetail,
-} from '@components/accordion/accordion.model';
+import type { HeadingLevel, ToggleDetail } from '@models/accordion.model';
 
 /**
  * A heading that shows or hides its content. Use it inside `zwe-accordion`, or on its own.

@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 // Prints elements in snapshots as HTML, with their shadow DOM.
 import '@stencil/vitest';
 import '@components/icon/icon';
-import { icons } from '@components/icon/icon.const';
-import type { IconName } from '@components/icon/icon.model';
+import { icons } from '@constants/icon.const';
+import type { IconName } from '@models/icon.model';
 
 const root = document.createElement('main');
 const settle = () => new Promise(resolve => setTimeout(resolve, 50));

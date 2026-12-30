@@ -1,0 +1,89 @@
+// The look that zwe-toast and zwe-message share. Only mixins, so it adds nothing to a stylesheet by itself.
+
+@use "@theme/tokens";
+
+$page: var(--zwe-color-background, Canvas);
+
+// The colors of one type. $tone is for the text, the icon and the buttons, and has to be readable on the background.
+// $fill is brighter and gives the background its color: $light of it on a light page, $dark of it on a dark one.
+// A color that a page sets replaces both, and a background that it sets replaces the tint.
+@mixin type($name, $type, $tone, $fill, $light, $dark) {
+  &.--#{$type} {
+    --tone: var(--zwe-#{$name}-#{$type}-color, #{$tone});
+    --fill: var(--zwe-#{$name}-#{$type}-color, #{$fill});
+    background: var(
+      --zwe-#{$name}-#{$type}-background,
+      light-dark(
+        color-mix(in srgb, var(--fill) $light, $page),
+        color-mix(in srgb, var(--fill) $dark, $page)
+      )
+    );
+
+    @content;
+  }
+}
+
+// The colors of all types, each with a class such as --info. $name is the element's name in its CSS variables.
+@mixin colors($name) {
+  // Buttons and links inside take their color from here too.
+  --zwe-color-accent: var(--tone);
+  color: var(--tone);
+
+  @include type($name, info, light-dark(#0062b8, #7cc0ff), #0077d6, 12%, 32%);
+  @include type(
+    $name,
+    success,
+    light-dark(#00695f, #4fe0cf),
+    #00a896,
+    16%,
+    28%
+  );
+
+  @include type(
+    $name,
+    warning,
+    light-dark(#a34a00, #ffc24d),
+    #ffaa00,
+    22%,
+    24%
+  ) {
+    // Long text is easier to read in gray than in orange. A page that sets the color also gets it for the text.
+    color: var(--zwe-#{$name}-warning-color, var(--zwe-color-text, CanvasText));
+  }
+
+  @include type($name, error, light-dark(#c40000, #ff9d94), #e60000, 10%, 28%);
+}
+
+// The box, with the same classes for its type.
+@mixin box($name) {
+  @include colors($name);
+
+  box-sizing: border-box;
+  display: grid;
+  gap: tokens.space(3);
+  // Only visible in high contrast mode, where backgrounds disappear.
+  border: 1px solid transparent;
+  border-radius: var(--zwe-radius, 0.25rem);
+  font-family: tokens.$font-family;
+  line-height: 1.4;
+}
+
+@mixin icon {
+  color: var(--tone);
+  font-size: 1.25em;
+}
+
+@mixin title {
+  font-weight: 600;
+}
+
+@mixin text {
+  font-size: 0.9375em;
+}
+
+// Around what the html property shows. Classes and styles in there can't move or paint anything outside this box.
+@mixin html {
+  contain: layout paint;
+  // Leaves room for the focus ring of a link.
+  overflow-clip-margin: 4px;
+}

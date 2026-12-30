@@ -1,0 +1,192 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: error 1`] = `
+<zwe-message type="error" heading="Saved" text="All of it." class="hydrated">
+  <mock:shadow-root>
+    <div part="message" class="message --error">
+      <zwe-icon part="icon" class="icon hydrated">
+        <mock:shadow-root>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM15 9l-6 6M9 9l6 6"></path>
+          </svg>
+        </mock:shadow-root>
+      </zwe-icon>
+      <div class="content">
+        <div part="heading" class="heading">
+          Saved
+        </div>
+        <div part="text" class="text">
+          <slot>
+            All of it.
+          </slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-message>
+`;
+
+exports[`markup > matches the snapshot: html 1`] = `
+<zwe-message text="Not shown" html="All <b>
+  of
+</b>
+it." type="info" class="hydrated">
+<mock:shadow-root>
+  <div part="message" class="message --info">
+    <zwe-icon part="icon" class="icon hydrated">
+      <mock:shadow-root>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+        </svg>
+      </mock:shadow-root>
+    </zwe-icon>
+    <div class="content">
+      <div part="text" class="text">
+        <slot>
+          <div class="html">
+            <slot name="html"></slot>
+          </div>
+        </slot>
+      </div>
+    </div>
+  </div>
+</mock:shadow-root>
+<div class="zwe-html" slot="html">
+  All
+  <b>
+    of
+  </b>
+  it.
+</div>
+</zwe-message>
+`;
+
+exports[`markup > matches the snapshot: info 1`] = `
+<zwe-message type="info" heading="Saved" text="All of it." class="hydrated">
+  <mock:shadow-root>
+    <div part="message" class="message --info">
+      <zwe-icon part="icon" class="icon hydrated">
+        <mock:shadow-root>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+          </svg>
+        </mock:shadow-root>
+      </zwe-icon>
+      <div class="content">
+        <div part="heading" class="heading">
+          Saved
+        </div>
+        <div part="text" class="text">
+          <slot>
+            All of it.
+          </slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-message>
+`;
+
+exports[`markup > matches the snapshot: only text 1`] = `
+<zwe-message text="All of it." type="info" class="hydrated">
+  <mock:shadow-root>
+    <div part="message" class="message --info">
+      <zwe-icon part="icon" class="icon hydrated">
+        <mock:shadow-root>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+          </svg>
+        </mock:shadow-root>
+      </zwe-icon>
+      <div class="content">
+        <div part="text" class="text">
+          <slot>
+            All of it.
+          </slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-message>
+`;
+
+exports[`markup > matches the snapshot: rich text 1`] = `
+<zwe-message heading="Saved" type="info" class="hydrated">
+  <mock:shadow-root>
+    <div part="message" class="message --info">
+      <zwe-icon part="icon" class="icon hydrated">
+        <mock:shadow-root>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+          </svg>
+        </mock:shadow-root>
+      </zwe-icon>
+      <div class="content">
+        <div part="heading" class="heading">
+          Saved
+        </div>
+        <div part="text" class="text">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  All
+  <b>
+    of
+  </b>
+  it.
+</zwe-message>
+`;
+
+exports[`markup > matches the snapshot: success 1`] = `
+<zwe-message type="success" heading="Saved" text="All of it." class="hydrated">
+  <mock:shadow-root>
+    <div part="message" class="message --success">
+      <zwe-icon part="icon" class="icon hydrated">
+        <mock:shadow-root>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM16 9l-5.5 5.5L8 12"></path>
+          </svg>
+        </mock:shadow-root>
+      </zwe-icon>
+      <div class="content">
+        <div part="heading" class="heading">
+          Saved
+        </div>
+        <div part="text" class="text">
+          <slot>
+            All of it.
+          </slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-message>
+`;
+
+exports[`markup > matches the snapshot: warning 1`] = `
+<zwe-message type="warning" heading="Saved" text="All of it." class="hydrated">
+  <mock:shadow-root>
+    <div part="message" class="message --warning">
+      <zwe-icon part="icon" class="icon hydrated">
+        <mock:shadow-root>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"></path>
+          </svg>
+        </mock:shadow-root>
+      </zwe-icon>
+      <div class="content">
+        <div part="heading" class="heading">
+          Saved
+        </div>
+        <div part="text" class="text">
+          <slot>
+            All of it.
+          </slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-message>
+`;

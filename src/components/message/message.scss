@@ -1,0 +1,56 @@
+/**
+ * @prop --zwe-message-info-color: Color of an `info` message: its text, icon, and buttons and links inside, and a light tint of it as the background.
+ * @prop --zwe-message-success-color: The same for a `success` message.
+ * @prop --zwe-message-warning-color: The same for a `warning` message. Without it, the text has the text color of the page.
+ * @prop --zwe-message-error-color: The same for an `error` message.
+ * @prop --zwe-message-info-background: Background of an `info` message, instead of the tint.
+ * @prop --zwe-message-success-background: Background of a `success` message, instead of the tint.
+ * @prop --zwe-message-warning-background: Background of a `warning` message, instead of the tint.
+ * @prop --zwe-message-error-background: Background of an `error` message, instead of the tint.
+ */
+
+@use "@styles/message/message";
+@use "@theme/tokens";
+
+:host {
+  display: block;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.message {
+  @include message.box(message);
+
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: tokens.space(3) tokens.space(4);
+}
+
+.icon {
+  @include message.icon;
+
+  // Centers the icon on the first line, which is 1.4 times as high as the text.
+  margin-block-start: 0.06em;
+}
+
+.content {
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  @include message.title;
+}
+
+.text {
+  @include message.text;
+
+  // Without text, there is no space below the heading.
+  .heading + &:not(.--empty) {
+    margin-block-start: tokens.space(1);
+  }
+}
+
+.html {
+  @include message.html;
+}

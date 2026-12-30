@@ -25,7 +25,7 @@ import type { Orientation } from '@models/form.model';
 import type {
   CheckboxGroupChangeDetail,
   CheckedAmount,
-} from './checkbox-group.model';
+} from '@models/checkbox-group.model';
 
 const OPTION_TAG = 'zwe-checkbox';
 

@@ -2,10 +2,13 @@ import type { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
 import { sassImporter } from './scripts/aliases.mjs';
 import { appStyles } from './scripts/app-styles.mjs';
+import { entry } from './scripts/entry.mjs';
+import { inlineStyles } from './scripts/inline-styles.mjs';
 
 export const config: Config = {
   namespace: 'web-elements',
   plugins: [sass({ importer: sassImporter })],
+  rollupPlugins: { before: [inlineStyles] },
   // Becomes dist/web-elements/web-elements.css, which npm users import as theme.css.
   globalStyle: 'src/assets/styles/styles.scss',
   // These styles belong on the page. Elements inherit the theme variables and don't need their own copy.
@@ -23,6 +26,8 @@ export const config: Config = {
     },
     // Makes dist/web-elements/app.css, which npm users import as app.css.
     appStyles,
+    // Makes dist/main.js, which npm users import services such as toastService from.
+    entry,
     { type: 'docs-readme', footer: '' },
     // Read by the demo page to build its reference tables and controls.
     { type: 'docs-json', file: 'demo/generated/docs.json' },

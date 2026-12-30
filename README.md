@@ -15,6 +15,8 @@ Try them on the [demo page](https://webelements.web.app).
 | Checkbox group | `zwe-checkbox-group`                  |
 | Icon           | `zwe-icon`                            |
 | Radio group    | `zwe-radio-group`, `zwe-radio-button` |
+| Message        | `zwe-message`                         |
+| Toast          | `zwe-toast`                           |
 | Toggle         | `zwe-toggle`                          |
 
 ## Use
@@ -227,6 +229,97 @@ To change the tab order, use the standard `tabindex` attribute, as on the browse
 <zwe-radio-group tabindex="1" label="First">…</zwe-radio-group>
 ```
 
+## Toast and message
+
+Call `toastService.show` from anywhere to show a short message in a corner of the screen. It needs no tag in the page:
+
+```js
+import { toastService } from '@zovorap/web-elements';
+
+toastService.show({
+  type: 'warning',
+  title: 'The disk is almost full',
+  text: '2 GB left.',
+  actions: [
+    { label: 'Snooze for 1 hour', action: () => snooze(60) },
+    { label: 'Copy details', action: copyDetails, shouldKeepOpen: true },
+  ],
+});
+
+// Close it from code.
+const id = await toastService.show({
+  title: 'Uploading your photos',
+  duration: 0,
+});
+await upload();
+toastService.close(id);
+```
+
+| Option     | What it does                                                                                                                              |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`    | The main message, as plain text. The only one you have to set.                                                                            |
+| `text`     | More details below the title, as plain text.                                                                                              |
+| `html`     | The same as `text`, but with simple HTML. Shown instead of `text`. Not for text that a user typed.                                        |
+| `type`     | `info` (default), `success`, `warning` or `error`.                                                                                        |
+| `actions`  | A button for each entry: its `label` and the function to run (`action`). A click also closes the message, unless `shouldKeepOpen` is set. |
+| `duration` | Milliseconds until it closes, or `0` to keep it. By default 5000. Errors and messages with actions stay.                                  |
+| `position` | `top-right` (default), or any of `top-` or `bottom-` with `left`, `center` or `right`.                                                    |
+
+A bar shows how much time is left, if the message closes by itself. The countdown waits while the pointer or the keyboard focus is on a message. `toastService.close()` without an id closes all messages.
+
+To set another default position, translate the labels or add a class for your own style, call `configure` once, for example when your app starts. It applies to all messages of the service, at every position:
+
+```js
+toastService.configure({
+  position: 'bottom-center',
+  label: 'Meldingen',
+  closeLabel: 'Sluiten',
+  class: 'my-toasts',
+});
+```
+
+```css
+.my-toasts {
+  --zwe-toast-width: 30rem;
+  --zwe-toast-success-background: #00695f;
+  --zwe-toast-success-color: #fff;
+}
+```
+
+Each type has its own background and color: `info`, `success`, `warning` and `error`. With only a color, the background is a light tint of it. For messages in the page, the names start with `--zwe-message` instead.
+
+You can call it again later. It changes only the settings that you pass. The service has its own element, so a `<zwe-toast>` that you put on the page yourself only shows what you pass to its own `show` method. Messages of different elements never cover each other: they make room.
+
+For a message that is part of the page and stays there, use `zwe-message`:
+
+```html
+<zwe-message type="warning" heading="Your trial ends tomorrow" text="Choose a plan to keep your projects."></zwe-message>
+```
+
+### HTML in a message
+
+Both take a string with HTML in `html`:
+
+```js
+toastService.show({
+  type: 'success',
+  title: 'Your report is ready',
+  html: '<a href="/reports/42">Open the <b>report</b></a>',
+});
+```
+
+**Use `text` for anything that a user typed**, such as a comment or a file name. `html` is cleaned and can't run code, but it can still use every class of your app and link to a bad site, for example to show a fake login message. `text` shows everything as written.
+
+Only this stays in `html`:
+
+- **Tags:** `h1` to `h6`, `div`, `section`, `p`, `br`, `hr`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `a`, `b`, `strong`, `i`, `em`, `u`, `code` and `span`. Of most other tags the text stays. Scripts, style sheets, SVG, frames and form fields go completely.
+- **Attributes:** `class` and `style`, and `href`, `target` and `title` of links. An address has to be relative or start with `https:`, `http:` or `mailto:`.
+- **Styles:** colors, fonts, text, lists, margins, padding, borders, sizes, `display` and flexbox. Values with functions, such as `calc()`, stay only for colors, and negative values and `!important` go. There is no `position`, `transform` or `background-image`.
+
+The content is part of your page, so your classes work on it. It has a default look, for example with small headings, which any class or `style` changes. To change it for all messages, use the class `zwe-html`, such as `.zwe-html h1`. Nothing in it can show outside the message, whatever its classes do.
+
+Put HTML that needs more than this inside `<zwe-message>`, where nothing is left out, but never build that from text you don't trust. If your page requires [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), the browser refuses `html`; `text` still works.
+
 ## Toggle
 
 A toggle does the same as a single checkbox and has the same properties and event, but it looks like a switch. Use it for one setting:
@@ -261,7 +354,7 @@ Needs Node.js 22.12 or later.
 | `npm run build`      | Builds the package                                                                                        |
 | `npm run demo:build` | Builds the demo page into `demo-dist`                                                                     |
 
-Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. The ones that several components share are in `src/models`.
+Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. What is used outside one component, such as the types that the package exports, is in `src/constants` and `src/models`. Services are classes. Each file exports one ready instance, such as `toastService`, and its class only as a type, so that there is never a second one. What doesn't belong directly to a component goes in a related service. One that apps use is in `src/services`, and one that only the component uses is next to it, such as `toast-layout.service.ts`. Code outside `src/components` doesn't import from it, except for tests, which have to load the element.
 
 Names of boolean properties, constants and members start with `is`, `has`, `should` or a similar word, such as `isOpen`. The attribute follows the property: `is-open`.
 
@@ -271,9 +364,11 @@ Import from other folders with an alias instead of a `../` path, in TypeScript, 
 | ------------- | ------------------------- |
 | `@components` | `src/components`          |
 | `@models`     | `src/models`              |
+| `@services`   | `src/services`            |
 | `@styles`     | `src/assets/styles`       |
 | `@theme`      | `src/assets/styles/theme` |
 | `@utils`      | `src/utils`               |
+| `@constants`  | `src/constants`           |
 | `@demo`       | `demo`                    |
 
 The demo imports the built elements by the package's own name, the same way npm users do.
@@ -282,11 +377,11 @@ Each component keeps its tests and snapshots in its own `test` folder. Tests imp
 
 Shared theme variables live in `src/assets/styles/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/assets/styles/theme/theme.scss`.
 
-Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share.
+Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So does `message/message.scss`, for toasts and messages.
 
 Form elements have no property of their own for the tab order. With `delegatesFocus`, the standard `tabindex` attribute on the tag works. Add a test for it to every new one.
 
-To add an icon, add its name and path to `src/components/icon/icon.const.ts`. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
+To add an icon, add its name and path to `src/constants/icon.const.ts`. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
 
 To add an element, create it in `src/components`, with its child components nested in the same folder. A component that also works without the other, such as a checkbox, gets its own folder. Then add a file for it in `demo/elements` and list that file in `demo/elements/index.js`. The demo's options and reference tables come from the comments in the element's source.
 
