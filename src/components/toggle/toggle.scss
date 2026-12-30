@@ -5,6 +5,7 @@
  * @prop --zwe-toggle-size: Height of the switch. The width follows it.
  */
 
+@use "@components/_internal/form-errors/form-errors";
 @use "@styles/choice/choice";
 @use "@theme/tokens";
 
@@ -12,6 +13,7 @@ $name: toggle;
 $size: choice.size($name);
 
 @include choice.host;
+@include form-errors.errors;
 
 .choice {
   @include choice.choice;

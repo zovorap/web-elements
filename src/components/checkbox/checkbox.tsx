@@ -19,7 +19,8 @@ import type {
 } from '@models/form.model';
 import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
-import { FormErrors, hasErrors, onInvalid, onLeave } from '@utils/form-errors';
+import { FormErrors } from '@components/_internal/form-errors/form-errors';
+import { hasErrors, onInvalid, onLeave } from '@utils/form-errors';
 import type { CheckboxChangeDetail } from '@models/checkbox.model';
 
 const GROUP_TAG = 'zwe-checkbox-group';

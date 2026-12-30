@@ -1,17 +1,10 @@
 import { type FunctionalComponent, h } from '@stencil/core';
 import type { FormErrorType, TextFieldElement } from '@models/form.model';
-import { formService } from '@services/form.service';
-import { FormErrors, hasErrors, setProblem } from '@utils/form-errors';
-
-export const isOff = (field: TextFieldElement) =>
-  field.isDisabled || field.isFieldsetDisabled;
+import { Field, isOff } from '@components/_internal/field/field';
+import { hasErrors, setProblem } from '@utils/form-errors';
 
 const isTooLong = ({ value, maxLength }: TextFieldElement) =>
   !!maxLength && value.length > maxLength;
-
-/** Whether a tag has text or other tags inside. */
-export const hasContent = (element: HTMLElement) =>
-  element.childElementCount > 0 || !!element.textContent?.trim();
 
 /** Lets the browser check an address in a field that is not on the page. */
 function isAddress(type: 'email' | 'url', value: string) {
@@ -91,46 +84,15 @@ export const TextField: FunctionalComponent<TextFieldProps> = (
   children,
 ) => {
   const { value, maxLength } = field;
-  // Frameworks can pass on a missing variant.
-  const variant = field.variant || formService.fieldVariant;
 
   return (
-    <div class="field">
-      <label
-        part="label"
-        htmlFor="control"
-        class={{
-          label: true,
-          '--disabled': isOff(field),
-          '--empty': !field.label && !field.hasLabelContent,
-        }}
-      >
-        <slot onSlotchange={onLabelChange}>{field.label}</slot>
-
-        {field.isRequired && (
-          <span class="required" aria-hidden="true">
-            *
-          </span>
-        )}
-      </label>
-
-      <div
-        part="box"
-        class={{
-          box: true,
-          '--underlined': variant === 'underlined',
-          '--disabled': isOff(field),
-          '--readonly': field.isReadonly,
-          '--error': hasErrors(field) || isTooLong(field),
-        }}
-      >
-        {children}
-      </div>
-
-      <div class="footer">
-        <FormErrors field={field}></FormErrors>
-
-        {field.hasCounter && (
+    <Field
+      field={field}
+      labelAttributes={{ htmlFor: 'control' }}
+      hasProblem={hasErrors(field) || isTooLong(field)}
+      onLabelChange={onLabelChange}
+      footer={
+        field.hasCounter && (
           <div
             id="counter"
             part="counter"
@@ -139,8 +101,10 @@ export const TextField: FunctionalComponent<TextFieldProps> = (
             {value.length.toLocaleString()}
             {!!maxLength && ` / ${maxLength.toLocaleString()}`}
           </div>
-        )}
-      </div>
-    </div>
+        )
+      }
+    >
+      {children}
+    </Field>
   );
 };

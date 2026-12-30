@@ -1,0 +1,34 @@
+// What a select and a multiselect have in common. Only a mixin, so it adds no CSS by itself.
+
+@use "@components/_internal/dropdown/dropdown";
+@use "@components/_internal/field/field";
+
+@mixin select-field($name) {
+  @include field.field($name);
+  @include dropdown.menu($name);
+
+  .box:not(.--disabled) {
+    cursor: pointer;
+  }
+
+  .control {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.--empty {
+      color: field.$color-quiet;
+    }
+  }
+
+  .clear {
+    @include field.clear;
+  }
+
+  .arrow {
+    flex: none;
+    color: field.$color-quiet;
+    font-size: field.$control-size;
+  }
+}

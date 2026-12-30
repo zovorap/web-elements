@@ -4,8 +4,7 @@
  * @prop --zwe-input-background: Background of the field.
  */
 
-@use "@styles/field/field";
-@use "@theme/tokens";
+@use "@components/_internal/field/field";
 
 @include field.field(input);
 
@@ -22,20 +21,7 @@
 }
 
 .clear {
-  flex: none;
-  display: grid;
-  margin-inline-end: tokens.space(-1);
-  padding: tokens.space(1);
-  border: 0;
-  border-radius: tokens.$radius;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-
-  &:hover {
-    background-color: tokens.$color-hover;
-  }
+  @include field.clear;
 }
 
 // There is `has-clear-button` for this.

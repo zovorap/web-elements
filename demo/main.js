@@ -599,7 +599,7 @@ function applyTheme() {
     themePicker.value === 'auto' ? system : themePicker.value;
 }
 
-themePicker.addEventListener('change', () => {
+themePicker.addEventListener('zweChange', () => {
   applyTheme();
 
   try {

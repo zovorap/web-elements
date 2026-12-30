@@ -1,3 +1,5 @@
+@use "@components/_internal/form-errors/form-errors";
 @use "@styles/choice/choice";
 
 @include choice.group;
+@include form-errors.errors;

@@ -17,6 +17,8 @@ Try them on the [demo page](https://webelements.web.app).
 | Radio group    | `zwe-radio-group`, `zwe-radio-button` |
 | Input          | `zwe-input`                           |
 | Message        | `zwe-message`                         |
+| Multiselect    | `zwe-multiselect`                     |
+| Select         | `zwe-select`                          |
 | Textarea       | `zwe-textarea`                        |
 | Toast          | `zwe-toast`                           |
 | Toggle         | `zwe-toggle`                          |
@@ -281,6 +283,44 @@ The `variant` of a single field wins over that, so `variant="outlined"` brings b
 
 `formService` works with elements that you import from npm. With the script tag, set `variant` on each field.
 
+## Selects and multiselects
+
+Put the browser's own `option` and `optgroup` tags inside:
+
+```html
+<zwe-select name="country" label="Country" has-filter>
+  <optgroup label="Europe">
+    <option value="nl">Netherlands</option>
+    <option value="no" selected>Norway</option>
+  </optgroup>
+  <option value="ca">Canada</option>
+</zwe-select>
+
+<zwe-multiselect name="days" label="Days" select-all-label="Every day">
+  <option value="sat">Saturday</option>
+  <option value="sun">Sunday</option>
+</zwe-multiselect>
+```
+
+Or set them from code. The list wins over the tags. Set a new list to change it:
+
+```js
+const select = document.querySelector('zwe-select');
+
+select.options = [
+  { label: 'Europe', options: [{ value: 'nl', label: 'Netherlands' }] },
+  { value: 'ca', label: 'Canada', isDisabled: true },
+];
+
+select.addEventListener('zweChange', event => save(event.detail.value));
+```
+
+The `value` of a select is a string, and an empty one means that nothing is selected. The `value` of a multiselect is an array of strings. It can be set before its options are there.
+
+`has-filter` adds a field to search in the options, and `has-clear-button` a button that empties the field. A multiselect shows up to 2 labels, and then a count. Change that with `max-labels` and `count-label`. With a filter, "select all" only changes the options that people see.
+
+Selects follow the same `variant` and `formService.configure({ fieldVariant })` as inputs.
+
 ## Errors in forms
 
 All form elements show their errors below them, in the same way in every browser. An error shows up when people leave the element or try to send the form, and goes away when the value is right. After a failed submit, the focus goes to the first one.
@@ -456,13 +496,25 @@ Each component keeps its tests and snapshots in its own `test` folder. Tests imp
 
 Shared theme variables live in `src/assets/styles/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/assets/styles/theme/theme.scss`.
 
-Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So do `field/field.scss` for inputs and textareas, `form-errors/form-errors.scss` for the errors of all form elements, and `message/message.scss` for toasts and messages.
+Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So does `message/message.scss` for toasts and messages.
 
-Fields read their default look from `formService`, with `variant` on top. A new kind of field, such as a select, can use the same mixin, `field/field.scss`, and the same `FieldVariant`.
+Fields read their default look from `formService`, with `variant` on top. A new kind of field can use the same mixin, `src/components/_internal/field/field.scss`, and the same `FieldVariant`.
 
-Inputs and textareas share `TextField` in `src/utils/text-field.tsx`. It is a function and not an element, so that apps can't use it.
+`src/components/_internal` holds components that only our own elements use. They are functions and not elements, so that apps can't use them, and the package doesn't export them. Each has its own folder with its styles and tests:
 
-Every form element shows its errors with `FormErrors` and `setProblem` from `src/utils/form-errors.tsx`. `src/services/validation.service.ts` knows when people send a form. It is only for the elements, so the package doesn't export it.
+| Folder         | What it is                        | Used by                  |
+| -------------- | --------------------------------- | ------------------------ |
+| `field`        | The label, the box and the errors | The next two             |
+| `text-field`   | A field that people type in       | Inputs and textareas     |
+| `select-field` | The closed field with its menu    | Selects and multiselects |
+| `dropdown`     | A menu that opens at a field      | `select-field`           |
+| `form-errors`  | The errors below a form element   | All form elements        |
+
+Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
+
+An element that needs a menu, such as an autocomplete, renders `DropdownMenu`, includes the mixin in `dropdown.scss`, and opens and closes the menu with `src/services/dropdown.service.ts`.
+
+Every form element shows its errors with `FormErrors`, and finds them with the functions in `src/utils/form-errors.ts`. `src/services/validation.service.ts` knows when people send a form. It is only for the elements, so the package doesn't export it.
 
 Form elements have no property of their own for the tab order. With `delegatesFocus`, the standard `tabindex` attribute on the tag works. Add a test for it to every new one.
 

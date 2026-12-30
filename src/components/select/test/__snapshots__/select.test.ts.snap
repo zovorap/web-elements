@@ -1,0 +1,407 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: closed 1`] = `
+<zwe-select name="x" label="Country" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Country
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-label="Country" aria-haspopup="listbox" aria-expanded="false" aria-describedby="errors">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="nl">
+    Netherlands
+  </option>
+  <option value="no">
+    Norway
+  </option>
+  <option value="be" disabled>
+    Belgium
+  </option>
+  <option value="ca">
+    Canada
+  </option>
+</zwe-select>
+`;
+
+exports[`markup > matches the snapshot: disabled and required 1`] = `
+<zwe-select name="x" label="Country" is-disabled is-required class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label --disabled">
+        <slot name="label">
+          Country
+        </slot>
+        <span class="required" aria-hidden="true">
+          *
+        </span>
+      </label>
+      <div part="box" class="box --disabled">
+        <div id="control" part="control" class="control --empty" role="combobox" aria-label="Country" aria-haspopup="listbox" aria-expanded="false" aria-required="true" aria-disabled="true" aria-describedby="errors">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="nl">
+    Netherlands
+  </option>
+  <option value="no">
+    Norway
+  </option>
+  <option value="be" disabled>
+    Belgium
+  </option>
+  <option value="ca">
+    Canada
+  </option>
+</zwe-select>
+`;
+
+exports[`markup > matches the snapshot: groups and a rich label 1`] = `
+<zwe-select class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label"></slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-labelledby="label" aria-haspopup="listbox" aria-expanded="true" aria-describedby="errors" aria-controls="list" aria-activedescendant="option-0">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual" style>
+      <div class="list" role="listbox" id="list">
+        <div role="group" aria-label="Fruit">
+          <div part="group-label" class="group-label" aria-hidden="true">
+            Fruit
+          </div>
+          <div id="option-0" part="option" class="option --active --grouped" role="option" aria-selected="false">
+            <span class="option-label">
+              Apple
+            </span>
+          </div>
+        </div>
+        <div role="group" aria-label="Other">
+          <div part="group-label" class="group-label" aria-hidden="true">
+            Other
+          </div>
+          <div id="option-1" part="option" class="option --disabled --grouped" role="option" aria-selected="false" aria-disabled="true">
+            <span class="option-label">
+              Bread
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <b slot="label">
+    Food
+  </b>
+  <optgroup label="Fruit">
+    <option>
+      Apple
+    </option>
+  </optgroup>
+  <optgroup label="Other" disabled>
+    <option>
+      Bread
+    </option>
+  </optgroup>
+</zwe-select>
+`;
+
+exports[`markup > matches the snapshot: open 1`] = `
+<zwe-select name="x" label="Country" value="no" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Country
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control" role="combobox" tabindex="0" aria-label="Country" aria-haspopup="listbox" aria-expanded="true" aria-describedby="errors" aria-controls="list" aria-activedescendant="option-1">
+          Norway
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual" style>
+      <div class="list" role="listbox" id="list" aria-label="Country">
+        <div id="option-0" part="option" class="option" role="option" aria-selected="false">
+          <span class="option-label">
+            Netherlands
+          </span>
+        </div>
+        <div id="option-1" part="option" class="option --active --selected" role="option" aria-selected="true">
+          <span class="option-label">
+            Norway
+          </span>
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </div>
+        <div id="option-2" part="option" class="option --disabled" role="option" aria-selected="false" aria-disabled="true">
+          <span class="option-label">
+            Belgium
+          </span>
+        </div>
+        <div id="option-3" part="option" class="option" role="option" aria-selected="false">
+          <span class="option-label">
+            Canada
+          </span>
+        </div>
+      </div>
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="nl">
+    Netherlands
+  </option>
+  <option value="no">
+    Norway
+  </option>
+  <option value="be" disabled>
+    Belgium
+  </option>
+  <option value="ca">
+    Canada
+  </option>
+</zwe-select>
+`;
+
+exports[`markup > matches the snapshot: open with a filter 1`] = `
+<zwe-select name="x" label="Country" has-filter class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Country
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-label="Country" aria-haspopup="listbox" aria-expanded="true" aria-describedby="errors" aria-controls="list">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual" style>
+      <div class="filter">
+        <zwe-icon class="hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+        <input id="filter" part="filter" class="filter-input" role="combobox" type="text" autocomplete="off" aria-label="Filter" aria-autocomplete="list" aria-expanded="true" aria-controls="list" aria-activedescendant="option-0" placeholder="Filter">
+      </div>
+      <div id="list" class="list" role="listbox" aria-label="Country">
+        <div id="option-0" part="option" class="option --active" role="option" aria-selected="false">
+          <span class="option-label">
+            Netherlands
+          </span>
+        </div>
+        <div id="option-1" part="option" class="option" role="option" aria-selected="false">
+          <span class="option-label">
+            Norway
+          </span>
+        </div>
+        <div id="option-2" part="option" class="option --disabled" role="option" aria-selected="false" aria-disabled="true">
+          <span class="option-label">
+            Belgium
+          </span>
+        </div>
+        <div id="option-3" part="option" class="option" role="option" aria-selected="false">
+          <span class="option-label">
+            Canada
+          </span>
+        </div>
+      </div>
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="nl">
+    Netherlands
+  </option>
+  <option value="no">
+    Norway
+  </option>
+  <option value="be" disabled>
+    Belgium
+  </option>
+  <option value="ca">
+    Canada
+  </option>
+</zwe-select>
+`;
+
+exports[`markup > matches the snapshot: selected, with a clear button 1`] = `
+<zwe-select name="x" label="Country" value="no" has-clear-button class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Country
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control" role="combobox" tabindex="0" aria-label="Country" aria-haspopup="listbox" aria-expanded="false" aria-describedby="errors">
+          Norway
+        </div>
+        <button part="clear" class="clear" type="button" tabindex="-1">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Clear">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="nl">
+    Netherlands
+  </option>
+  <option value="no">
+    Norway
+  </option>
+  <option value="be" disabled>
+    Belgium
+  </option>
+  <option value="ca">
+    Canada
+  </option>
+</zwe-select>
+`;
+
+exports[`markup > matches the snapshot: with an error 1`] = `
+<zwe-select name="x" label="Country" errors="Not there" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Country
+        </slot>
+      </label>
+      <div part="box" class="box --error">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-label="Country" aria-haspopup="listbox" aria-expanded="false" aria-invalid="true" aria-describedby="errors">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite">
+          <div>
+            Not there
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="nl">
+    Netherlands
+  </option>
+  <option value="no">
+    Norway
+  </option>
+  <option value="be" disabled>
+    Belgium
+  </option>
+  <option value="ca">
+    Canada
+  </option>
+</zwe-select>
+`;

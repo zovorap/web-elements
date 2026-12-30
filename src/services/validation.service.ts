@@ -7,6 +7,9 @@ const OTHER_INPUTS = new Set([
 const BUTTONS =
   'button, [role="button"], input:is([type="submit"], [type="button"], [type="image"])';
 
+/** The buttons inside these don't send anything, such as the one that empties an input. */
+const FIELDS = 'zwe-input, zwe-select, zwe-multiselect';
+
 /** Knows when people send a form, and takes them to the first error. Only for form elements, not for apps. */
 class ValidationService {
   private isListening = false;
@@ -120,10 +123,9 @@ class ValidationService {
       .composedPath()
       .filter(target => target instanceof Element);
 
-    // The button that empties an input doesn't send anything.
     if (
       path.some(element => element.matches(BUTTONS)) &&
-      !path.some(element => element.localName === 'zwe-input')
+      !path.some(element => element.matches(FIELDS))
     ) {
       this.startSending();
     }

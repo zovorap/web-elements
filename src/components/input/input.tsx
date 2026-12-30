@@ -26,14 +26,13 @@ import type {
 } from '@models/input.model';
 import { formService } from '@services/form.service';
 import { validationService } from '@services/validation.service';
+import { hasContent, isOff } from '@components/_internal/field/field';
 import { onInvalid, onLeave } from '@utils/form-errors';
 import {
   TextField,
   controlAttributes,
-  hasContent,
-  isOff,
   updateTextForm,
-} from '@utils/text-field';
+} from '@components/_internal/text-field/text-field';
 import type { Mask, MaskCharacters } from './mask.model';
 import { maskService } from './mask.service';
 import { numberService } from './number.service';

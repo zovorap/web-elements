@@ -1,7 +1,6 @@
 // What checkboxes, radio buttons, their groups and toggles have in common. Only mixins, so it adds no CSS by itself.
 // $name is the element's name in its own variables, such as `checkbox` in --zwe-checkbox-active-color.
 
-@use "@styles/form-errors/form-errors";
 @use "@theme/tokens";
 
 // Between a box and its label.
@@ -31,6 +30,16 @@ $button-radius: var(--zwe-radius, 0.25rem);
   @return var(--zwe-#{$name}-size, 1.25rem);
 }
 
+// The box of "select all" and the space next to it, so that the boxes below it start under its label.
+@function select-all-indent($name) {
+  @return calc(#{size($name)} + #{$label-space});
+}
+
+// "Select all" stands out from the options, which are indented below it.
+@mixin select-all {
+  font-weight: 600;
+}
+
 @mixin host {
   :host {
     display: inline-block;
@@ -41,8 +50,6 @@ $button-radius: var(--zwe-radius, 0.25rem);
   :host([hidden]) {
     display: none;
   }
-
-  @include form-errors.errors;
 }
 
 // The row with the box and the label.
@@ -103,6 +110,28 @@ $button-radius: var(--zwe-radius, 0.25rem);
   pointer-events: none;
   transform: scale(0);
   transition: transform tokens.$duration;
+}
+
+// The box of a checkbox, also of one that is only drawn, such as in the menu of a multiselect.
+@mixin check-box($name) {
+  @include box($name);
+
+  // Has an upper limit, so that a very round theme doesn't make it look like a radio button.
+  border-radius: min(var(--zwe-radius, 0.25rem), 0.3rem);
+}
+
+// The check mark, which is a `zwe-icon`.
+@mixin check-mark($name) {
+  color: mark-color($name);
+  font-size: calc(#{size($name)} * 0.75);
+  stroke-width: 3.5;
+}
+
+// The square of a box that stands for several others. Drawn as a border, because high contrast mode removes backgrounds.
+@mixin partial-mark($name) {
+  border: calc(#{size($name)} * 0.25) solid;
+  border-radius: min(var(--zwe-radius, 0.125rem), 0.125rem);
+  color: active-color($name);
 }
 
 @mixin label {
@@ -289,6 +318,4 @@ $button-radius: var(--zwe-radius, 0.25rem);
       gap: 0;
     }
   }
-
-  @include form-errors.errors;
 }
