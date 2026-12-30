@@ -10,6 +10,18 @@ export type {
 } from './models/busy-indicator.model';
 export type { CheckboxGroupChangeDetail } from './models/checkbox-group.model';
 export type { CheckboxChangeDetail } from './models/checkbox.model';
+export type {
+  DialogAction,
+  DialogActionVariant,
+  DialogBeforeCloseDetail,
+  DialogCloseDetail,
+  DialogCloseReason,
+  DialogClosedBy,
+  DialogConfirmOptions,
+  DialogContent,
+  DialogOptions,
+  DialogSettings,
+} from './models/dialog.model';
 export type { FieldVariant } from './models/field.model';
 export type { IconName } from './models/icon.model';
 export type {
@@ -48,6 +60,8 @@ export type {
   Orientation,
 } from './models/form.model';
 export type { MessageType } from './models/message.model';
+export type { DialogService } from './services/dialog.service';
+export { dialogService } from './services/dialog.service';
 export type { FormService } from './services/form.service';
 export { formService } from './services/form.service';
 export type { ToastService } from './services/toast.service';

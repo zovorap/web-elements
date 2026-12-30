@@ -65,7 +65,8 @@ $balance: 1px;
   gap: tokens.space(2);
   inline-size: max-content;
   padding: calc(var(--zwe-tabs-padding-block, #{tokens.space(3)}) + #{$balance})
-    var(--zwe-tabs-padding-inline, tokens.space(4)) var(--zwe-tabs-padding-block, tokens.space(3));
+    var(--zwe-tabs-padding-inline, tokens.space(4))
+    var(--zwe-tabs-padding-block, tokens.space(3));
   border-block-end: $line solid transparent;
   color: field.$color-quiet;
   line-height: 1.5;
@@ -92,8 +93,11 @@ $balance: 1px;
 
 .bar.--small :is(.tab, .more) {
   gap: tokens.space(1.5);
-  padding: calc(var(--zwe-tabs-padding-block, #{tokens.space(1.5)}) + #{$balance})
-    var(--zwe-tabs-padding-inline, tokens.space(2.5)) var(--zwe-tabs-padding-block, tokens.space(1.5));
+  padding: calc(
+      var(--zwe-tabs-padding-block, #{tokens.space(1.5)}) + #{$balance}
+    )
+    var(--zwe-tabs-padding-inline, tokens.space(2.5))
+    var(--zwe-tabs-padding-block, tokens.space(1.5));
   font-size: 0.875em;
 }
 
@@ -107,10 +111,19 @@ $balance: 1px;
 
 .tab {
   &.--active {
-    border-block-end-color: var(--zwe-tabs-active-border-color, #{choice.active-color(tabs)});
-    background-color: var(--zwe-tabs-active-background, #{dropdown.tint(choice.active-color(tabs), 12%)});
+    border-block-end-color: var(
+      --zwe-tabs-active-border-color,
+      #{choice.active-color(tabs)}
+    );
+    background-color: var(
+      --zwe-tabs-active-background,
+      #{dropdown.tint(choice.active-color(tabs), 12%)}
+    );
     // Mixed with the text color, because the accent alone is hard to read on a tint of itself.
-    color: var(--zwe-tabs-active-color, color-mix(in srgb, var(--zwe-color-accent, CanvasText) 55%, currentColor));
+    color: var(
+      --zwe-tabs-active-color,
+      color-mix(in srgb, var(--zwe-color-accent, CanvasText) 55%, currentColor)
+    );
   }
 
   &:disabled {

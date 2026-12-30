@@ -3,6 +3,7 @@ import busyIndicator from './busy-indicator.js';
 import button from './button.js';
 import checkbox from './checkbox.js';
 import checkboxGroup from './checkbox-group.js';
+import dialog from './dialog.js';
 import icon from './icon.js';
 import input from './input.js';
 import message from './message.js';
@@ -23,6 +24,7 @@ export default [
   button,
   checkbox,
   checkboxGroup,
+  dialog,
   icon,
   input,
   message,

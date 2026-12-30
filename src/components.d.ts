@@ -11,6 +11,7 @@ import { FormError, FormErrorMessages, LabelPosition, Orientation } from "./mode
 import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 import { CheckboxChangeDetail } from "./models/checkbox.model";
 import { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
+import { DialogBeforeCloseDetail, DialogButton, DialogClosedBy, DialogCloseDetail } from "./models/dialog.model";
 import { IconName } from "./models/icon.model";
 import { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
 import { FieldVariant } from "./models/field.model";
@@ -27,6 +28,7 @@ export { FormError, FormErrorMessages, LabelPosition, Orientation } from "./mode
 export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 export { CheckboxChangeDetail } from "./models/checkbox.model";
 export { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
+export { DialogBeforeCloseDetail, DialogButton, DialogClosedBy, DialogCloseDetail } from "./models/dialog.model";
 export { IconName } from "./models/icon.model";
 export { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
 export { FieldVariant } from "./models/field.model";
@@ -226,6 +228,39 @@ export namespace Components {
           * @default 'default'
          */
         "variant": ChoiceVariant;
+    }
+    /**
+     * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
+     * To ask something from code, use `dialogService`, which needs no tag in the page.
+     * Long content scrolls, while the heading and the buttons stay visible. With a mouse, people can drag the dialog by
+     * its header.
+     */
+    interface ZweDialog {
+        /**
+          * Buttons without a tag in the `actions` slot.
+          * @default []
+         */
+        "buttons": DialogButton[];
+        /**
+          * What screen readers call the close button.
+          * @default 'Close'
+         */
+        "closeLabel": string;
+        /**
+          * How people can close it: with the close button, Escape or a click outside it (`any`), with only the first two (`button`), or not at all (`none`). It can always be closed from code.
+          * @default 'button'
+         */
+        "closedBy": DialogClosedBy;
+        /**
+          * Heading text. Screen readers announce it when the dialog opens, so always set it.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Whether the dialog is open.
+          * @default false
+         */
+        "isOpen": boolean;
     }
     /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
@@ -880,6 +915,10 @@ export interface ZweCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweCheckboxGroupElement;
 }
+export interface ZweDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweDialogElement;
+}
 export interface ZweInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweInputElement;
@@ -997,6 +1036,30 @@ declare global {
     var HTMLZweCheckboxGroupElement: {
         prototype: HTMLZweCheckboxGroupElement;
         new (): HTMLZweCheckboxGroupElement;
+    };
+    interface HTMLZweDialogElementEventMap {
+        "zweBeforeClose": DialogBeforeCloseDetail;
+        "zweClose": DialogCloseDetail;
+    }
+    /**
+     * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
+     * To ask something from code, use `dialogService`, which needs no tag in the page.
+     * Long content scrolls, while the heading and the buttons stay visible. With a mouse, people can drag the dialog by
+     * its header.
+     */
+    interface HTMLZweDialogElement extends Components.ZweDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweDialogElementEventMap>(type: K, listener: (this: HTMLZweDialogElement, ev: ZweDialogCustomEvent<HTMLZweDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweDialogElementEventMap>(type: K, listener: (this: HTMLZweDialogElement, ev: ZweDialogCustomEvent<HTMLZweDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweDialogElement: {
+        prototype: HTMLZweDialogElement;
+        new (): HTMLZweDialogElement;
     };
     /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
@@ -1227,6 +1290,7 @@ declare global {
         "zwe-busy-indicator": HTMLZweBusyIndicatorElement;
         "zwe-checkbox": HTMLZweCheckboxElement;
         "zwe-checkbox-group": HTMLZweCheckboxGroupElement;
+        "zwe-dialog": HTMLZweDialogElement;
         "zwe-icon": HTMLZweIconElement;
         "zwe-input": HTMLZweInputElement;
         "zwe-message": HTMLZweMessageElement;
@@ -1460,6 +1524,47 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: ChoiceVariant;
+    }
+    /**
+     * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
+     * To ask something from code, use `dialogService`, which needs no tag in the page.
+     * Long content scrolls, while the heading and the buttons stay visible. With a mouse, people can drag the dialog by
+     * its header.
+     */
+    interface ZweDialog {
+        /**
+          * Buttons without a tag in the `actions` slot.
+          * @default []
+         */
+        "buttons"?: DialogButton[];
+        /**
+          * What screen readers call the close button.
+          * @default 'Close'
+         */
+        "closeLabel"?: string;
+        /**
+          * How people can close it: with the close button, Escape or a click outside it (`any`), with only the first two (`button`), or not at all (`none`). It can always be closed from code.
+          * @default 'button'
+         */
+        "closedBy"?: DialogClosedBy;
+        /**
+          * Heading text. Screen readers announce it when the dialog opens, so always set it.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Whether the dialog is open.
+          * @default false
+         */
+        "isOpen"?: boolean;
+        /**
+          * Fires before a person closes the dialog with the close button, Escape or a click outside it. Call `preventDefault()` to keep it open. It doesn't bubble.
+         */
+        "onZweBeforeClose"?: (event: ZweDialogCustomEvent<DialogBeforeCloseDetail>) => void;
+        /**
+          * Fires after the dialog closes, with the reason. It doesn't bubble.
+         */
+        "onZweClose"?: (event: ZweDialogCustomEvent<DialogCloseDetail>) => void;
     }
     /**
      * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
@@ -2229,6 +2334,12 @@ declare namespace LocalJSX {
         "isRequired": boolean;
         "errors": string | FormError[];
     }
+    interface ZweDialogAttributes {
+        "isOpen": boolean;
+        "heading": string;
+        "closedBy": DialogClosedBy;
+        "closeLabel": string;
+    }
     interface ZweIconAttributes {
         "name": IconName;
         "label": string;
@@ -2373,6 +2484,7 @@ declare namespace LocalJSX {
         "zwe-busy-indicator": Omit<ZweBusyIndicator, keyof ZweBusyIndicatorAttributes> & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes]?: ZweBusyIndicator[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `attr:${K}`]?: ZweBusyIndicatorAttributes[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `prop:${K}`]?: ZweBusyIndicator[K] };
         "zwe-checkbox": Omit<ZweCheckbox, keyof ZweCheckboxAttributes> & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes]?: ZweCheckbox[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `attr:${K}`]?: ZweCheckboxAttributes[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `prop:${K}`]?: ZweCheckbox[K] };
         "zwe-checkbox-group": Omit<ZweCheckboxGroup, keyof ZweCheckboxGroupAttributes> & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes]?: ZweCheckboxGroup[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `attr:${K}`]?: ZweCheckboxGroupAttributes[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `prop:${K}`]?: ZweCheckboxGroup[K] };
+        "zwe-dialog": Omit<ZweDialog, keyof ZweDialogAttributes> & { [K in keyof ZweDialog & keyof ZweDialogAttributes]?: ZweDialog[K] } & { [K in keyof ZweDialog & keyof ZweDialogAttributes as `attr:${K}`]?: ZweDialogAttributes[K] } & { [K in keyof ZweDialog & keyof ZweDialogAttributes as `prop:${K}`]?: ZweDialog[K] };
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
         "zwe-input": Omit<ZweInput, keyof ZweInputAttributes> & { [K in keyof ZweInput & keyof ZweInputAttributes]?: ZweInput[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `attr:${K}`]?: ZweInputAttributes[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `prop:${K}`]?: ZweInput[K] };
         "zwe-message": Omit<ZweMessage, keyof ZweMessageAttributes> & { [K in keyof ZweMessage & keyof ZweMessageAttributes]?: ZweMessage[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `attr:${K}`]?: ZweMessageAttributes[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `prop:${K}`]?: ZweMessage[K] };
@@ -2414,6 +2526,13 @@ declare module "@stencil/core" {
              * It takes part in a surrounding form, which gets one entry for every checked box.
              */
             "zwe-checkbox-group": LocalJSX.IntrinsicElements["zwe-checkbox-group"] & JSXBase.HTMLAttributes<HTMLZweCheckboxGroupElement>;
+            /**
+             * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
+             * To ask something from code, use `dialogService`, which needs no tag in the page.
+             * Long content scrolls, while the heading and the buttons stay visible. With a mouse, people can drag the dialog by
+             * its header.
+             */
+            "zwe-dialog": LocalJSX.IntrinsicElements["zwe-dialog"] & JSXBase.HTMLAttributes<HTMLZweDialogElement>;
             /**
              * An icon that takes its color and size from the text around it. Change them with `color` and `font-size`,
              * and the line thickness with `stroke-width`.

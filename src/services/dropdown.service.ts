@@ -19,7 +19,10 @@ class DropdownService {
   private current?: OpenDropdown;
   private text = '';
   private timer?: ReturnType<typeof setTimeout>;
-  private readonly onMove = (event: Event) => this.follow(event);
+  private frame = 0;
+  /** Where the field was when the menu got its place. */
+  private position = '';
+  private readonly onFrame = () => this.follow();
   private readonly onPress = (event: Event) => this.closeOutside(event);
 
   /** `onClose` is called when something else closes the menu: a click next to it, or another menu that opens. */
@@ -34,9 +37,9 @@ class DropdownService {
     menu.style.minInlineSize = `${menu.getBoundingClientRect().width}px`;
 
     const options = { capture: true, passive: true };
-    window.addEventListener('scroll', this.onMove, options);
-    window.addEventListener('resize', this.onMove, options);
     window.addEventListener('pointerdown', this.onPress, options);
+    cancelAnimationFrame(this.frame);
+    this.frame = requestAnimationFrame(this.onFrame);
   }
 
   /** Does nothing if the menu is not open. */
@@ -48,8 +51,7 @@ class DropdownService {
     this.current = undefined;
     this.text = '';
 
-    window.removeEventListener('scroll', this.onMove, true);
-    window.removeEventListener('resize', this.onMove, true);
+    cancelAnimationFrame(this.frame);
     window.removeEventListener('pointerdown', this.onPress, true);
 
     // The browser already hides a menu that is taken off the page.
@@ -72,13 +74,27 @@ class DropdownService {
     return this.text;
   }
 
-  private follow(event: Event) {
-    const { current } = this;
+  /**
+   * Keeps the menu at its field. Checks every frame, because no event tells about everything that moves a field, such as
+   * an error that appears above it, or scrolling in a shadow DOM.
+   */
+  private follow() {
+    if (!this.current) {
+      return;
+    }
 
-    // Scrolling the menu itself doesn't move it.
-    if (current && !event.composedPath().includes(current.menu)) {
+    if (this.position !== this.readPosition(this.current.anchor)) {
       this.place();
     }
+
+    this.frame = requestAnimationFrame(this.onFrame);
+  }
+
+  private readPosition(anchor: HTMLElement) {
+    const { x, y, width, height } = anchor.getBoundingClientRect();
+    const { clientWidth, clientHeight } = document.documentElement;
+
+    return [x, y, width, height, clientWidth, clientHeight].join();
   }
 
   private closeOutside(event: Event) {
@@ -101,6 +117,7 @@ class DropdownService {
     }
 
     const { anchor, menu } = this.current;
+    this.position = this.readPosition(anchor);
     const { style } = menu;
     const field = anchor.getBoundingClientRect();
     const { clientWidth, clientHeight } = document.documentElement;

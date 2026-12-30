@@ -93,8 +93,12 @@ export class ZweToast {
 
   connectedCallback() {
     toastLayoutService.connect(this.el, () => this.updateCountdowns());
-    // Nothing to place yet the first time. This is for an element that a page moves.
+    // Nothing to do yet the first time. This is for an element that moves, for example into a dialog.
     this.arrange();
+
+    if (this.contents.size) {
+      addHtmlStyles(this.el);
+    }
   }
 
   disconnectedCallback() {
