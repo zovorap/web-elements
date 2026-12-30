@@ -61,13 +61,59 @@ describe.each(['zwe-input', 'zwe-textarea', 'zwe-select', 'zwe-multiselect'])(
       expect(isUnderlined(field)).toBe(true);
     });
 
-    it('keeps its size, also with the focus', async () => {
-      const outlined = (await mount('label="A"')).offsetHeight;
-      const field = await mount('label="A" variant="underlined"');
-      expect(field.offsetHeight).toBe(outlined);
-      field.focus();
-      await settle();
-      expect(field.offsetHeight).toBe(outlined);
+    it.each(['underlined', 'filled'])(
+      'keeps its size, also with the focus: %s',
+      async variant => {
+        const outlined = (await mount('label="A"')).offsetHeight;
+        const field = await mount(`label="A" variant="${variant}"`);
+        expect(field.offsetHeight).toBe(outlined);
+        field.focus();
+        await settle();
+        expect(field.offsetHeight).toBe(outlined);
+      },
+    );
+
+    describe('filled', () => {
+      const TRANSPARENT = 'rgba(0, 0, 0, 0)';
+
+      const styleOf = async (attributes = '') => {
+        const field = await mount(`variant="filled" ${attributes}`);
+
+        return getComputedStyle(
+          field.shadowRoot!.querySelector('[part="box"]')!,
+        );
+      };
+
+      it('has a background and no border', async () => {
+        const style = await styleOf();
+        expect(style.borderColor).toBe(TRANSPARENT);
+        expect(style.backgroundColor).not.toBe(TRANSPARENT);
+      });
+
+      it('can have another background', async () => {
+        const style = await styleOf(
+          `style="--${tag}-background: rgb(1, 2, 3)"`,
+        );
+        expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
+      });
+
+      it('shows a line with the focus and with an error', async () => {
+        const style = await styleOf();
+        root.querySelector<HTMLElement>(tag)!.focus();
+        await expect.poll(() => style.borderColor).not.toBe(TRANSPARENT);
+        expect(style.outlineStyle).toBe('solid');
+        const wrong = await styleOf('errors="Wrong"');
+        expect(wrong.borderColor).not.toBe(TRANSPARENT);
+      });
+
+      it('follows the app', async () => {
+        const field = await mount();
+        formService.configure({ fieldVariant: 'filled' });
+        await settle();
+        expect(
+          field.shadowRoot!.querySelector('[part="box"]')!.className,
+        ).toContain('--filled');
+      });
     });
   },
 );

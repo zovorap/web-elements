@@ -18,6 +18,21 @@ export default {
 
   examples: [
     {
+      title: 'Label first',
+      text: 'With `label-position="start"`, the label comes before the box. Make the checkbox as wide as its container to line up the boxes at the end.',
+      html: `
+<style>
+  .chores zwe-checkbox {
+    inline-size: 100%;
+  }
+</style>
+<div class="card chores">
+  <zwe-checkbox label="Water the plants" label-position="start" is-checked></zwe-checkbox>
+  <zwe-checkbox label="Feed the cat" label-position="start"></zwe-checkbox>
+  <zwe-checkbox label="Take out the trash" label-position="start"></zwe-checkbox>
+</div>`,
+    },
+    {
       title: 'Rich label',
       text: 'Put text and links inside the tag when `label` is not enough. A click on a link opens it and leaves the box as it is.',
       html: `

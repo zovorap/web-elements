@@ -15,15 +15,13 @@ import type {
   FormError,
   FormErrorMessages,
   FormErrorType,
+  LabelPosition,
 } from '@models/form.model';
 import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
 import { FormErrors } from '@components/_internal/form-errors/form-errors';
 import { hasErrors, onInvalid, onLeave } from '@utils/form-errors';
-import type {
-  ToggleChangeDetail,
-  ToggleLabelPosition,
-} from '@models/toggle.model';
+import type { ToggleChangeDetail } from '@models/toggle.model';
 
 /**
  * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
@@ -50,7 +48,7 @@ export class ZweToggle {
   @Prop() label = '';
 
   /** Whether the label is before (`start`) or after (`end`) the switch. */
-  @Prop({ reflect: true }) labelPosition: ToggleLabelPosition = 'end';
+  @Prop({ reflect: true }) labelPosition: LabelPosition = 'end';
 
   /** Name of the field in the form. */
   @Prop({ reflect: true }) name?: string;

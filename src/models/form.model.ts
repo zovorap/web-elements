@@ -3,6 +3,9 @@ import type { FieldVariant } from '@models/field.model';
 /** Whether the options of a group are below each other or next to each other. */
 export type Orientation = 'column' | 'row';
 
+/** Whether the label of a checkbox or a toggle is before or after it, in reading direction. */
+export type LabelPosition = 'start' | 'end';
+
 /** What a checkbox or a toggle tells the form around it. `isOff` means disabled, for whatever reason. */
 export type CheckedFormState = {
   value: string;

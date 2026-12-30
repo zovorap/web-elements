@@ -16,6 +16,7 @@ import type {
   FormError,
   FormErrorMessages,
   FormErrorType,
+  LabelPosition,
 } from '@models/form.model';
 import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
@@ -48,6 +49,12 @@ export class ZweCheckbox {
 
   /** Label text. */
   @Prop() label = '';
+
+  /**
+   * Whether the label is before (`start`) or after (`end`) the box.
+   * Has no effect inside `zwe-checkbox-group`, where all labels are after their boxes.
+   */
+  @Prop() labelPosition: LabelPosition = 'end';
 
   /** Name of the field in the form. Leave it out when the group around it has one. */
   @Prop({ reflect: true }) name?: string;
@@ -174,6 +181,7 @@ export class ZweCheckbox {
             choice: true,
             '--disabled': isOff,
             '--error': !this.isInGroup && hasErrors(this),
+            '--label-start': !this.isInGroup && this.labelPosition === 'start',
             '--button': !!this.buttonShape,
             [`--${this.buttonShape}`]: !!this.buttonShape,
             '--small': !!this.buttonShape && this.isSmallButton,

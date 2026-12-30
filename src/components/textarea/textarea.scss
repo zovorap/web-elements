@@ -1,7 +1,7 @@
 /**
- * @prop --zwe-textarea-border-color: Color of the border.
- * @prop --zwe-textarea-active-border-color: Color of the border while the field is hovered or has the focus.
- * @prop --zwe-textarea-background: Background of the field.
+ * @prop --zwe-textarea-border-color: Color of the border. The `filled` variant has none.
+ * @prop --zwe-textarea-active-border-color: Color of the border while the field is hovered or has the focus. Only with the focus in the `filled` variant.
+ * @prop --zwe-textarea-background: Background of the field. The `filled` variant has a light one by default.
  */
 
 @use "@components/_internal/field/field";

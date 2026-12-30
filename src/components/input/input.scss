@@ -1,7 +1,7 @@
 /**
- * @prop --zwe-input-border-color: Color of the border.
- * @prop --zwe-input-active-border-color: Color of the border while the field is hovered or has the focus.
- * @prop --zwe-input-background: Background of the field.
+ * @prop --zwe-input-border-color: Color of the border. The `filled` variant has none.
+ * @prop --zwe-input-active-border-color: Color of the border while the field is hovered or has the focus. Only with the focus in the `filled` variant.
+ * @prop --zwe-input-background: Background of the field. The `filled` variant has a light one by default.
  */
 
 @use "@components/_internal/field/field";

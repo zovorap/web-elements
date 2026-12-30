@@ -7,7 +7,7 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 import { BusyPlacement, BusyType } from "./models/busy-indicator.model";
-import { FormError, FormErrorMessages, Orientation } from "./models/form.model";
+import { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
 import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 import { CheckboxChangeDetail } from "./models/checkbox.model";
 import { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
@@ -19,10 +19,10 @@ import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOption
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
-import { ToggleChangeDetail, ToggleLabelPosition } from "./models/toggle.model";
+import { ToggleChangeDetail } from "./models/toggle.model";
 export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
-export { FormError, FormErrorMessages, Orientation } from "./models/form.model";
+export { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
 export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 export { CheckboxChangeDetail } from "./models/checkbox.model";
 export { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
@@ -34,7 +34,7 @@ export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOption
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
-export { ToggleChangeDetail, ToggleLabelPosition } from "./models/toggle.model";
+export { ToggleChangeDetail } from "./models/toggle.model";
 export namespace Components {
     /**
      * Groups accordion items, so that opening one closes the others and arrow keys move between them.
@@ -160,6 +160,11 @@ export namespace Components {
          */
         "label": string;
         /**
+          * Whether the label is before (`start`) or after (`end`) the box. Has no effect inside `zwe-checkbox-group`, where all labels are after their boxes.
+          * @default 'end'
+         */
+        "labelPosition": LabelPosition;
+        /**
           * Name of the field in the form. Leave it out when the group around it has one.
          */
         "name"?: string;
@@ -267,7 +272,7 @@ export namespace Components {
          */
         "errors"?: string | FormError[];
         /**
-          * How many decimals a number gets when people leave the field or use the arrows. By default 2, or what the currency has, or more if the `step` has more.
+          * How many decimals a number gets when people leave the field or use the arrows: with 2, 5 becomes 5.00. By default 2, or what the currency has, or more if the `step` has more. With `max-fraction-digits`, a number can have more decimals than this, and the default is 0.
          */
         "fractionDigits"?: number;
         /**
@@ -333,6 +338,10 @@ export namespace Components {
          */
         "max"?: number;
         /**
+          * The most decimals that a number can have, without adding zeros: with 2, 5 stays 5, and 5.555 becomes 5.56. To always show some decimals, also set `fraction-digits` to a lower number: with 2 there and 4 here, 5 becomes 5.00, and 5.125 stays the same.
+         */
+        "maxFractionDigits"?: number;
+        /**
           * How many characters fit. People can type more, but then the form can't be sent.
          */
         "maxLength"?: number;
@@ -364,7 +373,7 @@ export namespace Components {
          */
         "value": string;
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -481,7 +490,7 @@ export namespace Components {
          */
         "value": string[];
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -642,7 +651,7 @@ export namespace Components {
          */
         "value": string;
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -711,7 +720,7 @@ export namespace Components {
          */
         "value": string;
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -784,7 +793,7 @@ export namespace Components {
           * Whether the label is before (`start`) or after (`end`) the switch.
           * @default 'end'
          */
-        "labelPosition": ToggleLabelPosition;
+        "labelPosition": LabelPosition;
         /**
           * Name of the field in the form.
          */
@@ -1257,6 +1266,11 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Whether the label is before (`start`) or after (`end`) the box. Has no effect inside `zwe-checkbox-group`, where all labels are after their boxes.
+          * @default 'end'
+         */
+        "labelPosition"?: LabelPosition;
+        /**
           * Name of the field in the form. Leave it out when the group around it has one.
          */
         "name"?: string;
@@ -1388,7 +1402,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * How many decimals a number gets when people leave the field or use the arrows. By default 2, or what the currency has, or more if the `step` has more.
+          * How many decimals a number gets when people leave the field or use the arrows: with 2, 5 becomes 5.00. By default 2, or what the currency has, or more if the `step` has more. With `max-fraction-digits`, a number can have more decimals than this, and the default is 0.
          */
         "fractionDigits"?: number;
         /**
@@ -1454,6 +1468,10 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
+          * The most decimals that a number can have, without adding zeros: with 2, 5 stays 5, and 5.555 becomes 5.56. To always show some decimals, also set `fraction-digits` to a lower number: with 2 there and 4 here, 5 becomes 5.00, and 5.125 stays the same.
+         */
+        "maxFractionDigits"?: number;
+        /**
           * How many characters fit. People can type more, but then the form can't be sent.
          */
         "maxLength"?: number;
@@ -1497,7 +1515,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -1626,7 +1644,7 @@ declare namespace LocalJSX {
          */
         "value"?: string[];
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -1811,7 +1829,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -1896,7 +1914,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
     }
@@ -1973,7 +1991,7 @@ declare namespace LocalJSX {
           * Whether the label is before (`start`) or after (`end`) the switch.
           * @default 'end'
          */
-        "labelPosition"?: ToggleLabelPosition;
+        "labelPosition"?: LabelPosition;
         /**
           * Name of the field in the form.
          */
@@ -2009,6 +2027,7 @@ declare namespace LocalJSX {
     }
     interface ZweCheckboxAttributes {
         "label": string;
+        "labelPosition": LabelPosition;
         "name": string;
         "value": string;
         "isChecked": boolean;
@@ -2049,6 +2068,7 @@ declare namespace LocalJSX {
         "decreaseLabel": string;
         "increaseLabel": string;
         "fractionDigits": number;
+        "maxFractionDigits": number;
         "currency": string;
         "variant": FieldVariant;
         "maxLength": number;
@@ -2143,7 +2163,7 @@ declare namespace LocalJSX {
     }
     interface ZweToggleAttributes {
         "label": string;
-        "labelPosition": ToggleLabelPosition;
+        "labelPosition": LabelPosition;
         "name": string;
         "value": string;
         "isChecked": boolean;

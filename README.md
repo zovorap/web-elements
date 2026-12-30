@@ -222,6 +222,8 @@ Both groups can look like buttons. That only changes the look: people still choo
 
 Separate buttons continue on the next line when there is no room. Merged ones go below each other, so put the options directly in the group. Set `orientation="column"` to always stack them.
 
+On a single checkbox, `label-position="start"` puts the label before the box. It has no effect in a group.
+
 With `is-indeterminate`, a single checkbox shows a square, for example when it stands for the rows of a table. In a group, only "select all" can look like that, and the group takes care of it.
 
 `zweChange` fires for what people do, not for changes from code. It doesn't bubble, so listen on the element itself.
@@ -256,7 +258,18 @@ input.addEventListener('zweChange', event => save(event.detail.value));
 
 `zweInput` fires after every change. `zweChange` fires when people leave the field or press Enter. For the focus, use the browser's own `focus` and `blur` events and the `autofocus` attribute.
 
-**Numbers:** with `type="number"`, people can only type a number. When they leave the field, the number goes to the nearest one between `min` and `max`, and is rounded to `fraction-digits`, 2 by default. The value always has a dot before its decimals. For negative numbers, set a `min` below 0, because phones then show keys with a minus.
+**Numbers:** with `type="number"`, people can only type a number. When they leave the field, the number goes to the nearest one between `min` and `max`, and gets its decimals. The value always has a dot before them. For negative numbers, set a `min` below 0, because phones then show keys with a minus.
+
+**Decimals:** by default, a number always has 2 decimals, or as many as its `currency`. Two properties change that:
+
+| Set                                                 | 5 becomes | 5.5 becomes | 5.12345 becomes |
+| --------------------------------------------------- | --------- | ----------- | --------------- |
+| Nothing                                             | 5.00      | 5.50        | 5.12            |
+| `fraction-digits="1"`                               | 5.0       | 5.5         | 5.1             |
+| `max-fraction-digits="2"`                           | 5         | 5.5         | 5.12            |
+| `fraction-digits="2"` and `max-fraction-digits="4"` | 5.00      | 5.50        | 5.1235          |
+
+So `fraction-digits` alone is a fixed number. With `max-fraction-digits`, it is the lowest number, and 0 if you leave it out, also with a `currency`. If the highest is below the lowest, the highest wins.
 
 **Steps:** in a number field, the arrow up and down keys change the number by one `step`, 1 by default. Two arrow buttons do the same. They are faded until the field is hovered or has the focus, but not on touch screens:
 
@@ -264,7 +277,7 @@ input.addEventListener('zweChange', event => save(event.detail.value));
 <zwe-input name="weight" type="number" label="Weight" min="0" step="0.1"></zwe-input>
 ```
 
-The steps start at `min`, or else at 0: with `step="5"`, arrow up changes 7 to 10. They stop at `min` and `max`, and an empty field counts as 0. People can still type a number between two steps. A `step` with more than 2 decimals also gives the number more, unless you set `fraction-digits`.
+The steps start at `min`, or else at 0: with `step="5"`, arrow up changes 7 to 10. They stop at `min` and `max`, and an empty field counts as 0. People can still type a number between two steps. A `step` with more than 2 decimals also gives the number more, unless you set `fraction-digits` or `max-fraction-digits`. Then the step is rounded too, so allow as many decimals as it has.
 
 **Masks:** `mask` is a pattern for the text:
 
@@ -279,7 +292,7 @@ The steps start at `min`, or else at 0: with `step="5"`, arrow up changes 7 to 1
 
 An incomplete text is removed when people leave the field. `zweComplete` fires as soon as everything required is typed. `mask-placeholder` is shown for what is still missing: one character, or one for each position. If it fits the mask, it fills in the rest: with `0` in `99:99`, typing 12 becomes `12:00`.
 
-**Look:** fields have a border on all sides. With `variant="underlined"`, they only have a line below. To choose the look for your whole app, set it once:
+**Look:** fields have a border on all sides. With `variant="underlined"`, they only have a line below, and with `variant="filled"` a light background and no border. A filled field gets a colored line with the focus or an error. To choose the look for your whole app, set it once:
 
 ```js
 import { formService } from '@zovorap/web-elements';

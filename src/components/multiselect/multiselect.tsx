@@ -107,8 +107,8 @@ export class ZweMultiselect {
   @Prop() clearLabel = 'Clear';
 
   /**
-   * The look of the field: a border on all sides, or only a line below it. By default `outlined`,
-   * or what the app chose with `formService`.
+   * The look of the field: a border on all sides, only a line below it, or a light background without a border.
+   * By default `outlined`, or what the app chose with `formService`.
    */
   @Prop({ reflect: true }) variant?: FieldVariant;
 

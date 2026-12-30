@@ -119,17 +119,25 @@ export class ZweInput {
   @Prop() increaseLabel = 'Increase';
 
   /**
-   * How many decimals a number gets when people leave the field or use the arrows. By default 2, or what the currency
-   * has, or more if the `step` has more.
+   * How many decimals a number gets when people leave the field or use the arrows: with 2, 5 becomes 5.00. By default 2,
+   * or what the currency has, or more if the `step` has more. With `max-fraction-digits`, a number can have more
+   * decimals than this, and the default is 0.
    */
   @Prop() fractionDigits?: number;
+
+  /**
+   * The most decimals that a number can have, without adding zeros: with 2, 5 stays 5, and 5.555 becomes 5.56.
+   * To always show some decimals, also set `fraction-digits` to a lower number: with 2 there and 4 here,
+   * 5 becomes 5.00, and 5.125 stays the same.
+   */
+  @Prop() maxFractionDigits?: number;
 
   /** Shows the symbol of a currency before a number. A code of three letters, such as `EUR`. */
   @Prop() currency?: string;
 
   /**
-   * The look of the field: a border on all sides, or only a line below it. By default `outlined`,
-   * or what the app chose with `formService`.
+   * The look of the field: a border on all sides, only a line below it, or a light background without a border.
+   * By default `outlined`, or what the app chose with `formService`.
    */
   @Prop({ reflect: true }) variant?: FieldVariant;
 
@@ -261,6 +269,7 @@ export class ZweInput {
   @Watch('maskPlaceholder')
   @Watch('maskLetters')
   @Watch('fractionDigits')
+  @Watch('maxFractionDigits')
   @Watch('step')
   @Watch('currency')
   showValue() {
@@ -462,14 +471,11 @@ export class ZweInput {
       return undefined;
     }
 
-    return this.decimals() > 0 ? 'decimal' : 'numeric';
+    return this.decimals().max > 0 ? 'decimal' : 'numeric';
   }
 
   private decimals() {
-    return (
-      this.fractionDigits ??
-      numberService.fractionDigits(this.currency, this.step)
-    );
+    return numberService.decimals(this);
   }
 
   private onInput(event: InputEvent) {
@@ -664,7 +670,7 @@ export class ZweInput {
       step: this.step,
       min: this.min,
       max: this.max,
-      fractionDigits: this.decimals(),
+      decimals: this.decimals(),
     });
 
     this.showText(value);
@@ -704,10 +710,11 @@ export class ZweInput {
       this.characters = maskService.finish(this.parsedMask, this.characters);
       value = maskService.format(this.parsedMask, this.characters);
     } else if (this.isNumber()) {
-      value = numberService.format(
-        numberService.limit(value, this.min, this.max),
-        this.decimals(),
-      );
+      value = numberService.limit(value, {
+        min: this.min,
+        max: this.max,
+        decimals: this.decimals(),
+      });
     }
 
     this.showText(value);

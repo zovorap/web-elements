@@ -34,6 +34,12 @@ export default {
 </script>`,
     },
     {
+      title: 'Light background',
+      text: 'With `variant="filled"`, the field has a light background and no border. It gets a colored line with the focus or an error. For all fields of your app, use `formService` as above.',
+      html: `
+<zwe-textarea variant="filled" label="Remarks" placeholder="Anything else?" is-auto-sized></zwe-textarea>`,
+    },
+    {
       title: 'In a form',
       text: 'An error shows up when people leave the field or send the form, and goes away when the text is right. The [input](#input) page shows how to change the texts.',
       html: `

@@ -9,7 +9,7 @@ export default {
   tags: ['zwe-checkbox-group', 'zwe-checkbox'],
   // The checkbox has its own page.
   referenceTags: ['zwe-checkbox-group'],
-  hiddenOptions: ['zwe-checkbox.isIndeterminate'],
+  hiddenOptions: ['zwe-checkbox.isIndeterminate', 'zwe-checkbox.labelPosition'],
   eventsHint: 'Check a box to see the events.',
 
   playground: `
