@@ -69,6 +69,31 @@ exports[`markup > matches the snapshot: indeterminate 1`] = `
 </zwe-checkbox>
 `;
 
+exports[`markup > matches the snapshot: label first 1`] = `
+<zwe-checkbox label="News" label-position="start" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice --label-start">
+      <span class="control">
+        <input part="box" class="box" type="checkbox" aria-label="News" aria-describedby="errors">
+        <zwe-icon part="mark" class="mark hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          News
+        </slot>
+      </span>
+    </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+  </mock:shadow-root>
+</zwe-checkbox>
+`;
+
 exports[`markup > matches the snapshot: rich label 1`] = `
 <zwe-checkbox class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>

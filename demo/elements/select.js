@@ -60,6 +60,16 @@ export default {
 </zwe-select>`,
     },
     {
+      title: 'Light background',
+      text: 'With `variant="filled"`, the field has a light background and no border. It gets a colored line with the focus or an error. `formService` sets the look of all fields at once, as on the [input](#input) page.',
+      html: `
+<zwe-select variant="filled" label="Size">
+  <option>Small</option>
+  <option>Medium</option>
+  <option>Large</option>
+</zwe-select>`,
+    },
+    {
       title: 'Options from code',
       text: 'Set `options` to a list instead of using tags. `zweChange` only fires for what people do.',
       code: `

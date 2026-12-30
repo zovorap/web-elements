@@ -45,7 +45,26 @@ it.each([
   ['abc', 2, ''],
   ['Infinity', 2, ''],
 ])('rounds %s to %s decimals: %s', (text, digits, result) => {
-  expect(numberService.format(text, digits)).toBe(result);
+  expect(numberService.format(text, { min: digits, max: digits })).toBe(result);
+});
+
+it.each([
+  ['5', 0, 2, '5'],
+  ['5.5', 0, 2, '5.5'],
+  ['5.50', 0, 2, '5.5'],
+  ['5.555', 0, 2, '5.56'],
+  ['4.999', 0, 2, '5'],
+  ['100', 0, 2, '100'],
+  ['100', 0, 0, '100'],
+  ['-0.001', 0, 2, '0'],
+  ['-1.10', 0, 2, '-1.1'],
+  ['1e-7', 0, 10, '0.0000001'],
+  ['5', 2, 4, '5.00'],
+  ['5.125', 2, 4, '5.125'],
+  ['5.12345', 2, 4, '5.1235'],
+  ['', 0, 2, ''],
+])('gives %s from %s to %s decimals: %s', (text, min, max, result) => {
+  expect(numberService.format(text, { min, max })).toBe(result);
 });
 
 it.each([
@@ -55,8 +74,33 @@ it.each([
   ['-5', 0, undefined, '0'],
   ['5', undefined, 0, '0'],
   ['', 1, 10, ''],
+  ['5', 10, 1, '5'],
+  ['5', Number.NaN, Number.NaN, '5'],
+  // A limit with more decimals than the number may have
+  ['6', undefined, 5.555, '5.55'],
+  ['5.555', undefined, 5.555, '5.55'],
+  ['5.553', undefined, 5.555, '5.55'],
+  ['5', 5.551, undefined, '5.56'],
+  ['5.551', 5.551, undefined, '5.56'],
+  ['0', undefined, -5.555, '-5.56'],
+  ['-5.555', undefined, -5.555, '-5.56'],
+  ['-6', -5.555, undefined, '-5.55'],
+  ['-5.555', -5.555, undefined, '-5.55'],
+  ['1', 0, 0.001, '0'],
+  // No number with two decimals is between these
+  ['6', 5.551, 5.554, '6'],
 ])('limits %s to %s and %s: %s', (value, min, max, result) => {
-  expect(numberService.limit(value, min, max)).toBe(result);
+  const decimals = { min: 0, max: 2 };
+  expect(numberService.limit(value, { min, max, decimals })).toBe(result);
+});
+
+it('limits a number that JavaScript can not hold exactly', () => {
+  expect(
+    numberService.limit('9007199254740993', {
+      max: 9007199254740992,
+      decimals: { min: 2, max: 2 },
+    }),
+  ).toBe('9007199254740992.00');
 });
 
 describe('steps', () => {
@@ -121,7 +165,34 @@ describe('steps', () => {
     'from "%s" by %s with %o and %s decimals: %s',
     (value, direction, settings, fractionDigits, result) => {
       expect(
-        numberService.step(value, direction, { ...settings, fractionDigits }),
+        numberService.step(value, direction, {
+          ...settings,
+          decimals: { min: fractionDigits, max: fractionDigits },
+        }),
+      ).toBe(result);
+    },
+  );
+
+  it.each([
+    ['0.5', 1, { step: 0.25 }, 0, '0.75'],
+    ['0.75', 1, { step: 0.25 }, 0, '1'],
+    ['1', -1, { step: 0.25 }, 0, '0.75'],
+    ['9.5', 1, { max: 9.75, step: 0.25 }, 0, '9.75'],
+    ['2', 1, { max: 2.555 }, 0, '2'],
+    ['5.54', 1, { step: 0.01, max: 5.555 }, 0, '5.55'],
+    ['5.55', 1, { step: 0.01, max: 5.555 }, 0, '5.55'],
+    ['-5.54', -1, { step: 0.01, min: -5.555 }, 0, '-5.55'],
+    ['-5.55', -1, { step: 0.01, min: -5.555 }, 0, '-5.55'],
+    ['1', 1, { step: 0.5 }, 1, '1.5'],
+    ['1.5', 1, { step: 0.5 }, 1, '2.0'],
+  ] as const)(
+    'from "%s" by %s with %o and %s to 2 decimals: %s',
+    (value, direction, settings, min, result) => {
+      expect(
+        numberService.step(value, direction, {
+          ...settings,
+          decimals: { min, max: 2 },
+        }),
       ).toBe(result);
     },
   );
@@ -132,6 +203,30 @@ describe('steps', () => {
     expect(numberService.fractionDigits('JPY', 5)).toBe(0);
     expect(numberService.fractionDigits('EUR', 0.5)).toBe(2);
   });
+});
+
+it.each([
+  ['nothing', {}, 2, 2],
+  ['a fixed number', { fractionDigits: 1 }, 1, 1],
+  ['a highest number', { maxFractionDigits: 3 }, 0, 3],
+  ['both', { fractionDigits: 2, maxFractionDigits: 4 }, 2, 4],
+  [
+    'a highest number below the other',
+    { fractionDigits: 2, maxFractionDigits: 1 },
+    1,
+    1,
+  ],
+  ['a currency', { currency: 'JPY' }, 0, 0],
+  [
+    'a currency and a highest number',
+    { currency: 'EUR', maxFractionDigits: 4 },
+    0,
+    4,
+  ],
+  ['a step and a highest number', { step: 0.125, maxFractionDigits: 2 }, 0, 2],
+  ['no limit', { maxFractionDigits: Number.POSITIVE_INFINITY }, 0, 100],
+])('knows the decimals with %s', (_name, settings, min, max) => {
+  expect(numberService.decimals(settings)).toEqual({ min, max });
 });
 
 describe('currencies', () => {

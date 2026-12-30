@@ -240,6 +240,69 @@ describe('number', () => {
     expect(input.value).toBe('');
   });
 
+  it('has only the decimals that it needs with a highest number of them', async () => {
+    const { field, input, log } = await number(
+      'value="5.50" max-fraction-digits="2"',
+    );
+    expect(field.value).toBe('5.5');
+    await userEvent.fill(input, '5.555');
+    await userEvent.tab();
+    expect(input.value).toBe('5.56');
+    await userEvent.fill(input, '5.00');
+    await userEvent.tab();
+    expect(input.value).toBe('5');
+    expect(log.filter(([name]) => name === 'zweChange')).toEqual([
+      ['zweChange', '5.56'],
+      ['zweChange', '5'],
+    ]);
+  });
+
+  it('can have a lowest and a highest number of decimals', async () => {
+    const { field, input } = await number(
+      'value="5" currency="EUR" fraction-digits="2" max-fraction-digits="4"',
+    );
+    expect(input.value).toBe('5.00');
+    field.value = '0.12345';
+    expect(input.value).toBe('0.1235');
+    field.maxFractionDigits = 3;
+    expect(input.value).toBe('0.124');
+    field.maxFractionDigits = undefined;
+    expect(input.value).toBe('0.12');
+  });
+
+  it('goes to a limit with the decimals of the limit', async () => {
+    const { input } = await number(
+      'min="0.25" max="9.5" max-fraction-digits="2"',
+    );
+    await userEvent.fill(input, '12');
+    await userEvent.tab();
+    expect(input.value).toBe('9.5');
+    await userEvent.fill(input, '0');
+    await userEvent.tab();
+    expect(input.value).toBe('0.25');
+  });
+
+  it.each([
+    ['max="5.555"', '6', '5.55'],
+    ['max="5.555"', '5.555', '5.55'],
+    ['min="5.551"', '5', '5.56'],
+    ['min="-5.555"', '-6', '-5.55'],
+    ['max="-5.555"', '0', '-5.56'],
+  ])(
+    'stays inside a limit with more decimals: %s',
+    async (limit, typed, result) => {
+      for (const decimals of ['fraction-digits', 'max-fraction-digits']) {
+        const { field, input, find } = await number(`${limit} ${decimals}="2"`);
+        await userEvent.fill(input, typed);
+        await userEvent.tab();
+        await settle();
+        expect(input.value).toBe(result);
+        expect(find('.errors').textContent).toBe('');
+        expect(field.matches(':invalid')).toBe(false);
+      }
+    },
+  );
+
   it('asks phones for a keyboard that has all the keys', async () => {
     const { field, input } = await number();
     expect(input.inputMode).toBe('decimal');
@@ -288,6 +351,16 @@ describe('steps', () => {
     expect(input.value).toBe('1.000');
     await type(field, '{ArrowUp}');
     expect(input.value).toBe('1.125');
+  });
+
+  it('adds no zeros with a highest number of decimals', async () => {
+    const { field, input } = await inForm(
+      'type="number" step="0.25" value="0.5" max-fraction-digits="2"',
+    );
+    await type(field, '{ArrowUp}');
+    expect(input.value).toBe('0.75');
+    await type(field, '{ArrowUp}');
+    expect(input.value).toBe('1');
   });
 
   it('is silent at a limit', async () => {
@@ -389,6 +462,7 @@ describe('steps', () => {
   it.each([
     ['outlined', 1],
     ['underlined', 0],
+    ['filled', 1],
   ])('has the buttons at the end of the field: %s', async (variant, border) => {
     const { find } = await number(
       `variant="${variant}" icon="user" icon-position="end"`,

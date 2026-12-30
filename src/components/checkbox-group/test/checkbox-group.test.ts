@@ -203,6 +203,18 @@ describe('form', () => {
   });
 });
 
+it.each(['default', 'buttons'] as const)(
+  'has all labels after their boxes: %s',
+  async variant => {
+    await mount(`variant="${variant}"`);
+    const label = () => box('a').shadowRoot!.querySelector('label')!;
+    const before = label().className;
+    box('a').labelPosition = 'start';
+    await settle();
+    expect(label().className).toBe(before);
+  },
+);
+
 describe('buttons', () => {
   const options = () => [
     ...root.querySelectorAll<HTMLZweCheckboxElement>('zwe-checkbox'),

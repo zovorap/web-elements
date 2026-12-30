@@ -60,6 +60,16 @@ export default {
 </zwe-multiselect>`,
     },
     {
+      title: 'Light background',
+      text: 'With `variant="filled"`, the field has a light background and no border. It gets a colored line with the focus or an error. `formService` sets the look of all fields at once, as on the [input](#input) page.',
+      html: `
+<zwe-multiselect variant="filled" label="Sizes">
+  <option>Small</option>
+  <option>Medium</option>
+  <option>Large</option>
+</zwe-multiselect>`,
+    },
+    {
       title: 'From code',
       text: 'The `value` is an array. Set a new array to change it. The `options` can come from code too, as on the [select](#select) page.',
       code: `

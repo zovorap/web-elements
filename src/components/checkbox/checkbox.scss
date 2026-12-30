@@ -67,6 +67,7 @@ $name: checkbox;
   @include choice.label;
 }
 
+@include choice.label-start;
 @include choice.button($name);
 
 // The check mark has its own space at the start, so that a button doesn't get wider when it is checked.

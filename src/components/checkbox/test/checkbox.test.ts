@@ -35,6 +35,10 @@ describe('markup', () => {
     ['unchecked', '<zwe-checkbox label="News"></zwe-checkbox>'],
     ['checked', '<zwe-checkbox label="News" is-checked></zwe-checkbox>'],
     [
+      'label first',
+      '<zwe-checkbox label="News" label-position="start"></zwe-checkbox>',
+    ],
+    [
       'indeterminate',
       '<zwe-checkbox label="News" is-indeterminate></zwe-checkbox>',
     ],
@@ -172,6 +176,16 @@ describe('form', () => {
 });
 
 describe('style', () => {
+  it('can have the label on either side', async () => {
+    const { checkbox, input } = await inForm();
+    const left = (element: Element) => element.getBoundingClientRect().left;
+    const label = checkbox.shadowRoot!.querySelector('.label')!;
+    expect(left(label)).toBeGreaterThan(left(input));
+    checkbox.labelPosition = 'start';
+    await settle();
+    expect(left(label)).toBeLessThan(left(input));
+  });
+
   it('uses the accent color of the theme, or its own', async () => {
     const { checkbox, input } = await mount(
       '<div style="--zwe-color-accent: rgb(1, 2, 3); --zwe-duration: 0s"><zwe-checkbox is-checked></zwe-checkbox></div>',

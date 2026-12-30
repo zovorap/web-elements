@@ -43,6 +43,7 @@ export type {
   FormErrorMessages,
   FormErrorType,
   FormSettings,
+  LabelPosition,
   Orientation,
 } from './models/form.model';
 export type { MessageType } from './models/message.model';

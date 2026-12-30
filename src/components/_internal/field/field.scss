@@ -5,8 +5,11 @@
 @use "@components/_internal/form-errors/form-errors";
 @use "@theme/tokens";
 
-// Light enough for a hint, and still readable.
-$color-quiet: color-mix(in srgb, currentColor 70%, transparent);
+// Light enough for a hint, and still readable. A field with a background of its own needs a bit more.
+$color-quiet: color-mix(in srgb, currentColor var(--quiet, 70%), transparent);
+
+// Makes a filled field a bit darker, or lighter in a dark theme.
+$color-shade: color-mix(in srgb, currentColor 6%, transparent);
 
 // The border while the field has the pointer or the focus. Not called `color`, which would sound like the text.
 @function active-border-color($name) {
@@ -56,7 +59,8 @@ $color-quiet: color-mix(in srgb, currentColor 70%, transparent);
     border: 1px solid choice.border-color($name);
     border-radius: choice.$button-radius;
     background-color: var(--zwe-#{$name}-background, transparent);
-    transition: border-color tokens.$duration;
+    transition-property: border-color, background-color;
+    transition-duration: tokens.$duration;
 
     &:hover,
     &:focus-within {
@@ -101,6 +105,27 @@ $color-quiet: color-mix(in srgb, currentColor 70%, transparent);
       &.--readonly {
         border-color: choice.border-color($name);
         border-block-end-style: dashed;
+        background-color: transparent;
+      }
+    }
+
+    &.--filled {
+      --quiet: 78%;
+      background-color: var(--zwe-#{$name}-background, #{tokens.$color-hover});
+
+      // Only transparent, so that the height stays the same, and high contrast mode still shows it.
+      &:not(:focus-within, .--error, .--readonly) {
+        border-color: transparent;
+      }
+
+      // On top of the background, which can be any color.
+      &:hover:not(:focus-within, .--readonly, .--disabled) {
+        background-image: linear-gradient($color-shade 0 0);
+      }
+
+      // The background means that people can type here, so this has none.
+      &.--readonly {
+        border-style: dashed;
         background-color: transparent;
       }
     }

@@ -18,6 +18,8 @@ const prose = text =>
     .replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>');
 const code = text =>
   `<div class="code"><pre tabindex="0"><code>${esc(text.trim())}</code></pre><button class="zwe-button --secondary --small" type="button" data-copy>Copy</button></div>`;
+/** Also for a number that is not set by default, whose type is `number | undefined`. */
+const isNumber = prop => /^number\b/.test(prop.type);
 const docsFor = tag => docs.components.find(component => component.tag === tag);
 
 /** A table that turns into labelled rows on phones. Cells hold HTML. */
@@ -279,7 +281,7 @@ function setUpPlayground(el) {
     field(
       id,
       label,
-      `<zwe-input id="${id}" label="${esc(label)}" variant="outlined" autocomplete="off" ${attributes}></zwe-input>`,
+      `<zwe-input id="${id}" label="${esc(label)}" variant="filled" autocomplete="off" ${attributes}></zwe-input>`,
     );
 
   /** Each choice is a value, or a value and its label. */
@@ -287,7 +289,7 @@ function setUpPlayground(el) {
     field(
       id,
       label,
-      `<zwe-select id="${id}" label="${esc(label)}" variant="outlined" ${choices.length > 10 ? 'has-filter' : ''} ${attributes}>${choices
+      `<zwe-select id="${id}" label="${esc(label)}" variant="filled" ${choices.length > 10 ? 'has-filter' : ''} ${attributes}>${choices
         .map(choice => [choice].flat())
         .map(
           ([value, text = value]) =>
@@ -319,18 +321,19 @@ function setUpPlayground(el) {
       return selectField(id, prop.attr, choices);
     }
 
-    if (prop.type !== 'number') {
+    if (!isNumber(prop)) {
       return textField(id, prop.attr);
     }
 
     // Only limits can be negative. With a `min` below 0, phones show keys with a minus.
     const isLimit = ['min', 'max'].includes(prop.name);
-    const hasDecimals = isLimit || prop.name === 'step';
+    // More decimals than anyone needs, because these can be any number.
+    const decimals = isLimit || prop.name === 'step' ? 10 : 0;
 
     return textField(
       id,
       prop.attr,
-      `type="number" ${isLimit ? 'min="-1000000000"' : ''} ${hasDecimals ? '' : 'fraction-digits="0"'}`,
+      `type="number" ${isLimit ? 'min="-1000000000"' : ''} max-fraction-digits="${decimals}"`,
     );
   };
 
@@ -391,6 +394,7 @@ function setUpPlayground(el) {
       : '');
 
   form.innerHTML =
+    '<div class="options">' +
     (options.length
       ? `<fieldset><legend>Options</legend>${options.map(optionField).join('')}</fieldset>`
       : '') +
@@ -413,6 +417,7 @@ function setUpPlayground(el) {
         return `<fieldset><legend><code>&lt;${tag}&gt;</code></legend>${picker}${props.map(p => propField(tag, p)).join('')}</fieldset>`;
       })
       .join('') +
+    '</div>' +
     (panels
       ? `<zwe-accordion heading-level="2">${panels}</zwe-accordion>`
       : '') +
@@ -525,9 +530,9 @@ function setUpPlayground(el) {
         node.toggleAttribute(prop.attr, control.isChecked);
         node[prop.name] = control.isChecked;
       } else {
-        // A number field adds decimals, such as 5.00, which the markup doesn't need.
+        // While people type, a number can still have zeros that the markup doesn't need, such as 5.0.
         const value =
-          prop.type === 'number' && control.value
+          isNumber(prop) && control.value
             ? String(Number(control.value))
             : control.value;
 
@@ -544,9 +549,7 @@ function setUpPlayground(el) {
           node[prop.name] = undefined;
         } else {
           node[prop.name] =
-            /\d/.test(prop.type) || prop.type === 'number'
-              ? Number(value)
-              : value;
+            /\d/.test(prop.type) || isNumber(prop) ? Number(value) : value;
         }
       }
     }

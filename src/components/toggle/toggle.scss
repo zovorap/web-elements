@@ -17,18 +17,10 @@ $size: choice.size($name);
 
 .choice {
   @include choice.choice;
-
-  &.--label-start {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
 }
 
 .control {
   @include choice.control;
-
-  .--label-start > & {
-    order: 1;
-  }
 }
 
 .track {
@@ -73,11 +65,9 @@ $size: choice.size($name);
 
 .label {
   @include choice.label;
-
-  .--label-start > & {
-    padding-inline: 0 choice.$label-space;
-  }
 }
+
+@include choice.label-start;
 
 @media (prefers-reduced-motion: reduce) {
   .track,

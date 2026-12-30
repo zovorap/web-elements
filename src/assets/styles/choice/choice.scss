@@ -140,6 +140,21 @@ $button-radius: var(--zwe-radius, 0.25rem);
   overflow-wrap: anywhere;
 }
 
+// The label before the box. Goes after the element's own rules, because it changes some of them.
+@mixin label-start {
+  .choice.--label-start {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    .control {
+      order: 1;
+    }
+
+    .label {
+      padding-inline: 0 $label-space;
+    }
+  }
+}
+
 // An option that looks like a button. The box fills it and becomes its surface.
 // Goes after the element's own rules, because it changes some of them.
 @mixin button($name) {

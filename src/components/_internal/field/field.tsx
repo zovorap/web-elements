@@ -70,6 +70,7 @@ export const Field: FunctionalComponent<FieldProps> = (
         class={{
           box: true,
           '--underlined': variant === 'underlined',
+          '--filled': variant === 'filled',
           '--disabled': isOff(field),
           '--readonly': !!field.isReadonly,
           '--error': hasProblem,

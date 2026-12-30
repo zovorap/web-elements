@@ -1,2 +1,2 @@
-/** The look of a field: a border on all sides, or only a line below it. */
-export type FieldVariant = 'outlined' | 'underlined';
+/** The look of a field: a border on all sides, only a line below it, or a light background without a border. */
+export type FieldVariant = 'outlined' | 'underlined' | 'filled';

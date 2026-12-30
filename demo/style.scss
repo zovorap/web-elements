@@ -1,4 +1,6 @@
+@use "@components/_internal/field/field";
 @use "@styles/message/message";
+@use "@theme/tokens";
 
 :root {
   color-scheme: light dark;
@@ -245,6 +247,42 @@ html:has(.menu:popover-open) {
   align-content: start;
 }
 
+.options {
+  display: grid;
+  gap: 22px;
+}
+
+// How far the ends of the scrolling options fade out, which shows that there is more. Registered to be animated.
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-ends {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 40px;
+  }
+
+  10%,
+  90% {
+    --fade-start: 40px;
+    --fade-end: 40px;
+  }
+
+  100% {
+    --fade-start: 40px;
+    --fade-end: 0px;
+  }
+}
+
 // Something for the busy indicator to cover.
 .card {
   display: grid;
@@ -306,12 +344,12 @@ legend {
   > [type="color"] {
     height: 44px;
     padding: 4px;
-    background: none;
-    border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+    background: tokens.$color-hover;
+    border: 0;
     border-radius: var(--zwe-radius, 0.25rem);
 
     &:hover {
-      border-color: var(--zwe-color-accent);
+      background-image: linear-gradient(field.$color-shade 0 0);
     }
   }
 }
@@ -508,6 +546,29 @@ small:not(.defaults *, .zwe-html *) {
 @media (min-width: 1100px) {
   .stage {
     grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  }
+
+  // Only next to the example. Below it, a scrolling part would be in the way of scrolling the page.
+  .options {
+    max-height: clamp(260px, 60vh, 520px);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    // Always keeps the space, so that short and long lists line up with what is below them.
+    scrollbar-gutter: stable;
+    // Room for the focus rings, which would be cut off at the edges, and for the scrollbar.
+    margin: -4px -20px -4px -4px;
+    padding: 4px 10px 4px 4px;
+    // The Tab key stops outside the faded ends.
+    scroll-padding-block: 44px;
+    mask-image: linear-gradient(
+      transparent,
+      #000 var(--fade-start) calc(100% - var(--fade-end)),
+      transparent
+    );
+    // Follows the scroll position. It does nothing when everything fits, or in a browser that doesn't know it.
+    animation: fade-ends linear;
+    animation-timeline: scroll(self);
   }
 
   .example,

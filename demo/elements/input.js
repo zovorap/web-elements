@@ -28,6 +28,14 @@ export default {
 <zwe-input type="number" label="Price" currency="EUR" min="0" value="12.5"></zwe-input>`,
     },
     {
+      title: 'Decimals',
+      text: 'By default, a number always gets 2 decimals, or as many as `fraction-digits` says. With `max-fraction-digits`, it only gets the ones it needs: with 2, 5 stays 5, and 5.555 becomes 5.56. Set both to always show some and allow more, for example for prices below a cent.',
+      html: `
+<zwe-input type="number" label="Always 1" fraction-digits="1" value="5"></zwe-input>
+<zwe-input type="number" label="Up to 2" max-fraction-digits="2" value="5"></zwe-input>
+<zwe-input type="number" label="From 2 to 4" currency="EUR" min="0" fraction-digits="2" max-fraction-digits="4" value="5"></zwe-input>`,
+    },
+    {
       title: 'Steps',
       text: 'In a number field, the arrow up and down keys change the number by one `step`, which is 1 by default. So do the two arrow buttons, which people can hold to go on. They are faded until the field is hovered or has the focus, but not on touch screens. The steps start at `min`, or else at 0, and people can still type a number between them.',
       html: `
@@ -59,6 +67,13 @@ export default {
   // For all fields.
   formService.configure({ fieldVariant: 'underlined' });
 </script>`,
+    },
+    {
+      title: 'Light background',
+      text: 'With `variant="filled"`, the field has a light background and no border. It gets a colored line with the focus or an error. For all fields of your app, use `formService` as above.',
+      html: `
+<zwe-input variant="filled" label="City" placeholder="Where do you live?"></zwe-input>
+<zwe-input variant="filled" type="search" label="Search" icon="search" has-clear-button value="Shoes"></zwe-input>`,
     },
     {
       title: 'Counter',
