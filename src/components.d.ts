@@ -17,6 +17,7 @@ import { FieldVariant } from "./models/field.model";
 import { MessageType } from "./models/message.model";
 import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
+import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 import { ToggleChangeDetail } from "./models/toggle.model";
@@ -32,6 +33,7 @@ export { FieldVariant } from "./models/field.model";
 export { MessageType } from "./models/message.model";
 export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
+export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 export { ToggleChangeDetail } from "./models/toggle.model";
@@ -656,6 +658,67 @@ export namespace Components {
         "variant"?: FieldVariant;
     }
     /**
+     * One tab of `zwe-tabs`, with its content. The parent shows its label in the bar, so it does nothing without one.
+     */
+    interface ZweTab {
+        /**
+          * A short text after the label, such as a number of items.
+         */
+        "badge"?: string;
+        /**
+          * An icon before the label.
+         */
+        "icon"?: IconName;
+        /**
+          * @default false
+         */
+        "isActive": boolean;
+        /**
+          * Stops people from opening the tab. It can still be opened from code.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * The text of the tab.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * What the `value` of `zwe-tabs` is while this tab is open. By default the label. Set it if labels are translated or the same.
+         */
+        "value"?: string;
+    }
+    /**
+     * Shows one of several sections at a time, with a bar of tabs to switch between them.
+     * Tabs that don't fit next to each other move to a menu at the end of the bar. The open tab always stays in the bar.
+     */
+    interface ZweTabs {
+        /**
+          * What screen readers call the tabs together. It is not visible.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * What screen readers call that button and its menu. Start it with the text of the button.
+          * @default '+{count} more tabs'
+         */
+        "menuLabel": string;
+        /**
+          * The text of the button that opens the menu with the tabs that don't fit. `{count}` is how many there are.
+          * @default '+{count} more'
+         */
+        "moreLabel": string;
+        /**
+          * The `value` of the open tab. Starts with the first tab that is not disabled.
+         */
+        "value"?: string;
+        /**
+          * How the bar looks. Small tabs suit a part of a page, such as a card or a filter.
+          * @default 'default'
+         */
+        "variant": TabsVariant;
+    }
+    /**
      * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
      */
     interface ZweTextarea {
@@ -832,6 +895,14 @@ export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
 export interface ZweSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweSelectElement;
+}
+export interface ZweTabCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweTabElement;
+}
+export interface ZweTabsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweTabsElement;
 }
 export interface ZweTextareaCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1043,6 +1114,47 @@ declare global {
         prototype: HTMLZweSelectElement;
         new (): HTMLZweSelectElement;
     };
+    interface HTMLZweTabElementEventMap {
+        "zweTabUpdate": void;
+    }
+    /**
+     * One tab of `zwe-tabs`, with its content. The parent shows its label in the bar, so it does nothing without one.
+     */
+    interface HTMLZweTabElement extends Components.ZweTab, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweTabElementEventMap>(type: K, listener: (this: HTMLZweTabElement, ev: ZweTabCustomEvent<HTMLZweTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweTabElementEventMap>(type: K, listener: (this: HTMLZweTabElement, ev: ZweTabCustomEvent<HTMLZweTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweTabElement: {
+        prototype: HTMLZweTabElement;
+        new (): HTMLZweTabElement;
+    };
+    interface HTMLZweTabsElementEventMap {
+        "zweChange": TabsChangeDetail;
+    }
+    /**
+     * Shows one of several sections at a time, with a bar of tabs to switch between them.
+     * Tabs that don't fit next to each other move to a menu at the end of the bar. The open tab always stays in the bar.
+     */
+    interface HTMLZweTabsElement extends Components.ZweTabs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweTabsElementEventMap>(type: K, listener: (this: HTMLZweTabsElement, ev: ZweTabsCustomEvent<HTMLZweTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweTabsElementEventMap>(type: K, listener: (this: HTMLZweTabsElement, ev: ZweTabsCustomEvent<HTMLZweTabsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweTabsElement: {
+        prototype: HTMLZweTabsElement;
+        new (): HTMLZweTabsElement;
+    };
     interface HTMLZweTextareaElementEventMap {
         "zweInput": TextareaChangeDetail;
         "zweChange": TextareaChangeDetail;
@@ -1122,6 +1234,8 @@ declare global {
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
         "zwe-select": HTMLZweSelectElement;
+        "zwe-tab": HTMLZweTabElement;
+        "zwe-tabs": HTMLZweTabsElement;
         "zwe-textarea": HTMLZweTextareaElement;
         "zwe-toast": HTMLZweToastElement;
         "zwe-toggle": HTMLZweToggleElement;
@@ -1834,6 +1948,72 @@ declare namespace LocalJSX {
         "variant"?: FieldVariant;
     }
     /**
+     * One tab of `zwe-tabs`, with its content. The parent shows its label in the bar, so it does nothing without one.
+     */
+    interface ZweTab {
+        /**
+          * A short text after the label, such as a number of items.
+         */
+        "badge"?: string;
+        /**
+          * An icon before the label.
+         */
+        "icon"?: IconName;
+        /**
+          * @default false
+         */
+        "isActive"?: boolean;
+        /**
+          * Stops people from opening the tab. It can still be opened from code.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * The text of the tab.
+          * @default ''
+         */
+        "label"?: string;
+        "onZweTabUpdate"?: (event: ZweTabCustomEvent<void>) => void;
+        /**
+          * What the `value` of `zwe-tabs` is while this tab is open. By default the label. Set it if labels are translated or the same.
+         */
+        "value"?: string;
+    }
+    /**
+     * Shows one of several sections at a time, with a bar of tabs to switch between them.
+     * Tabs that don't fit next to each other move to a menu at the end of the bar. The open tab always stays in the bar.
+     */
+    interface ZweTabs {
+        /**
+          * What screen readers call the tabs together. It is not visible.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * What screen readers call that button and its menu. Start it with the text of the button.
+          * @default '+{count} more tabs'
+         */
+        "menuLabel"?: string;
+        /**
+          * The text of the button that opens the menu with the tabs that don't fit. `{count}` is how many there are.
+          * @default '+{count} more'
+         */
+        "moreLabel"?: string;
+        /**
+          * Fires after a person opens another tab, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweTabsCustomEvent<TabsChangeDetail>) => void;
+        /**
+          * The `value` of the open tab. Starts with the first tab that is not disabled.
+         */
+        "value"?: string;
+        /**
+          * How the bar looks. Small tabs suit a part of a page, such as a card or a filter.
+          * @default 'default'
+         */
+        "variant"?: TabsVariant;
+    }
+    /**
      * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
      */
     interface ZweTextarea {
@@ -2141,6 +2321,21 @@ declare namespace LocalJSX {
         "isRequired": boolean;
         "errors": string | FormError[];
     }
+    interface ZweTabAttributes {
+        "label": string;
+        "value": string;
+        "icon": IconName;
+        "badge": string;
+        "isDisabled": boolean;
+        "isActive": boolean;
+    }
+    interface ZweTabsAttributes {
+        "value": string;
+        "variant": TabsVariant;
+        "label": string;
+        "moreLabel": string;
+        "menuLabel": string;
+    }
     interface ZweTextareaAttributes {
         "label": string;
         "name": string;
@@ -2185,6 +2380,8 @@ declare namespace LocalJSX {
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
         "zwe-select": Omit<ZweSelect, keyof ZweSelectAttributes> & { [K in keyof ZweSelect & keyof ZweSelectAttributes]?: ZweSelect[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `attr:${K}`]?: ZweSelectAttributes[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `prop:${K}`]?: ZweSelect[K] };
+        "zwe-tab": Omit<ZweTab, keyof ZweTabAttributes> & { [K in keyof ZweTab & keyof ZweTabAttributes]?: ZweTab[K] } & { [K in keyof ZweTab & keyof ZweTabAttributes as `attr:${K}`]?: ZweTabAttributes[K] } & { [K in keyof ZweTab & keyof ZweTabAttributes as `prop:${K}`]?: ZweTab[K] };
+        "zwe-tabs": Omit<ZweTabs, keyof ZweTabsAttributes> & { [K in keyof ZweTabs & keyof ZweTabsAttributes]?: ZweTabs[K] } & { [K in keyof ZweTabs & keyof ZweTabsAttributes as `attr:${K}`]?: ZweTabsAttributes[K] } & { [K in keyof ZweTabs & keyof ZweTabsAttributes as `prop:${K}`]?: ZweTabs[K] };
         "zwe-textarea": Omit<ZweTextarea, keyof ZweTextareaAttributes> & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes]?: ZweTextarea[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `attr:${K}`]?: ZweTextareaAttributes[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `prop:${K}`]?: ZweTextarea[K] };
         "zwe-toast": Omit<ZweToast, keyof ZweToastAttributes> & { [K in keyof ZweToast & keyof ZweToastAttributes]?: ZweToast[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `attr:${K}`]?: ZweToastAttributes[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `prop:${K}`]?: ZweToast[K] };
         "zwe-toggle": Omit<ZweToggle, keyof ZweToggleAttributes> & { [K in keyof ZweToggle & keyof ZweToggleAttributes]?: ZweToggle[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `attr:${K}`]?: ZweToggleAttributes[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `prop:${K}`]?: ZweToggle[K] };
@@ -2252,6 +2449,15 @@ declare module "@stencil/core" {
              * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
              */
             "zwe-select": LocalJSX.IntrinsicElements["zwe-select"] & JSXBase.HTMLAttributes<HTMLZweSelectElement>;
+            /**
+             * One tab of `zwe-tabs`, with its content. The parent shows its label in the bar, so it does nothing without one.
+             */
+            "zwe-tab": LocalJSX.IntrinsicElements["zwe-tab"] & JSXBase.HTMLAttributes<HTMLZweTabElement>;
+            /**
+             * Shows one of several sections at a time, with a bar of tabs to switch between them.
+             * Tabs that don't fit next to each other move to a menu at the end of the bar. The open tab always stays in the bar.
+             */
+            "zwe-tabs": LocalJSX.IntrinsicElements["zwe-tabs"] & JSXBase.HTMLAttributes<HTMLZweTabsElement>;
             /**
              * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
              */

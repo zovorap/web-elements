@@ -1,0 +1,181 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot 1`] = `
+<zwe-tabs label="Things" class="hydrated">
+  <mock:shadow-root>
+    <div part="bar" class="bar">
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Things">
+          <button part="tab active-tab" class="tab --active" type="button" role="tab" tabindex="0" aria-selected="true" aria-posinset="1" aria-setsize="2" aria-controls>
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+            <span class="tab-label" dir="auto">
+              One
+            </span>
+            <span part="badge" class="badge">
+              3
+            </span>
+          </button>
+          <button part="tab" class="tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-posinset="2" aria-setsize="2" disabled aria-controls>
+            <span class="tab-label" dir="auto">
+              Two
+            </span>
+          </button>
+        </div>
+        <button id="more" part="more" class="more --hidden" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="+0 more tabs">
+          <span class="more-label" dir="auto"></span>
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div part="end" class="end">
+        <slot name="end"></slot>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual"></div>
+    <slot></slot>
+  </mock:shadow-root>
+  <zwe-tab label="One" icon="info" badge="3" class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="One">
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text
+  </zwe-tab>
+  <zwe-tab label="Two" is-disabled class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="Two" hidden>
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text
+  </zwe-tab>
+  <button slot="end">
+    Add
+  </button>
+</zwe-tabs>
+`;
+
+exports[`markup > matches the snapshot with an open menu 1`] = `
+<zwe-tabs class="hydrated">
+  <mock:shadow-root>
+    <div part="bar" class="bar">
+      <div class="tabs">
+        <div class="tablist" role="tablist">
+          <button part="tab active-tab" class="tab --active" type="button" role="tab" tabindex="0" aria-selected="true" aria-posinset="1" aria-setsize="5" aria-controls>
+            <span class="tab-label" dir="auto">
+              a
+            </span>
+          </button>
+          <button part="tab" class="tab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-posinset="2" aria-setsize="5" aria-controls>
+            <span class="tab-label" dir="auto">
+              b
+            </span>
+          </button>
+          <button part="tab" class="tab --hidden" type="button" role="tab" tabindex="-1" aria-selected="false" aria-posinset="3" aria-setsize="5" aria-controls>
+            <span class="tab-label" dir="auto">
+              c
+            </span>
+          </button>
+          <button part="tab" class="tab --hidden" type="button" role="tab" tabindex="-1" aria-selected="false" aria-posinset="4" aria-setsize="5" aria-controls>
+            <span class="tab-label" dir="auto">
+              d
+            </span>
+          </button>
+          <button part="tab" class="tab --hidden" type="button" role="tab" tabindex="-1" aria-selected="false" aria-posinset="5" aria-setsize="5" aria-controls>
+            <span class="tab-label" dir="auto">
+              e
+            </span>
+          </button>
+        </div>
+        <button id="more" part="more" class="more" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="+3 more tabs" aria-controls="list">
+          <span class="more-label" dir="auto">
+            +3 more
+          </span>
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div part="end" class="end --empty">
+        <slot name="end"></slot>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual" style="--field-width: 60px; --room: 832px; top: 56px; bottom: auto; left: 200px; min-inline-size: 60px;">
+      <div id="list" class="list" role="menu" aria-label="+3 more tabs" tabindex="-1" aria-activedescendant="option-0">
+        <div id="option-0" part="option" class="option --active" role="menuitem">
+          <span class="option-label">
+            c
+          </span>
+        </div>
+        <div id="option-1" part="option" class="option" role="menuitem">
+          <span class="option-label">
+            d
+          </span>
+        </div>
+        <div id="option-2" part="option" class="option" role="menuitem">
+          <span class="option-label">
+            e
+          </span>
+        </div>
+      </div>
+    </div>
+    <slot></slot>
+  </mock:shadow-root>
+  <zwe-tab id="a" label="a" class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="a">
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text a
+  </zwe-tab>
+  <zwe-tab id="b" label="b" class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="b" hidden>
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text b
+  </zwe-tab>
+  <zwe-tab id="c" label="c" class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="c" hidden>
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text c
+  </zwe-tab>
+  <zwe-tab id="d" label="d" class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="d" hidden>
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text d
+  </zwe-tab>
+  <zwe-tab id="e" label="e" class="hydrated">
+    <mock:shadow-root>
+      <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="e" hidden>
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+    Text e
+  </zwe-tab>
+</zwe-tabs>
+`;

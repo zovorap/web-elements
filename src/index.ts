@@ -24,6 +24,7 @@ export type {
   SelectOption,
   SelectOptionGroup,
 } from './models/select.model';
+export type { TabsChangeDetail, TabsVariant } from './models/tabs.model';
 export type { TextareaChangeDetail } from './models/textarea.model';
 export type {
   ToastAction,

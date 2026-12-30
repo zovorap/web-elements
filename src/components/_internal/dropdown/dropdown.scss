@@ -1,4 +1,4 @@
-// The menu of a select, and of every other field that opens a list. Only a mixin, so it adds no CSS by itself.
+// The menu of a select, and of every other field or button that opens a list. Only a mixin, so it adds no CSS by itself.
 // $name is the element's name in its own variables, such as `select` in --zwe-select-active-color.
 
 @use "@styles/choice/choice";
@@ -73,6 +73,8 @@
     padding-block: tokens.space(1);
     overflow: hidden auto;
     overscroll-behavior: contain;
+    // The active option shows where the keyboard is.
+    outline: none;
 
     &:empty {
       display: none;

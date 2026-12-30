@@ -19,6 +19,7 @@ Try them on the [demo page](https://webelements.web.app).
 | Message        | `zwe-message`                         |
 | Multiselect    | `zwe-multiselect`                     |
 | Select         | `zwe-select`                          |
+| Tabs           | `zwe-tabs`, `zwe-tab`                 |
 | Textarea       | `zwe-textarea`                        |
 | Toast          | `zwe-toast`                           |
 | Toggle         | `zwe-toggle`                          |
@@ -369,6 +370,46 @@ input.errors = [{ type: 'taken', message: 'This name is already taken.' }];
 
 `form.checkValidity()` shows nothing, so you can use it at any time. If code sends the form with `requestSubmit()` or calls `reportValidity()` without a click on a button, the browser shows the same text in its own popup.
 
+## Tabs
+
+Each `zwe-tab` has its content inside. `value` says which one is open, and starts with the first one:
+
+```html
+<zwe-tabs label="Customer" value="orders">
+  <zwe-tab value="profile" label="Profile" icon="user">…</zwe-tab>
+  <zwe-tab value="orders" label="Orders" badge="12">…</zwe-tab>
+  <zwe-tab value="returns" label="Returns" is-disabled>…</zwe-tab>
+  <button slot="end" class="zwe-button --secondary --small" type="button">Edit</button>
+</zwe-tabs>
+```
+
+```js
+const tabs = document.querySelector('zwe-tabs');
+
+tabs.value = 'profile';
+tabs.addEventListener('zweChange', event => console.log(event.detail.value));
+```
+
+`zweChange` fires for what people do, not for changes from code, and doesn't bubble. Without a `value`, a tab uses its label, so set one if your labels are translated.
+
+With `variant="small"`, the tabs take less room, for example in a card.
+
+**Not enough room:** the tabs always stay on one line. The ones that don't fit in the element move to a menu, whose button says how many there are, such as "+3 more". The open tab always stays in the bar: one that people choose in the menu gets the last place, and keeps it until another tab needs it. When not even that tab fits, it is cut off, and the button only says "+3".
+
+To translate the button, set `more-label` to its text and `menu-label` to what screen readers call it, such as "+3 more tabs". Put `{count}` where the number goes:
+
+```html
+<zwe-tabs more-label="nog {count}" menu-label="nog {count} tabbladen">…</zwe-tabs>
+```
+
+**The `end` slot** is for other content at the end of the bar. It gets its room before the tabs do. If it is so wide that the open tab and the menu button would not fit, its content continues on the next line.
+
+**With a router,** leave the tabs empty, so that there is only the bar. Go to the page in `zweChange`, and set `value` when the page changes in another way.
+
+**From code,** you can add, remove and change tabs at any time, or hide one with the `hidden` attribute. If the open one goes away, the next one opens, without an event.
+
+The arrow keys open the previous or next tab right away. In the menu, they only move, and Enter opens the tab.
+
 ## Toast and message
 
 Call `toastService.show` from anywhere to show a short message in a corner of the screen. It needs no tag in the page:
@@ -528,12 +569,12 @@ Fields read their default look from `formService`, with `variant` on top. A new 
 | `field`        | The label, the box and the errors | The next two             |
 | `text-field`   | A field that people type in       | Inputs and textareas     |
 | `select-field` | The closed field with its menu    | Selects and multiselects |
-| `dropdown`     | A menu that opens at a field      | `select-field`           |
+| `dropdown`     | A menu at a field or a button     | `select-field` and tabs  |
 | `form-errors`  | The errors below a form element   | All form elements        |
 
 Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
 
-An element that needs a menu, such as an autocomplete, renders `DropdownMenu`, includes the mixin in `dropdown.scss`, and opens and closes the menu with `src/services/dropdown.service.ts`.
+An element that needs a menu, such as an autocomplete, renders `DropdownMenu`, includes the mixin in `dropdown.scss`, and opens and closes the menu with `src/services/dropdown.service.ts`. For a button instead of a field, set its `role` to `menu`.
 
 Every form element shows its errors with `FormErrors`, and finds them with the functions in `src/utils/form-errors.ts`. `src/services/validation.service.ts` knows when people send a form. It is only for the elements, so the package doesn't export it.
 

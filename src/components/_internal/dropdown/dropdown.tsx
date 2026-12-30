@@ -80,23 +80,29 @@ export function scrollToActive(menu: HTMLElement, activeIndex: number) {
 }
 
 type DropdownMenuProps = {
+  /**
+   * A `listbox` is for the options of a field, which keeps the focus and points to the active option.
+   * A `menu` is for a button. It gets the focus itself, so it also needs `onKeyDown`.
+   */
+  role?: 'listbox' | 'menu';
   isOpen: boolean;
   items: DropdownItem[];
   activeIndex: number;
   /** What screen readers call the list. */
   label?: string;
-  /** What to show without any items. */
-  emptyLabel: string;
+  /** What to show without any items. Leave it out if there always are some. */
+  emptyLabel?: string;
   /** Gives every line a box to check, because people can choose several. */
   isMultiple?: boolean;
-  /** Whether a line is selected. `some` is for a line that stands for several others. */
-  stateOf: (index: number) => CheckedAmount;
+  /** Whether a line is selected. `some` is for a line that stands for several others. Not for a `menu`. */
+  stateOf?: (index: number) => CheckedAmount;
   onActivate: (index: number) => void;
   onChoose: (index: number) => void;
+  onKeyDown?: (event: KeyboardEvent) => void;
 };
 
 /**
- * A list that opens at a field, such as the options of a select. The children go above the list.
+ * A list that opens at a field or a button, such as the options of a select. The children go above the list.
  * Open and close it with `dropdownService`, after rendering it.
  *
  * Not an element of its own, so that only our elements can use it.
@@ -121,23 +127,45 @@ export const DropdownMenu: FunctionalComponent<DropdownMenuProps> = (
     {props.isOpen && children}
 
     {props.isOpen && (
+      // biome-ignore lint/a11y/noStaticElementInteractions: it has a role
       <div
         id="list"
         class="list"
-        role="listbox"
-        aria-label={props.label || undefined}
-        aria-multiselectable={props.isMultiple ? 'true' : undefined}
+        {...listRole(props)}
+        onKeyDown={props.onKeyDown}
       >
         {renderGroups(props)}
       </div>
     )}
 
     {/* Always there, because screen readers only announce changes in something that they already know. */}
-    <div class="empty" role="status">
-      {props.isOpen && !props.items.length && props.emptyLabel}
-    </div>
+    {props.emptyLabel !== undefined && (
+      <div class="empty" role="status">
+        {props.isOpen && !props.items.length && props.emptyLabel}
+      </div>
+    )}
   </div>
 );
+
+const listRole = ({
+  role,
+  activeIndex,
+  label,
+  isMultiple,
+}: DropdownMenuProps) => ({
+  role: role ?? 'listbox',
+  'aria-label': label || undefined,
+  'aria-multiselectable': isMultiple ? 'true' : undefined,
+  ...(role === 'menu' && {
+    tabindex: -1,
+    'aria-activedescendant': activeId(activeIndex),
+  }),
+});
+
+const optionRole = (role: DropdownMenuProps['role'], isSelected: boolean) =>
+  role === 'menu'
+    ? { role: 'menuitem' }
+    : { role: 'option', 'aria-selected': String(isSelected) };
 
 function renderGroups(props: DropdownMenuProps) {
   const groups: { label?: string; indexes: number[] }[] = [];
@@ -174,11 +202,11 @@ function renderOption(
   { items, activeIndex, isMultiple, ...props }: DropdownMenuProps,
   index: number,
 ) {
-  const { label, group, isDisabled, isSelectAll } = items[index];
-  const state = props.stateOf(index);
+  const { label, icon, badge, group, isDisabled, isSelectAll } = items[index];
+  const state = props.stateOf?.(index) ?? 'none';
 
   return (
-    // biome-ignore lint/a11y/useFocusableInteractive: the focus stays in the field, which points to the active option
+    // biome-ignore lint/a11y/noStaticElementInteractions: it has a role. The focus is elsewhere and points to the active option
     <div
       id={`option-${index}`}
       part="option"
@@ -190,8 +218,7 @@ function renderOption(
         '--grouped': group !== undefined,
         '--select-all': !!isSelectAll,
       }}
-      role="option"
-      aria-selected={state === 'all' ? 'true' : 'false'}
+      {...optionRole(props.role, state === 'all')}
       aria-disabled={isDisabled ? 'true' : undefined}
       onMouseMove={() =>
         !isDisabled && index !== activeIndex && props.onActivate(index)
@@ -204,7 +231,16 @@ function renderOption(
         </span>
       )}
 
+      {icon && <zwe-icon name={icon}></zwe-icon>}
+
       <span class="option-label">{label}</span>
+
+      {/* The element that has badges also styles them, so that they look the same outside the menu. */}
+      {badge && (
+        <span part="badge" class="badge">
+          {badge}
+        </span>
+      )}
 
       {!isMultiple && state === 'all' && <zwe-icon name="check"></zwe-icon>}
     </div>
