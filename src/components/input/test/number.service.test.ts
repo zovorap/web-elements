@@ -59,6 +59,81 @@ it.each([
   expect(numberService.limit(value, min, max)).toBe(result);
 });
 
+describe('steps', () => {
+  type Row = [
+    value: string,
+    direction: 1 | -1,
+    settings: { step?: number; min?: number; max?: number },
+    digits: number,
+    result: string,
+  ];
+
+  it.each<Row>([
+    // The size
+    ['1', 1, {}, 2, '2.00'],
+    ['1', -1, {}, 0, '0'],
+    ['0', -1, {}, 0, '-1'],
+    ['0.2', 1, { step: 0.1 }, 1, '0.3'],
+    ['0.3', -1, { step: 0.1 }, 1, '0.2'],
+    ['-0.1', 1, { step: 0.1 }, 1, '0.0'],
+    ['1', 1, { step: 1e-7 }, 7, '1.0000001'],
+    [
+      '12345678901234567890.12',
+      1,
+      { step: 0.01 },
+      2,
+      '12345678901234567890.13',
+    ],
+    // Between two steps
+    ['12.5', 1, {}, 2, '13.00'],
+    ['12.5', -1, {}, 2, '12.00'],
+    ['-12.5', 1, {}, 2, '-12.00'],
+    ['-12.5', -1, {}, 2, '-13.00'],
+    ['1.239', 1, { step: 0.01 }, 2, '1.24'],
+    ['7', 1, { step: 5 }, 0, '10'],
+    ['7', 1, { step: 5, min: 1 }, 0, '11'],
+    ['7', -1, { step: 5, min: 1 }, 0, '6'],
+    // The limits
+    ['10', 1, { max: 10 }, 0, '10'],
+    ['0', -1, { min: 0 }, 0, '0'],
+    ['9', 1, { step: 3, min: 0, max: 10 }, 0, '9'],
+    ['10', 1, { step: 3, min: 0, max: 10 }, 0, '10'],
+    ['10', -1, { step: 3, min: 0, max: 10 }, 0, '9'],
+    ['50', -1, { max: 10 }, 0, '10'],
+    ['50', 1, { max: 10 }, 0, '50'],
+    ['-50', 1, { min: 0 }, 0, '0'],
+    ['5', 1, { min: 10, max: 1 }, 0, '5'],
+    ['0', 1, { min: 0.5, max: 2.5 }, 0, '1'],
+    ['2', 1, { min: 0.5, max: 2.5 }, 0, '2'],
+    // Empty
+    ['', 1, {}, 0, '1'],
+    ['', -1, {}, 0, '-1'],
+    ['', -1, { min: 0 }, 0, '0'],
+    ['', 1, { min: 5 }, 0, '5'],
+    ['', -1, { min: 5 }, 0, '5'],
+    ['', 1, { max: -5 }, 0, '-5'],
+    // A step that makes no sense, or that is too small to see
+    ['1', 1, { step: 0 }, 0, '2'],
+    ['1', 1, { step: -5 }, 0, '2'],
+    ['1', 1, { step: Number.NaN, min: Number.NaN }, 0, '2'],
+    ['1', 1, { step: 0.001 }, 2, '1.01'],
+  ])(
+    'from "%s" by %s with %o and %s decimals: %s',
+    (value, direction, settings, fractionDigits, result) => {
+      expect(
+        numberService.step(value, direction, { ...settings, fractionDigits }),
+      ).toBe(result);
+    },
+  );
+
+  it('can need more decimals', () => {
+    expect(numberService.fractionDigits(undefined, 0.125)).toBe(3);
+    expect(numberService.fractionDigits(undefined, 1e-7)).toBe(7);
+    expect(numberService.fractionDigits('JPY', 5)).toBe(0);
+    expect(numberService.fractionDigits('EUR', 0.5)).toBe(2);
+  });
+});
+
 describe('currencies', () => {
   it('shows a symbol, or the code of an unknown one', () => {
     expect(numberService.currencySymbol('EUR')).toBe('€');

@@ -35,7 +35,12 @@ import {
 } from '@components/_internal/text-field/text-field';
 import type { Mask, MaskCharacters } from './mask.model';
 import { maskService } from './mask.service';
+import type { StepDirection } from './number.model';
 import { numberService } from './number.service';
+
+/** How long people hold an arrow button before it goes on by itself, and the time between two steps after that. */
+const HOLD_DELAY = 500;
+const HOLD_INTERVAL = 75;
 
 /**
  * A field for one line of text, a number, or a text with a fixed pattern such as a date.
@@ -48,6 +53,8 @@ import { numberService } from './number.service';
  * @part icon - The icon.
  * @part currency - The currency symbol.
  * @part clear - The button that empties the field.
+ * @part decrease - The button with the arrow down.
+ * @part increase - The button with the arrow up.
  * @part errors - The errors below the field.
  * @part counter - The number of characters.
  */
@@ -99,7 +106,22 @@ export class ZweInput {
   /** The highest number. A higher one changes to it when people leave the field. */
   @Prop() max?: number;
 
-  /** How many decimals a number gets when people leave the field. By default 2, or what the currency has. */
+  /**
+   * How much the arrow keys and the arrow buttons change a number, 1 by default. The steps start at `min`, or else at 0.
+   * People can still type a number between two steps.
+   */
+  @Prop() step?: number;
+
+  /** What screen readers announce for the button with the arrow down. */
+  @Prop() decreaseLabel = 'Decrease';
+
+  /** What screen readers announce for the button with the arrow up. */
+  @Prop() increaseLabel = 'Increase';
+
+  /**
+   * How many decimals a number gets when people leave the field or use the arrows. By default 2, or what the currency
+   * has, or more if the `step` has more.
+   */
   @Prop() fractionDigits?: number;
 
   /** Shows the symbol of a currency before a number. A code of three letters, such as `EUR`. */
@@ -181,6 +203,9 @@ export class ZweInput {
   private committedValue = '';
   private parsedMask?: Mask;
   private characters: MaskCharacters = [];
+  private holdTimer?: number;
+  /** Whether the button that people hold has already changed the number, so that the click after it doesn't. */
+  private hasRepeated = false;
   private readonly onSettingsChange = () => forceUpdate(this);
 
   connectedCallback() {
@@ -191,6 +216,7 @@ export class ZweInput {
 
   disconnectedCallback() {
     formService.unlisten(this.onSettingsChange);
+    clearTimeout(this.holdTimer);
   }
 
   componentWillLoad() {
@@ -235,6 +261,7 @@ export class ZweInput {
   @Watch('maskPlaceholder')
   @Watch('maskLetters')
   @Watch('fractionDigits')
+  @Watch('step')
   @Watch('currency')
   showValue() {
     // Frameworks can pass on a missing value.
@@ -305,6 +332,7 @@ export class ZweInput {
             <input
               ref={input => (this.input = input)}
               {...attributes}
+              {...this.numberAttributes()}
               aria-describedby={
                 hasCurrency
                   ? `currency ${attributes['aria-describedby']}`
@@ -323,25 +351,30 @@ export class ZweInput {
             />
           </form>
 
-          {this.hasClearButton &&
-            this.text &&
-            !isOff(this) &&
-            !this.isReadonly && (
-              <button
-                part="clear"
-                class="clear"
-                type="button"
-                // The keyboard can already empty a field, so it doesn't need another stop.
-                tabindex={-1}
-                // Keeps the focus in the field.
-                onMouseDown={event => event.preventDefault()}
-                onClick={() => this.clear()}
-              >
-                <zwe-icon name="x" label={this.clearLabel}></zwe-icon>
-              </button>
-            )}
+          {this.hasClearButton && this.text && this.canChange() && (
+            <button
+              part="clear"
+              class="clear"
+              type="button"
+              // The keyboard can already empty a field, so it doesn't need another stop.
+              tabindex={-1}
+              // Keeps the focus in the field.
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => this.clear()}
+            >
+              <zwe-icon name="x" label={this.clearLabel}></zwe-icon>
+            </button>
+          )}
 
           {this.iconPosition === 'end' && this.renderIcon()}
+
+          {this.isNumber() && this.canChange() && (
+            <div class="steps">
+              {this.renderStepButton(1)}
+
+              {this.renderStepButton(-1)}
+            </div>
+          )}
         </TextField>
       </Host>
     );
@@ -353,6 +386,52 @@ export class ZweInput {
         <zwe-icon part="icon" class="icon" name={this.icon}></zwe-icon>
       )
     );
+  }
+
+  private renderStepButton(direction: StepDirection) {
+    const isUp = direction > 0;
+
+    return (
+      <button
+        part={isUp ? 'increase' : 'decrease'}
+        class="step"
+        type="button"
+        // The arrow keys do the same, so it doesn't need another stop.
+        tabindex={-1}
+        // Keeps the focus in the field.
+        onMouseDown={event => event.preventDefault()}
+        onPointerDown={event => this.onStepPress(event, direction)}
+        onPointerUp={() => this.endHold()}
+        onPointerLeave={() => this.endHold()}
+        onPointerCancel={() => this.endHold()}
+        // Touch screens would open a menu while people hold the button.
+        onContextMenu={event => event.preventDefault()}
+        onClick={() => this.onStepClick(direction)}
+      >
+        <zwe-icon
+          name={isUp ? 'chevron-up' : 'chevron-down'}
+          label={isUp ? this.increaseLabel : this.decreaseLabel}
+        ></zwe-icon>
+      </button>
+    );
+  }
+
+  /** Tells screen readers that the arrow keys change the number, and between which limits. */
+  private numberAttributes() {
+    if (!this.isNumber()) {
+      return {};
+    }
+
+    return {
+      role: 'spinbutton',
+      'aria-valuenow': this.value || undefined,
+      'aria-valuemin': this.min,
+      'aria-valuemax': this.max,
+    };
+  }
+
+  private canChange() {
+    return !isOff(this) && !this.isReadonly;
   }
 
   /** A mask wins over the type, as both decide what people can type. */
@@ -387,7 +466,10 @@ export class ZweInput {
   }
 
   private decimals() {
-    return this.fractionDigits ?? numberService.fractionDigits(this.currency);
+    return (
+      this.fractionDigits ??
+      numberService.fractionDigits(this.currency, this.step)
+    );
   }
 
   private onInput(event: InputEvent) {
@@ -480,13 +562,17 @@ export class ZweInput {
 
   private onBlur() {
     // Another window has the focus now. People can come back and go on, for example after copying something.
-    if (this.el.shadowRoot?.activeElement !== this.input) {
-      this.commit();
-    }
+    this.commitWithoutFocus();
   }
 
   private onKeyDown(event: KeyboardEvent) {
     const { parsedMask } = this;
+
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      this.onArrowKey(event);
+
+      return;
+    }
 
     // Escape takes back what is typed in a mask. Without a change, it can still close a dialog.
     if (
@@ -503,6 +589,88 @@ export class ZweInput {
     this.changeValue(this.committedValue);
   }
 
+  private onArrowKey(event: KeyboardEvent) {
+    // With another key, the browser selects text or goes to another page.
+    const hasOtherKey =
+      event.shiftKey || event.ctrlKey || event.altKey || event.metaKey;
+
+    if (
+      !this.isNumber() ||
+      !this.canChange() ||
+      hasOtherKey ||
+      event.isComposing
+    ) {
+      return;
+    }
+
+    // Otherwise the caret moves too.
+    event.preventDefault();
+    this.stepNumber(event.key === 'ArrowUp' ? 1 : -1);
+  }
+
+  private onStepPress(event: PointerEvent, direction: StepDirection) {
+    this.hasRepeated = false;
+
+    if (event.button !== 0) {
+      return;
+    }
+
+    // On touch screens, the focus would open the keyboard over the page.
+    if (event.pointerType === 'mouse') {
+      this.input?.focus();
+    }
+
+    const repeat = () => {
+      this.holdTimer = window.setTimeout(repeat, HOLD_INTERVAL);
+      this.hasRepeated = true;
+      this.stepNumber(direction);
+    };
+
+    clearTimeout(this.holdTimer);
+    this.holdTimer = window.setTimeout(repeat, HOLD_DELAY);
+  }
+
+  private onStepClick(direction: StepDirection) {
+    if (!this.hasRepeated) {
+      this.stepNumber(direction);
+      this.commitWithoutFocus();
+    }
+
+    this.hasRepeated = false;
+  }
+
+  private endHold() {
+    if (this.holdTimer === undefined) {
+      return;
+    }
+
+    clearTimeout(this.holdTimer);
+    this.holdTimer = undefined;
+
+    if (this.hasRepeated) {
+      this.commitWithoutFocus();
+    }
+  }
+
+  private stepNumber(direction: StepDirection) {
+    // The page can turn the field off while people hold a button, which then disappears.
+    if (!this.canChange()) {
+      this.endHold();
+
+      return;
+    }
+
+    const value = numberService.step(this.value, direction, {
+      step: this.step,
+      min: this.min,
+      max: this.max,
+      fractionDigits: this.decimals(),
+    });
+
+    this.showText(value);
+    this.changeValue(value);
+  }
+
   private onEnter(event: Event) {
     event.preventDefault();
     this.commit();
@@ -515,6 +683,13 @@ export class ZweInput {
     this.changeValue('');
     this.commit();
     this.input?.focus();
+  }
+
+  /** With the focus, people may go on, and leaving the field commits. */
+  private commitWithoutFocus() {
+    if (this.el.shadowRoot?.activeElement !== this.input) {
+      this.commit();
+    }
   }
 
   /** Finishes the text when people are done with it, and tells about the change. */

@@ -5,6 +5,8 @@
  */
 
 @use "@components/_internal/field/field";
+@use "@styles/choice/choice";
+@use "@theme/tokens";
 
 @include field.field(input);
 
@@ -22,6 +24,39 @@
 
 .clear {
   @include field.clear;
+}
+
+.steps {
+  @include field.faded-at-rest;
+
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  // As wide as the clear button. The box decides the height, so that two icons never make it higher.
+  contain: size;
+  inline-size: calc(#{field.$control-size} + #{tokens.space(2)});
+
+  // Against the border, whose rounded corners also cut off the background of a hovered button.
+  .box:not(.--underlined) > & {
+    margin-inline-end: tokens.space(-3);
+    overflow: hidden;
+    border-start-end-radius: calc(#{choice.$button-radius} - 1px);
+    border-end-end-radius: calc(#{choice.$button-radius} - 1px);
+  }
+}
+
+.step {
+  @include field.icon-button;
+
+  flex: 1;
+  min-block-size: 0;
+  padding-block: 0;
+  border-radius: 0;
+  place-content: center;
+  // Quick taps would zoom in, and holding it would select text.
+  touch-action: manipulation;
+  user-select: none;
 }
 
 // There is `has-clear-button` for this.

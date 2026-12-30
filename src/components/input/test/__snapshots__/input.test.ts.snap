@@ -12,8 +12,28 @@ exports[`markup > matches the snapshot: currency 1`] = `
           €
         </span>
         <form class="form" novalidate>
-          <input id="control" part="control" class="control" aria-describedby="currency errors" type="text" inputmode="decimal">
+          <input id="control" part="control" class="control" aria-describedby="currency errors" role="spinbutton" aria-valuenow="5.00" type="text" inputmode="decimal">
         </form>
+        <div class="steps">
+          <button part="increase" class="step" type="button" tabindex="-1">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" role="img" aria-label="Increase">
+                  <path d="M18 15l-6-6-6 6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="decrease" class="step" type="button" tabindex="-1">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" role="img" aria-label="Decrease">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
       </div>
       <div class="footer">
         <div id="errors" part="errors" class="errors" aria-live="polite"></div>
@@ -194,6 +214,55 @@ exports[`markup > matches the snapshot: rich label 1`] = `
   <small>
     first
   </small>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: step and clear buttons 1`] = `
+<zwe-input type="number" value="5" min="0" max="10" has-clear-button class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-describedby="errors" role="spinbutton" aria-valuenow="5.00" aria-valuemin="0" aria-valuemax="10" type="text" inputmode="decimal">
+        </form>
+        <button part="clear" class="clear" type="button" tabindex="-1">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Clear">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="steps">
+          <button part="increase" class="step" type="button" tabindex="-1">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" role="img" aria-label="Increase">
+                  <path d="M18 15l-6-6-6 6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="decrease" class="step" type="button" tabindex="-1">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" role="img" aria-label="Decrease">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
 </zwe-input>
 `;
 

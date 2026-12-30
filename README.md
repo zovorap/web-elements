@@ -258,6 +258,14 @@ input.addEventListener('zweChange', event => save(event.detail.value));
 
 **Numbers:** with `type="number"`, people can only type a number. When they leave the field, the number goes to the nearest one between `min` and `max`, and is rounded to `fraction-digits`, 2 by default. The value always has a dot before its decimals. For negative numbers, set a `min` below 0, because phones then show keys with a minus.
 
+**Steps:** in a number field, the arrow up and down keys change the number by one `step`, 1 by default. Two arrow buttons do the same. They are faded until the field is hovered or has the focus, but not on touch screens:
+
+```html
+<zwe-input name="weight" type="number" label="Weight" min="0" step="0.1"></zwe-input>
+```
+
+The steps start at `min`, or else at 0: with `step="5"`, arrow up changes 7 to 10. They stop at `min` and `max`, and an empty field counts as 0. People can still type a number between two steps. A `step` with more than 2 decimals also gives the number more, unless you set `fraction-digits`.
+
 **Masks:** `mask` is a pattern for the text:
 
 | Character | What people can type                                         |
@@ -317,7 +325,7 @@ select.addEventListener('zweChange', event => save(event.detail.value));
 
 The `value` of a select is a string, and an empty one means that nothing is selected. The `value` of a multiselect is an array of strings. It can be set before its options are there.
 
-`has-filter` adds a field to search in the options, and `has-clear-button` a button that empties the field. A multiselect shows up to 2 labels, and then a count. Change that with `max-labels` and `count-label`. With a filter, "select all" only changes the options that people see.
+`has-filter` adds a field to search in the options, and `has-clear-button` a button that empties the field. As in inputs, that button is faded until the field is hovered or in use, but not on touch screens. A multiselect shows up to 2 labels, and then a count. Change that with `max-labels` and `count-label`. With a filter, "select all" only changes the options that people see.
 
 Selects follow the same `variant` and `formService.configure({ fieldVariant })` as inputs.
 
