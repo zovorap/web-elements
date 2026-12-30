@@ -18,8 +18,7 @@ on:
         default: patch
 
 permissions:
-  # Pushes the version commit and its tag.
-  contents: write
+  contents: read
   # Proves to npm that this workflow is the one publishing.
   id-token: write
   # Starts the demo deploy.
@@ -37,7 +36,22 @@ jobs:
       TYPE: ${{ inputs.type }}
       STEP: ${{ inputs.step }}
     steps:
+      # Without a key, the checkout would quietly use the workflow's own token, which can't push to main.
+      - name: Check that the deploy key is set
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::The repository secret RELEASE_DEPLOY_KEY is missing."
+            exit 1
+          fi
+        env:
+          DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      # The ruleset of main lets deploy keys push directly. Every git command below uses this key.
       - uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      # A trial push that changes nothing. It fails here, before anything is published, if the key is read-only.
+      - name: Check that the deploy key can push
+        run: git push --dry-run origin HEAD:refs/heads/release-check
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -72,7 +86,7 @@ jobs:
           # The rebase is for commits that were pushed to main during the release.
           git pull --rebase --autostash origin main
           git push origin HEAD:main
-      # A push made by a workflow doesn't start other workflows, so the demo needs its own start.
+      # The demo is deployed only when it is started, so a push to main doesn't update it.
       - name: Update the demo page
         run: gh workflow run deploy-demo.yml --ref main
         env:
