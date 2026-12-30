@@ -81,9 +81,6 @@ p {
   position: fixed;
   inset: 8px auto auto 8px;
   z-index: 3;
-  padding: 12px 16px;
-  background: var(--ink);
-  color: var(--bg);
 
   &:not(:focus) {
     transform: translateY(-200%);
@@ -106,12 +103,6 @@ main:focus {
   padding: 0 clamp(16px, 4vw, 48px);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
 }
 
 .menu {
@@ -288,27 +279,47 @@ legend {
   padding: 0 0 6px;
 }
 
+// A label and its field, next to each other.
 .control {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   align-items: center;
   gap: 12px;
   min-height: 44px;
+
+  > label {
+    overflow-wrap: anywhere;
+  }
+
+  // The label is already next to it.
+  > :is(zwe-input, zwe-select)::part(label) {
+    display: none;
+  }
+
+  // There is no element for these two, so they only look like one.
+  > input {
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  > [type="color"] {
+    height: 44px;
+    padding: 4px;
+    background: none;
+    border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+    border-radius: var(--zwe-radius, 0.25rem);
+
+    &:hover {
+      border-color: var(--zwe-color-accent);
+    }
+  }
 }
 
-.control input:not([type="checkbox"], [type="range"]),
-select {
-  width: 100%;
-  min-height: 40px;
-  padding: 6px 10px;
-  font:
-    16px Inter,
-    system-ui,
-    sans-serif;
-  color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--soft);
-  border-radius: 0;
+// Has its own label, and is as high as the other fields.
+.controls zwe-toggle {
+  inline-size: 100%;
+  padding-block: 8px;
 }
 
 .theme {
@@ -327,41 +338,6 @@ select {
 
   zwe-radio-button {
     flex: auto;
-  }
-}
-
-.control input[type="color"] {
-  padding: 4px;
-  cursor: pointer;
-}
-
-.control input[type="range"] {
-  width: 100%;
-  margin: 0;
-  cursor: pointer;
-}
-
-.control input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-}
-
-button.plain {
-  min-height: 44px;
-  padding: 0 14px;
-  font:
-    600 14px Inter,
-    system-ui,
-    sans-serif;
-  color: inherit;
-  background: none;
-  border: 1px solid currentColor;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--ink);
-    color: var(--bg);
   }
 }
 
