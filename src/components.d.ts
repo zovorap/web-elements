@@ -254,6 +254,11 @@ export namespace Components {
          */
         "currency"?: string;
         /**
+          * What screen readers announce for the button with the arrow down.
+          * @default 'Decrease'
+         */
+        "decreaseLabel": string;
+        /**
           * Your own texts for errors, by type, such as `required`.
          */
         "errorMessages"?: FormErrorMessages;
@@ -262,7 +267,7 @@ export namespace Components {
          */
         "errors"?: string | FormError[];
         /**
-          * How many decimals a number gets when people leave the field. By default 2, or what the currency has.
+          * How many decimals a number gets when people leave the field or use the arrows. By default 2, or what the currency has, or more if the `step` has more.
          */
         "fractionDigits"?: number;
         /**
@@ -284,6 +289,11 @@ export namespace Components {
           * @default 'start'
          */
         "iconPosition": InputIconPosition;
+        /**
+          * What screen readers announce for the button with the arrow up.
+          * @default 'Increase'
+         */
+        "increaseLabel": string;
         /**
           * Stops people from changing it, and leaves it out of the form.
           * @default false
@@ -339,6 +349,10 @@ export namespace Components {
           * @default ''
          */
         "placeholder": string;
+        /**
+          * How much the arrow keys and the arrow buttons change a number, 1 by default. The steps start at `min`, or else at 0. People can still type a number between two steps.
+         */
+        "step"?: number;
         /**
           * What people type. `number` only takes numbers. The others are the browser's own types: they change the keyboard of phones, and the browser checks an `email` and a `url`.
           * @default 'text'
@@ -1353,6 +1367,11 @@ declare namespace LocalJSX {
          */
         "currency"?: string;
         /**
+          * What screen readers announce for the button with the arrow down.
+          * @default 'Decrease'
+         */
+        "decreaseLabel"?: string;
+        /**
           * If `true`, the user cannot interact with the element.
          */
         "disabled"?: boolean;
@@ -1369,7 +1388,7 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
-          * How many decimals a number gets when people leave the field. By default 2, or what the currency has.
+          * How many decimals a number gets when people leave the field or use the arrows. By default 2, or what the currency has, or more if the `step` has more.
          */
         "fractionDigits"?: number;
         /**
@@ -1391,6 +1410,11 @@ declare namespace LocalJSX {
           * @default 'start'
          */
         "iconPosition"?: InputIconPosition;
+        /**
+          * What screen readers announce for the button with the arrow up.
+          * @default 'Increase'
+         */
+        "increaseLabel"?: string;
         /**
           * Stops people from changing it, and leaves it out of the form.
           * @default false
@@ -1458,6 +1482,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "placeholder"?: string;
+        /**
+          * How much the arrow keys and the arrow buttons change a number, 1 by default. The steps start at `min`, or else at 0. People can still type a number between two steps.
+         */
+        "step"?: number;
         /**
           * What people type. `number` only takes numbers. The others are the browser's own types: they change the keyboard of phones, and the browser checks an `email` and a `url`.
           * @default 'text'
@@ -2017,6 +2045,9 @@ declare namespace LocalJSX {
         "maskLetters": string;
         "min": number;
         "max": number;
+        "step": number;
+        "decreaseLabel": string;
+        "increaseLabel": string;
         "fractionDigits": number;
         "currency": string;
         "variant": FieldVariant;

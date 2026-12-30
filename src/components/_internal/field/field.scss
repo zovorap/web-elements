@@ -162,11 +162,10 @@ $color-quiet: color-mix(in srgb, currentColor 70%, transparent);
 // Of the icons that do something, such as the clear button and the arrow. A bit larger than the text.
 $control-size: 1.25em;
 
-// The button that empties the field.
-@mixin clear {
+// A button in the box, such as the one that empties the field.
+@mixin icon-button {
   flex: none;
   display: grid;
-  margin-inline-end: tokens.space(-1);
   padding: tokens.space(1);
   border: 0;
   border-radius: tokens.$radius;
@@ -179,4 +178,23 @@ $control-size: 1.25em;
   &:hover {
     background-color: tokens.$color-hover;
   }
+}
+
+// Fades the buttons in the box until people hover the field, focus it or open its menu. Not on touch screens, where
+// nothing can be hovered.
+@mixin faded-at-rest {
+  @media (hover: hover) {
+    .box:not(:hover, :focus-within, :has([aria-expanded="true"])) > & {
+      opacity: 0.3;
+    }
+  }
+}
+
+// The button that empties the field.
+@mixin clear {
+  @include icon-button;
+  @include faded-at-rest;
+
+  // Puts the icon and not the edge of its button in line with the padding of the box.
+  margin-inline-end: tokens.space(-1);
 }

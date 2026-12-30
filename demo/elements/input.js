@@ -28,6 +28,14 @@ export default {
 <zwe-input type="number" label="Price" currency="EUR" min="0" value="12.5"></zwe-input>`,
     },
     {
+      title: 'Steps',
+      text: 'In a number field, the arrow up and down keys change the number by one `step`, which is 1 by default. So do the two arrow buttons, which people can hold to go on. They are faded until the field is hovered or has the focus, but not on touch screens. The steps start at `min`, or else at 0, and people can still type a number between them.',
+      html: `
+<zwe-input type="number" label="Guests" min="1" max="12" fraction-digits="0" value="2"></zwe-input>
+<zwe-input type="number" label="Weight" min="0" step="0.1" fraction-digits="1" value="0.2" has-clear-button></zwe-input>
+<zwe-input variant="underlined" type="number" label="Budget" currency="EUR" min="0" step="50" value="100"></zwe-input>`,
+    },
+    {
       title: 'Mask',
       text: 'In a `mask`, `9` is a digit, `a` a letter and `*` either of them. Everything after `?` is optional. An incomplete text is removed when people leave the field, and `zweComplete` fires as soon as it is complete.',
       html: `
@@ -128,6 +136,7 @@ input.errorMessages = { required: 'We need your name.' };`,
   keyboard: [
     ['Tab', 'Moves to the field'],
     ['Enter', 'Sends the form around it'],
+    ['Arrow up and down', 'Change a number by one step'],
     ['Escape', 'Takes back what is typed, in a field with a mask'],
   ],
 
@@ -136,6 +145,7 @@ input.errorMessages = { required: 'We need your name.' };`,
     'To leave out a visible label, set `label` anyway and hide it with `zwe-input::part(label) { display: none; }`. Screen readers still announce it.',
     'Errors and the counter belong to the field, so screen readers announce them with it. After a failed submit, the focus goes to the first error.',
     'To change the place in the tab order, use the standard `tabindex` attribute. With `-1`, the Tab key skips it.',
-    'The clear button is not in the tab order, because the keyboard can already empty the field.',
+    'The clear button and the arrow buttons are not in the tab order, because the keyboard can already do the same.',
+    'Screen readers announce a number field as one that the arrow keys change, with its `min` and `max`. Translate the names of the buttons with `clear-label`, `decrease-label` and `increase-label`.',
   ],
 };

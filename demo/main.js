@@ -323,13 +323,14 @@ function setUpPlayground(el) {
       return textField(id, prop.attr);
     }
 
-    // Only limits can have decimals or be negative. With a `min` below 0, phones show keys with a minus.
+    // Only limits can be negative. With a `min` below 0, phones show keys with a minus.
     const isLimit = ['min', 'max'].includes(prop.name);
+    const hasDecimals = isLimit || prop.name === 'step';
 
     return textField(
       id,
       prop.attr,
-      `type="number" ${isLimit ? 'min="-1000000000"' : 'fraction-digits="0"'}`,
+      `type="number" ${isLimit ? 'min="-1000000000"' : ''} ${hasDecimals ? '' : 'fraction-digits="0"'}`,
     );
   };
 

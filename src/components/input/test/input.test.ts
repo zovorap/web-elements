@@ -64,6 +64,10 @@ describe('markup', () => {
       '<zwe-input type="number" currency="EUR" value="5"></zwe-input>',
     ],
     [
+      'step and clear buttons',
+      '<zwe-input type="number" value="5" min="0" max="10" has-clear-button></zwe-input>',
+    ],
+    [
       'too long, with a counter',
       '<zwe-input value="abcd" max-length="3" has-counter></zwe-input>',
     ],
@@ -152,6 +156,18 @@ describe('typing', () => {
     ]);
   });
 
+  it('fades the clear button until hover or focus', async () => {
+    const { field, find } = await inForm('has-clear-button value="a"');
+    const opacity = () => getComputedStyle(find('.clear')).opacity;
+    await userEvent.unhover(field);
+    expect(opacity()).toBe('0.3');
+    await userEvent.hover(field);
+    expect(opacity()).toBe('1');
+    await userEvent.unhover(field);
+    field.focus();
+    expect(opacity()).toBe('1');
+  });
+
   it('gets the focus with the standard autofocus attribute', async () => {
     const { field } = await inForm('autofocus');
     expect(document.activeElement).toBe(field);
@@ -233,6 +249,183 @@ describe('number', () => {
     field.min = -5;
     await settle();
     expect(input.inputMode).toBe('');
+  });
+});
+
+describe('steps', () => {
+  const number = (attributes = '') =>
+    inForm(`type="number" fraction-digits="0" ${attributes}`);
+
+  /** What a finger or a pen does, which `userEvent` can't. */
+  const press = (button: HTMLElement, name: string, pointerType = 'touch') =>
+    button.dispatchEvent(
+      new PointerEvent(name, { bubbles: true, button: 0, pointerType }),
+    );
+
+  it('follows the arrow keys, with the events of typing', async () => {
+    const { field, input, log } = await number('value="5"');
+    await type(field, '{ArrowUp}{ArrowUp}{ArrowDown}');
+    expect(input.value).toBe('6');
+    await userEvent.tab();
+    expect(log).toEqual([
+      ['zweInput', '6'],
+      ['zweInput', '7'],
+      ['zweInput', '6'],
+      ['zweChange', '6'],
+    ]);
+  });
+
+  it('goes on from what is typed', async () => {
+    const { field } = await number('step="5"');
+    await type(field, '7{ArrowUp}');
+    expect(field.value).toBe('10');
+  });
+
+  it('shows the decimals of the step', async () => {
+    const { field, input } = await inForm(
+      'type="number" step="0.125" value="1"',
+    );
+    expect(input.value).toBe('1.000');
+    await type(field, '{ArrowUp}');
+    expect(input.value).toBe('1.125');
+  });
+
+  it('is silent at a limit', async () => {
+    const { field, log } = await number('value="10" max="10"');
+    await type(field, '{ArrowUp}');
+    expect(field.value).toBe('10');
+    expect(log).toEqual([]);
+  });
+
+  it.each([
+    ['read-only', 'type="number" value="5" is-readonly', '{ArrowUp}'],
+    ['a text', 'value="5"', '{ArrowUp}'],
+    ['a mask', 'type="number" mask="9" value="5"', '{ArrowUp}'],
+    [
+      'another key',
+      'type="number" fraction-digits="0" value="5"',
+      '{Shift>}{ArrowUp}{/Shift}',
+    ],
+  ])('leaves the arrow keys alone: %s', async (_name, attributes, keys) => {
+    const { field, log } = await inForm(attributes);
+    const onKey = vi.fn();
+    field.addEventListener('keydown', event => onKey(event.defaultPrevented));
+    await type(field, keys);
+    expect(onKey).toHaveBeenLastCalledWith(false);
+    expect(log).toEqual([]);
+  });
+
+  it('follows the buttons, and keeps the focus in the field', async () => {
+    const { field, input, find, log } = await number('value="5"');
+    await userEvent.click(find('[part="increase"]'));
+    await userEvent.click(find('[part="increase"]'));
+    await userEvent.click(find('[part="decrease"]'));
+    expect(field.value).toBe('6');
+    expect(field.shadowRoot!.activeElement).toBe(input);
+    expect(log.map(([name]) => name)).not.toContain('zweChange');
+    await userEvent.tab();
+    expect(log.at(-1)).toEqual(['zweChange', '6']);
+  });
+
+  it('opens no keyboard on touch screens, and tells about the result right away', async () => {
+    const { field, find, log } = await number('value="5"');
+    const button = find('[part="increase"]');
+    press(button, 'pointerdown');
+    press(button, 'pointerup');
+    button.click();
+    expect(field.shadowRoot!.activeElement).toBe(null);
+    expect(log).toEqual([
+      ['zweInput', '6'],
+      ['zweChange', '6'],
+    ]);
+  });
+
+  it('goes on while people hold a button', async () => {
+    const { field, find, log } = await number('value="0" max="3"');
+    const button = find('[part="increase"]');
+    press(button, 'pointerdown');
+    await vi.waitFor(() => expect(field.value).toBe('3'), { timeout: 3000 });
+    press(button, 'pointerup');
+    button.click();
+    expect(log).toEqual([
+      ['zweInput', '1'],
+      ['zweInput', '2'],
+      ['zweInput', '3'],
+      ['zweChange', '3'],
+    ]);
+    field.max = 100;
+    await new Promise(resolve => setTimeout(resolve, 200));
+    expect(field.value).toBe('3');
+  });
+
+  it('stops when the field turns off while people hold a button', async () => {
+    const { field, find } = await number('value="0"');
+    press(find('[part="increase"]'), 'pointerdown');
+    await vi.waitFor(() => expect(field.value).not.toBe('0'), {
+      timeout: 3000,
+    });
+    field.isDisabled = true;
+    const { value } = field;
+    await new Promise(resolve => setTimeout(resolve, 200));
+    expect(field.value).toBe(value);
+    expect(find('.steps')).toBe(null);
+  });
+
+  it('fades the buttons until hover or focus, without moving anything', async () => {
+    const { field, input, find } = await number('value="5"');
+    const opacity = () => getComputedStyle(find('.steps')).opacity;
+    const size = () => [input.offsetWidth, find('.box').offsetHeight];
+    await userEvent.unhover(field);
+    const before = size();
+    expect(opacity()).toBe('0.3');
+    await userEvent.hover(field);
+    expect(opacity()).toBe('1');
+    await userEvent.unhover(field);
+    field.focus();
+    expect(opacity()).toBe('1');
+    expect(size()).toEqual(before);
+  });
+
+  it.each([
+    ['outlined', 1],
+    ['underlined', 0],
+  ])('has the buttons at the end of the field: %s', async (variant, border) => {
+    const { find } = await number(
+      `variant="${variant}" icon="user" icon-position="end"`,
+    );
+    const box = find('.box').getBoundingClientRect();
+    const steps = find('.steps').getBoundingClientRect();
+    const icon = find('.icon').getBoundingClientRect();
+    expect(box.right - steps.right).toBeCloseTo(border);
+    expect(icon.right).toBeLessThan(steps.left);
+  });
+
+  it('is as high as a text field, also with little space', async () => {
+    const { field, find } = await number();
+    const heights = () => {
+      const height = find('.box').offsetHeight;
+      field.type = field.type === 'number' ? 'text' : 'number';
+
+      return height;
+    };
+    const normal = heights();
+    await settle();
+    expect(heights()).toBe(normal);
+    field.style.setProperty('--zwe-space', '0rem');
+    await settle();
+    const dense = heights();
+    await settle();
+    expect(heights()).toBe(dense);
+  });
+
+  it.each([
+    ['disabled', 'type="number" is-disabled'],
+    ['read-only', 'type="number" is-readonly'],
+    ['a text', ''],
+    ['a mask', 'type="number" mask="99"'],
+  ])('has no buttons: %s', async (_name, attributes) => {
+    const { find } = await inForm(`${attributes}`);
+    expect(find('.steps')).toBe(null);
   });
 });
 
@@ -318,6 +511,7 @@ describe('mask', () => {
 describe('tab order', () => {
   it.each([
     ['', ['before', 'x', 'after']],
+    ['type="number"', ['before', 'x', 'after']],
     ['tabindex="0"', ['before', 'x', 'after']],
     ['tabindex="-1"', ['before', 'after']],
     ['tabindex="2"', ['x', 'before', 'after']],
@@ -325,7 +519,7 @@ describe('tab order', () => {
     await mount(`
       <input id="start" tabindex="1">
       <input id="before">
-      <zwe-input id="x" value="a" has-clear-button ${attributes}></zwe-input>
+      <zwe-input id="x" value="1" has-clear-button ${attributes}></zwe-input>
       <input id="after">`);
 
     root.querySelector<HTMLElement>('#start')!.focus();

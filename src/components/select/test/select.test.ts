@@ -223,6 +223,25 @@ describe('keyboard', () => {
     expect(log).toHaveBeenLastCalledWith(false);
   });
 
+  it('fades the clear button until hover, focus or an open menu', async () => {
+    const { field, control, find } = await inForm(
+      'value="no" has-clear-button has-filter',
+    );
+    const opacity = () => getComputedStyle(find('.clear')).opacity;
+    await userEvent.unhover(field);
+    expect(opacity()).toBe('0.3');
+    expect(getComputedStyle(find('.arrow')).opacity).toBe('1');
+    await userEvent.hover(control);
+    expect(opacity()).toBe('1');
+    await userEvent.unhover(field);
+    field.focus();
+    expect(opacity()).toBe('1');
+    // The focus is in the filter now, which is not in the box.
+    await press('{Enter}');
+    expect(field.shadowRoot!.activeElement).toBe(find('#filter'));
+    expect(opacity()).toBe('1');
+  });
+
   it('empties the field with Delete if it has a clear button', async () => {
     const { field } = await inForm('value="no"');
     field.focus();
