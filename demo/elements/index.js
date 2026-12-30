@@ -6,7 +6,9 @@ import checkboxGroup from './checkbox-group.js';
 import icon from './icon.js';
 import input from './input.js';
 import message from './message.js';
+import multiselect from './multiselect.js';
 import radioGroup from './radio-group.js';
+import select from './select.js';
 import textarea from './textarea.js';
 import toast from './toast.js';
 import toggle from './toggle.js';
@@ -23,7 +25,9 @@ export default [
   icon,
   input,
   message,
+  multiselect,
   radioGroup,
+  select,
   textarea,
   toast,
   toggle,

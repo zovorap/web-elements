@@ -21,13 +21,13 @@ import type {
 import type { TextareaChangeDetail } from '@models/textarea.model';
 import { formService } from '@services/form.service';
 import { validationService } from '@services/validation.service';
+import { hasContent } from '@components/_internal/field/field';
 import { onInvalid, onLeave } from '@utils/form-errors';
 import {
   TextField,
   controlAttributes,
-  hasContent,
   updateTextForm,
-} from '@utils/text-field';
+} from '@components/_internal/text-field/text-field';
 
 /**
  * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.

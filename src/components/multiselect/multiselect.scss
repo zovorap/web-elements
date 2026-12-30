@@ -1,0 +1,12 @@
+/**
+ * @prop --zwe-multiselect-border-color: Color of the border.
+ * @prop --zwe-multiselect-active-border-color: Color of the border while the field is hovered or has the focus.
+ * @prop --zwe-multiselect-background: Background of the field.
+ * @prop --zwe-multiselect-active-color: Color of what is selected in the menu, and of the line below a filter with the focus.
+ * @prop --zwe-multiselect-mark-color: Color of the check marks in the menu.
+ * @prop --zwe-multiselect-size: Width and height of the boxes in the menu.
+ */
+
+@use "@components/_internal/select-field/select-field";
+
+@include select-field.select-field(multiselect);

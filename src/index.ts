@@ -18,6 +18,12 @@ export type {
   InputType,
 } from './models/input.model';
 export type { RadioGroupChangeDetail } from './models/radio-group.model';
+export type {
+  MultiselectChangeDetail,
+  SelectChangeDetail,
+  SelectOption,
+  SelectOptionGroup,
+} from './models/select.model';
 export type { TextareaChangeDetail } from './models/textarea.model';
 export type {
   ToastAction,

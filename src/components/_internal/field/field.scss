@@ -1,8 +1,8 @@
-// What the fields that people type in have in common. Only mixins, so it adds no CSS by itself.
+// What inputs, textareas and selects have in common. Only mixins, so it adds no CSS by itself.
 // $name is the element's name in its own variables, such as `input` in --zwe-input-border-color.
 
 @use "@styles/choice/choice";
-@use "@styles/form-errors/form-errors";
+@use "@components/_internal/form-errors/form-errors";
 @use "@theme/tokens";
 
 // Light enough for a hint, and still readable.
@@ -156,5 +156,27 @@ $color-quiet: color-mix(in srgb, currentColor 70%, transparent);
     .box {
       transition: none;
     }
+  }
+}
+
+// Of the icons that do something, such as the clear button and the arrow. A bit larger than the text.
+$control-size: 1.25em;
+
+// The button that empties the field.
+@mixin clear {
+  flex: none;
+  display: grid;
+  margin-inline-end: tokens.space(-1);
+  padding: tokens.space(1);
+  border: 0;
+  border-radius: tokens.$radius;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: $control-size;
+  cursor: pointer;
+
+  &:hover {
+    background-color: tokens.$color-hover;
   }
 }

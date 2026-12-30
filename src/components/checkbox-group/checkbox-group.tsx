@@ -21,7 +21,8 @@ import {
 } from '@utils/button-group';
 import type { ChoiceVariant } from '@models/button-group.model';
 import { isChecked, optionsOf, getValue } from '@utils/form';
-import { FormErrors, onInvalid, onLeave, setProblem } from '@utils/form-errors';
+import { FormErrors } from '@components/_internal/form-errors/form-errors';
+import { onInvalid, onLeave, setProblem } from '@utils/form-errors';
 import { validationService } from '@services/validation.service';
 import type {
   FormError,

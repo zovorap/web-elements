@@ -1,4 +1,3 @@
-import { type FunctionalComponent, h } from '@stencil/core';
 import { VALIDITY_FLAGS } from '@constants/form.const';
 import type { FormErrorType, FormField } from '@models/form.model';
 import { formService } from '@services/form.service';
@@ -15,7 +14,7 @@ function problemText(field: FormField, problem: FormErrorType) {
 }
 
 /** What to show below an element: the errors from the page, and then what the element found itself. */
-function errorTexts(field: FormField): string[] {
+export function errorTexts(field: FormField): string[] {
   const { errors, errorMessages, problem, isErrorVisible } = field;
 
   const fromPage =
@@ -92,15 +91,3 @@ export function onLeave(field: FormField, event: FocusEvent) {
     }
   });
 }
-
-/** The errors below a form element. */
-export const FormErrors: FunctionalComponent<{ field: FormField }> = ({
-  field,
-}) => (
-  // Always there, because screen readers only announce changes in something that they already know.
-  <div id="errors" part="errors" class="errors" aria-live="polite">
-    {errorTexts(field).map(text => (
-      <div>{text}</div>
-    ))}
-  </div>
-);

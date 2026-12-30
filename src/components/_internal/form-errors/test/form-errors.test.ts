@@ -4,8 +4,10 @@ import '@components/checkbox/checkbox';
 import '@components/checkbox-group/checkbox-group';
 import '@components/icon/icon';
 import '@components/input/input';
+import '@components/multiselect/multiselect';
 import '@components/radio-group/radio-group';
 import '@components/radio-group/radio-button/radio-button';
+import '@components/select/select';
 import '@components/textarea/textarea';
 import '@components/toggle/toggle';
 import { ERROR_MESSAGES } from '@constants/form.const';
@@ -54,6 +56,16 @@ describe.each([
     'zwe-radio-group',
     '<zwe-radio-group id="x" is-required><zwe-radio-button value="1"></zwe-radio-button><zwe-radio-button value="2"></zwe-radio-button></zwe-radio-group>',
     ' ',
+  ],
+  [
+    'zwe-select',
+    '<zwe-select id="x" is-required><option>1</option></zwe-select>',
+    ' {Enter}',
+  ],
+  [
+    'zwe-multiselect',
+    '<zwe-multiselect id="x" is-required><option>1</option></zwe-multiselect>',
+    ' {Enter}',
   ],
 ])('%s', (_name, html, keys) => {
   it('shows an error after a failed submit, until the value is right', async () => {

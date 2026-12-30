@@ -264,7 +264,7 @@ html:has(.menu:popover-open) {
   background: var(--bg);
   border: 1px solid var(--line);
 
-  > :is(zwe-input, zwe-textarea) {
+  > :is(zwe-input, zwe-textarea, zwe-select, zwe-multiselect) {
     justify-self: stretch;
   }
 }
@@ -312,12 +312,22 @@ select {
 }
 
 .theme {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 24px;
+  padding: 12px 24px 16px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+
+  &::part(label) {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  // The buttons share the whole width of the menu.
+  &::part(options) {
+    inline-size: 100%;
+  }
+
+  zwe-radio-button {
+    flex: auto;
+  }
 }
 
 .control input[type="color"] {

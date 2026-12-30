@@ -15,6 +15,7 @@ import { IconName } from "./models/icon.model";
 import { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
 import { FieldVariant } from "./models/field.model";
 import { MessageType } from "./models/message.model";
+import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
@@ -29,6 +30,7 @@ export { IconName } from "./models/icon.model";
 export { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
 export { FieldVariant } from "./models/field.model";
 export { MessageType } from "./models/message.model";
+export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
@@ -379,6 +381,97 @@ export namespace Components {
         "type": MessageType;
     }
     /**
+     * A field where people choose any number of options from a menu. The form gets one entry for each of them.
+     * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+     */
+    interface ZweMultiselect {
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel": string;
+        /**
+          * What the closed field shows instead of many labels. `{count}` becomes the number.
+          * @default '{count} selected'
+         */
+        "countLabel": string;
+        /**
+          * What the menu shows when there are no options, or none that fit the filter.
+          * @default 'No results'
+         */
+        "emptyLabel": string;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The hint in the filter, which screen readers also announce.
+          * @default 'Filter'
+         */
+        "filterLabel": string;
+        /**
+          * Shows a button that empties the field while something is selected.
+          * @default false
+         */
+        "hasClearButton": boolean;
+        /**
+          * Shows a field above the options to search in them.
+          * @default false
+         */
+        "hasFilter": boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Whether the form can only be sent when something is selected.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * How many labels the closed field shows. If more are selected, it shows `countLabel`.
+          * @default 2
+         */
+        "maxLabels": number;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * The options, from code. Without it, they come from the `option` and `optgroup` tags inside the element.
+         */
+        "options"?: (SelectOption | SelectOptionGroup)[];
+        /**
+          * What the field shows while nothing is selected.
+          * @default 'Select'
+         */
+        "placeholder": string;
+        /**
+          * Adds a line with this label above the options, that selects all of them. With a filter, only what it shows.
+          * @default ''
+         */
+        "selectAllLabel": string;
+        /**
+          * The values of the selected options. Set a new array to change it. Starts with the options that have `selected`.
+          * @default []
+         */
+        "value": string[];
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
+    }
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -462,6 +555,82 @@ export namespace Components {
           * @default 'default'
          */
         "variant": ChoiceVariant;
+    }
+    /**
+     * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
+     * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+     */
+    interface ZweSelect {
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel": string;
+        /**
+          * What the menu shows when there are no options, or none that fit the filter.
+          * @default 'No results'
+         */
+        "emptyLabel": string;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The hint in the filter, which screen readers also announce.
+          * @default 'Filter'
+         */
+        "filterLabel": string;
+        /**
+          * Shows a button that empties the field while something is selected.
+          * @default false
+         */
+        "hasClearButton": boolean;
+        /**
+          * Shows a field above the options to search in them.
+          * @default false
+         */
+        "hasFilter": boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Whether the form can only be sent when something is selected.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * The options, from code. Without it, they come from the `option` and `optgroup` tags inside the element.
+         */
+        "options"?: (SelectOption | SelectOptionGroup)[];
+        /**
+          * What the field shows while nothing is selected.
+          * @default 'Select'
+         */
+        "placeholder": string;
+        /**
+          * The value of the selected option, or an empty text. Starts with the option that has `selected`.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
     }
     /**
      * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
@@ -629,9 +798,17 @@ export interface ZweInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweInputElement;
 }
+export interface ZweMultiselectCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweMultiselectElement;
+}
 export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweRadioGroupElement;
+}
+export interface ZweSelectCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweSelectElement;
 }
 export interface ZweTextareaCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -770,6 +947,27 @@ declare global {
         prototype: HTMLZweMessageElement;
         new (): HTMLZweMessageElement;
     };
+    interface HTMLZweMultiselectElementEventMap {
+        "zweChange": MultiselectChangeDetail;
+    }
+    /**
+     * A field where people choose any number of options from a menu. The form gets one entry for each of them.
+     * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+     */
+    interface HTMLZweMultiselectElement extends Components.ZweMultiselect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweMultiselectElementEventMap>(type: K, listener: (this: HTMLZweMultiselectElement, ev: ZweMultiselectCustomEvent<HTMLZweMultiselectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweMultiselectElementEventMap>(type: K, listener: (this: HTMLZweMultiselectElement, ev: ZweMultiselectCustomEvent<HTMLZweMultiselectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweMultiselectElement: {
+        prototype: HTMLZweMultiselectElement;
+        new (): HTMLZweMultiselectElement;
+    };
     /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
@@ -800,6 +998,27 @@ declare global {
     var HTMLZweRadioGroupElement: {
         prototype: HTMLZweRadioGroupElement;
         new (): HTMLZweRadioGroupElement;
+    };
+    interface HTMLZweSelectElementEventMap {
+        "zweChange": SelectChangeDetail;
+    }
+    /**
+     * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
+     * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+     */
+    interface HTMLZweSelectElement extends Components.ZweSelect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweSelectElementEventMap>(type: K, listener: (this: HTMLZweSelectElement, ev: ZweSelectCustomEvent<HTMLZweSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweSelectElementEventMap>(type: K, listener: (this: HTMLZweSelectElement, ev: ZweSelectCustomEvent<HTMLZweSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweSelectElement: {
+        prototype: HTMLZweSelectElement;
+        new (): HTMLZweSelectElement;
     };
     interface HTMLZweTextareaElementEventMap {
         "zweInput": TextareaChangeDetail;
@@ -876,8 +1095,10 @@ declare global {
         "zwe-icon": HTMLZweIconElement;
         "zwe-input": HTMLZweInputElement;
         "zwe-message": HTMLZweMessageElement;
+        "zwe-multiselect": HTMLZweMultiselectElement;
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
+        "zwe-select": HTMLZweSelectElement;
         "zwe-textarea": HTMLZweTextareaElement;
         "zwe-toast": HTMLZweToastElement;
         "zwe-toggle": HTMLZweToggleElement;
@@ -1279,6 +1500,109 @@ declare namespace LocalJSX {
         "type"?: MessageType;
     }
     /**
+     * A field where people choose any number of options from a menu. The form gets one entry for each of them.
+     * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+     */
+    interface ZweMultiselect {
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel"?: string;
+        /**
+          * What the closed field shows instead of many labels. `{count}` becomes the number.
+          * @default '{count} selected'
+         */
+        "countLabel"?: string;
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * What the menu shows when there are no options, or none that fit the filter.
+          * @default 'No results'
+         */
+        "emptyLabel"?: string;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The hint in the filter, which screen readers also announce.
+          * @default 'Filter'
+         */
+        "filterLabel"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Shows a button that empties the field while something is selected.
+          * @default false
+         */
+        "hasClearButton"?: boolean;
+        /**
+          * Shows a field above the options to search in them.
+          * @default false
+         */
+        "hasFilter"?: boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Whether the form can only be sent when something is selected.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * How many labels the closed field shows. If more are selected, it shows `countLabel`.
+          * @default 2
+         */
+        "maxLabels"?: number;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Fires after a person changes what is selected, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweMultiselectCustomEvent<MultiselectChangeDetail>) => void;
+        /**
+          * The options, from code. Without it, they come from the `option` and `optgroup` tags inside the element.
+         */
+        "options"?: (SelectOption | SelectOptionGroup)[];
+        /**
+          * What the field shows while nothing is selected.
+          * @default 'Select'
+         */
+        "placeholder"?: string;
+        /**
+          * Adds a line with this label above the options, that selects all of them. With a filter, only what it shows.
+          * @default ''
+         */
+        "selectAllLabel"?: string;
+        /**
+          * The values of the selected options. Set a new array to change it. Starts with the options that have `selected`.
+          * @default []
+         */
+        "value"?: string[];
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
+    }
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -1374,6 +1698,94 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: ChoiceVariant;
+    }
+    /**
+     * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
+     * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+     */
+    interface ZweSelect {
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel"?: string;
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * What the menu shows when there are no options, or none that fit the filter.
+          * @default 'No results'
+         */
+        "emptyLabel"?: string;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The hint in the filter, which screen readers also announce.
+          * @default 'Filter'
+         */
+        "filterLabel"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Shows a button that empties the field while something is selected.
+          * @default false
+         */
+        "hasClearButton"?: boolean;
+        /**
+          * Shows a field above the options to search in them.
+          * @default false
+         */
+        "hasFilter"?: boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Whether the form can only be sent when something is selected.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Fires after a person changes what is selected, not after a change from code. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweSelectCustomEvent<SelectChangeDetail>) => void;
+        /**
+          * The options, from code. Without it, they come from the `option` and `optgroup` tags inside the element.
+         */
+        "options"?: (SelectOption | SelectOptionGroup)[];
+        /**
+          * What the field shows while nothing is selected.
+          * @default 'Select'
+         */
+        "placeholder"?: string;
+        /**
+          * The value of the selected option, or an empty text. Starts with the option that has `selected`.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
     }
     /**
      * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
@@ -1626,6 +2038,23 @@ declare namespace LocalJSX {
         "text": string;
         "html": string;
     }
+    interface ZweMultiselectAttributes {
+        "label": string;
+        "name": string;
+        "placeholder": string;
+        "maxLabels": number;
+        "countLabel": string;
+        "selectAllLabel": string;
+        "hasFilter": boolean;
+        "filterLabel": string;
+        "emptyLabel": string;
+        "hasClearButton": boolean;
+        "clearLabel": string;
+        "variant": FieldVariant;
+        "isDisabled": boolean;
+        "isRequired": boolean;
+        "errors": string | FormError[];
+    }
     interface ZweRadioButtonAttributes {
         "label": string;
         "value": string;
@@ -1642,6 +2071,21 @@ declare namespace LocalJSX {
         "value": string;
         "variant": ChoiceVariant;
         "orientation": Orientation;
+        "isDisabled": boolean;
+        "isRequired": boolean;
+        "errors": string | FormError[];
+    }
+    interface ZweSelectAttributes {
+        "label": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "hasFilter": boolean;
+        "filterLabel": string;
+        "emptyLabel": string;
+        "hasClearButton": boolean;
+        "clearLabel": string;
+        "variant": FieldVariant;
         "isDisabled": boolean;
         "isRequired": boolean;
         "errors": string | FormError[];
@@ -1686,8 +2130,10 @@ declare namespace LocalJSX {
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
         "zwe-input": Omit<ZweInput, keyof ZweInputAttributes> & { [K in keyof ZweInput & keyof ZweInputAttributes]?: ZweInput[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `attr:${K}`]?: ZweInputAttributes[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `prop:${K}`]?: ZweInput[K] };
         "zwe-message": Omit<ZweMessage, keyof ZweMessageAttributes> & { [K in keyof ZweMessage & keyof ZweMessageAttributes]?: ZweMessage[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `attr:${K}`]?: ZweMessageAttributes[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `prop:${K}`]?: ZweMessage[K] };
+        "zwe-multiselect": Omit<ZweMultiselect, keyof ZweMultiselectAttributes> & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes]?: ZweMultiselect[K] } & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes as `attr:${K}`]?: ZweMultiselectAttributes[K] } & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes as `prop:${K}`]?: ZweMultiselect[K] };
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
+        "zwe-select": Omit<ZweSelect, keyof ZweSelectAttributes> & { [K in keyof ZweSelect & keyof ZweSelectAttributes]?: ZweSelect[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `attr:${K}`]?: ZweSelectAttributes[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `prop:${K}`]?: ZweSelect[K] };
         "zwe-textarea": Omit<ZweTextarea, keyof ZweTextareaAttributes> & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes]?: ZweTextarea[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `attr:${K}`]?: ZweTextareaAttributes[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `prop:${K}`]?: ZweTextarea[K] };
         "zwe-toast": Omit<ZweToast, keyof ZweToastAttributes> & { [K in keyof ZweToast & keyof ZweToastAttributes]?: ZweToast[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `attr:${K}`]?: ZweToastAttributes[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `prop:${K}`]?: ZweToast[K] };
         "zwe-toggle": Omit<ZweToggle, keyof ZweToggleAttributes> & { [K in keyof ZweToggle & keyof ZweToggleAttributes]?: ZweToggle[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `attr:${K}`]?: ZweToggleAttributes[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `prop:${K}`]?: ZweToggle[K] };
@@ -1736,6 +2182,11 @@ declare module "@stencil/core" {
              */
             "zwe-message": LocalJSX.IntrinsicElements["zwe-message"] & JSXBase.HTMLAttributes<HTMLZweMessageElement>;
             /**
+             * A field where people choose any number of options from a menu. The form gets one entry for each of them.
+             * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+             */
+            "zwe-multiselect": LocalJSX.IntrinsicElements["zwe-multiselect"] & JSXBase.HTMLAttributes<HTMLZweMultiselectElement>;
+            /**
              * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
              * so a radio button does nothing without one.
              */
@@ -1745,6 +2196,11 @@ declare module "@stencil/core" {
              * It takes part in a surrounding form like the browser's own radio buttons.
              */
             "zwe-radio-group": LocalJSX.IntrinsicElements["zwe-radio-group"] & JSXBase.HTMLAttributes<HTMLZweRadioGroupElement>;
+            /**
+             * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
+             * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
+             */
+            "zwe-select": LocalJSX.IntrinsicElements["zwe-select"] & JSXBase.HTMLAttributes<HTMLZweSelectElement>;
             /**
              * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
              */

@@ -1,0 +1,129 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: closed 1`] = `
+<zwe-multiselect name="x" label="Fruit" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Fruit
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-describedby="errors">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="a">
+    Apple
+  </option>
+  <option value="b">
+    Banana
+  </option>
+  <option value="c" disabled>
+    Cherry
+  </option>
+  <option value="d">
+    Date
+  </option>
+</zwe-multiselect>
+`;
+
+exports[`markup > matches the snapshot: open, some selected 1`] = `
+<zwe-multiselect name="x" label="Fruit" select-all-label="All" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" id="label" class="label">
+        <slot name="label">
+          Fruit
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control" role="combobox" tabindex="0" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="true" aria-describedby="errors" aria-controls="list" aria-activedescendant="option-1">
+          Apple
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual" style>
+      <div class="list" role="listbox" id="list" aria-label="Fruit" aria-multiselectable="true">
+        <div id="option-0" part="option" class="option --select-all" role="option" aria-selected="false">
+          <span class="check --some"></span>
+          <span class="option-label">
+            All
+          </span>
+        </div>
+        <div id="option-1" part="option" class="option --active --selected" role="option" aria-selected="true">
+          <span class="check --all">
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </span>
+          <span class="option-label">
+            Apple
+          </span>
+        </div>
+        <div id="option-2" part="option" class="option" role="option" aria-selected="false">
+          <span class="check --none"></span>
+          <span class="option-label">
+            Banana
+          </span>
+        </div>
+        <div id="option-3" part="option" class="option --disabled" role="option" aria-selected="false" aria-disabled="true">
+          <span class="check --none"></span>
+          <span class="option-label">
+            Cherry
+          </span>
+        </div>
+        <div id="option-4" part="option" class="option" role="option" aria-selected="false">
+          <span class="check --none"></span>
+          <span class="option-label">
+            Date
+          </span>
+        </div>
+      </div>
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="a">
+    Apple
+  </option>
+  <option value="b">
+    Banana
+  </option>
+  <option value="c" disabled>
+    Cherry
+  </option>
+  <option value="d">
+    Date
+  </option>
+</zwe-multiselect>
+`;

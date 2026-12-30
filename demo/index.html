@@ -23,14 +23,11 @@
       <a class="brand" href="#start"><span class="logo" aria-hidden="true"></span>Web elements</a>
       <p class="version" id="version"></p>
       <div id="links"></div>
-      <label class="theme">
-        Theme
-        <select id="theme">
-          <option value="auto">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
+      <zwe-radio-group class="theme" id="theme" label="Theme" variant="small-merged-buttons" value="auto">
+        <zwe-radio-button value="auto" label="System"></zwe-radio-button>
+        <zwe-radio-button value="light" label="Light"></zwe-radio-button>
+        <zwe-radio-button value="dark" label="Dark"></zwe-radio-button>
+      </zwe-radio-group>
     </nav>
     <main id="main" tabindex="-1"></main>
     <script type="module" src="./main.js"></script>

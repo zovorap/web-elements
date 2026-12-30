@@ -58,16 +58,21 @@ export type FormField = {
   maxLength?: number;
 };
 
-/** A field that people type in, as far as the code that all of them share needs to know it. */
-export type TextFieldElement = FormField & {
+/** A field with a label and a box, as far as the code that all of them share needs to know it. */
+export type FieldElement = FormField & {
   label: string;
-  value: string;
   variant?: FieldVariant;
-  hasCounter: boolean;
   isDisabled: boolean;
   isFieldsetDisabled: boolean;
-  isReadonly: boolean;
+  isReadonly?: boolean;
   isRequired: boolean;
   /** Whether there is a label inside the tag. */
   hasLabelContent: boolean;
+};
+
+/** A field that people type in. */
+export type TextFieldElement = FieldElement & {
+  value: string;
+  hasCounter: boolean;
+  isReadonly: boolean;
 };

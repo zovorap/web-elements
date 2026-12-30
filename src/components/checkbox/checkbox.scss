@@ -5,12 +5,14 @@
  * @prop --zwe-checkbox-size: Width and height of the box.
  */
 
+@use "@components/_internal/form-errors/form-errors";
 @use "@styles/choice/choice";
 @use "@theme/tokens";
 
 $name: checkbox;
 
 @include choice.host;
+@include form-errors.errors;
 
 .choice {
   @include choice.choice;
@@ -21,12 +23,10 @@ $name: checkbox;
 }
 
 .box {
-  @include choice.box($name);
+  @include choice.check-box($name);
 
   appearance: none;
   margin: 0;
-  // Has an upper limit, so that a very round theme doesn't make it look like a radio button.
-  border-radius: min(var(--zwe-radius, 0.25rem), 0.3rem);
   color: inherit;
   cursor: inherit;
 
@@ -50,19 +50,15 @@ $name: checkbox;
 
 .mark {
   @include choice.mark($name);
-
-  font-size: calc(#{choice.size($name)} * 0.75);
-  stroke-width: 3.5;
+  @include choice.check-mark($name);
 
   .box:checked + & {
     transform: none;
   }
 
-  // The square. Drawn as a border, because high contrast mode removes backgrounds.
   &.--partial {
-    border: calc(#{choice.size($name)} * 0.25) solid;
-    border-radius: min(var(--zwe-radius, 0.125rem), 0.125rem);
-    color: choice.active-color($name);
+    @include choice.partial-mark($name);
+
     transform: none;
   }
 }

@@ -4,7 +4,7 @@
  * @prop --zwe-textarea-background: Background of the field.
  */
 
-@use "@styles/field/field";
+@use "@components/_internal/field/field";
 @use "@theme/tokens";
 
 @include field.field(textarea);
