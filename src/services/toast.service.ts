@@ -1,8 +1,14 @@
 import type { ToastOptions, ToastSettings } from '@models/toast.model';
+import { dialogLayerService } from './dialog.service';
 
 const TAG = 'zwe-toast';
 /** Screen readers miss a message that arrives together with the area it is in, so the first one waits a moment. */
 const FIRST_DELAY = 100;
+
+/** TypeScript doesn't know `moveBefore` yet. */
+type Parent = HTMLElement & {
+  moveBefore?: (node: Node, child: Node | null) => void;
+};
 
 const classesOf = (settings: ToastSettings) =>
   settings.class?.split(/\s+/).filter(Boolean) ?? [];
@@ -11,12 +17,14 @@ const classesOf = (settings: ToastSettings) =>
  * Shows and closes toasts from anywhere, without a tag in the page.
  *
  * All messages are in one element that the service adds to the page. It never uses a `<zwe-toast>` of the page itself.
+ * While a `zwe-dialog` is open, the element is inside it, because the browser blocks everything outside.
  */
 class ToastService {
   private settings: ToastSettings = {};
   private element?: HTMLZweToastElement;
   /** When the element is ready for a message. */
   private ready?: Promise<void>;
+  private isFollowing = false;
 
   /**
    * Sets the defaults for all messages, such as their position. Settings that you leave out stay as they are.
@@ -57,12 +65,36 @@ class ToastService {
     // A page can remove it, for example when it replaces everything in the body.
     if (!this.element?.isConnected) {
       this.element = document.createElement(TAG);
+      // Only does something inside a dialog.
+      this.element.slot = 'toast';
       this.applySettings(this.element);
       this.ready = new Promise(resolve => setTimeout(resolve, FIRST_DELAY));
-      document.body.append(this.element);
+      this.place();
+    }
+
+    if (!this.isFollowing) {
+      this.isFollowing = true;
+      dialogLayerService.subscribe(() => this.place());
     }
 
     return this.element;
+  }
+
+  /** Moves the element to where people can see and use it: the dialog that is on top, or else the page. */
+  private place() {
+    const { element } = this;
+    const parent: Parent = dialogLayerService.top ?? document.body;
+
+    if (!element || element.parentElement === parent) {
+      return;
+    }
+
+    // Keeps animations and the focus, but not every browser has it, and it only moves what is on the page.
+    if (parent.moveBefore && element.isConnected && parent.isConnected) {
+      parent.moveBefore(element, null);
+    } else {
+      parent.append(element);
+    }
   }
 
   private applySettings(toast: HTMLElement) {

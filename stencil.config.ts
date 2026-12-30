@@ -4,11 +4,12 @@ import { sassImporter } from './scripts/aliases.mjs';
 import { appStyles } from './scripts/app-styles.mjs';
 import { entry } from './scripts/entry.mjs';
 import { inlineStyles } from './scripts/inline-styles.mjs';
+import { singleModules } from './scripts/single-modules.mjs';
 
 export const config: Config = {
   namespace: 'web-elements',
   plugins: [sass({ importer: sassImporter })],
-  rollupPlugins: { before: [inlineStyles] },
+  rollupPlugins: { before: [inlineStyles, singleModules] },
   // Becomes dist/web-elements/web-elements.css, which npm users import as theme.css.
   globalStyle: 'src/assets/styles/styles.scss',
   // These styles belong on the page. Elements inherit the theme variables and don't need their own copy.

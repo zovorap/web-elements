@@ -11,7 +11,7 @@ export const entry = {
     // Goes through Stencil, because it empties dist at the end of a build and would delete the file.
     await fs.writeFile(
       resolve('dist/main.js'),
-      `import './components/zwe-toast.js';\nexport { formService, toastService } from './components/index.js';\n`,
+      `import './components/zwe-dialog.js';\nimport './components/zwe-toast.js';\nexport { dialogService, formService, toastService } from './components/index.js';\n`,
     );
   },
 };

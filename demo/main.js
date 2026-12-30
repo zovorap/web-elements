@@ -268,7 +268,7 @@ function currentMarkup(live) {
 function setUpPlayground(el) {
   const view = document.getElementById(el.id);
   const live = view.querySelector('.live');
-  const form = view.querySelector('form');
+  const form = view.querySelector('form.controls');
   const chosen = {};
   const target = tag => live.querySelectorAll(tag)[chosen[tag] ?? 0];
   const fields = [];

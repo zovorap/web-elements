@@ -25,6 +25,7 @@ and the line thickness with `stroke-width`.
  - [zwe-accordion-item](../accordion/accordion-item)
  - [zwe-busy-indicator](../busy-indicator)
  - [zwe-checkbox](../checkbox)
+ - [zwe-dialog](../dialog)
  - [zwe-input](../input)
  - [zwe-message](../message)
  - [zwe-tabs](../tabs)
@@ -36,6 +37,7 @@ graph TD;
   zwe-accordion-item --> zwe-icon
   zwe-busy-indicator --> zwe-icon
   zwe-checkbox --> zwe-icon
+  zwe-dialog --> zwe-icon
   zwe-input --> zwe-icon
   zwe-message --> zwe-icon
   zwe-tabs --> zwe-icon

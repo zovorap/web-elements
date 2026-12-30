@@ -408,10 +408,10 @@ describe('position', () => {
     ).toBe('zwe-select');
   });
 
-  it('follows the field when the page scrolls', async () => {
+  it('follows the field when it moves, also without scrolling', async () => {
     const { find } = await place('top: 10px; left: 10px');
     root.querySelector('div')!.style.top = '60px';
-    window.dispatchEvent(new Event('scroll'));
+    await settle();
     const box = find('.box').getBoundingClientRect();
     expect(find('#menu').getBoundingClientRect().top).toBeCloseTo(
       box.bottom + 4,

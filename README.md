@@ -13,6 +13,7 @@ Try them on the [demo page](https://webelements.web.app).
 | Button         | CSS class `zwe-button`                |
 | Checkbox       | `zwe-checkbox`                        |
 | Checkbox group | `zwe-checkbox-group`                  |
+| Dialog         | `zwe-dialog`                          |
 | Icon           | `zwe-icon`                            |
 | Radio group    | `zwe-radio-group`, `zwe-radio-button` |
 | Input          | `zwe-input`                           |
@@ -410,6 +411,104 @@ To translate the button, set `more-label` to its text and `menu-label` to what s
 
 The arrow keys open the previous or next tab right away. In the menu, they only move, and Enter opens the tab.
 
+## Dialog
+
+To ask something, call `dialogService.confirm` from anywhere. It needs no tag in the page, and tells whether people said yes:
+
+```js
+import { dialogService } from '@zovorap/web-elements';
+
+const isSure = await dialogService.confirm({
+  title: 'Delete this file?',
+  text: 'You can not undo this.',
+  confirmLabel: 'Delete',
+  variant: 'danger',
+});
+
+if (isSure) {
+  deleteFile();
+}
+```
+
+For other buttons, use `dialogService.show`. It returns the `value` of the chosen one, or `undefined` if people close the dialog in another way:
+
+```js
+const answer = await dialogService.show({
+  title: 'Save your changes?',
+  actions: [
+    { label: 'Discard', value: 'discard', variant: 'text' },
+    { label: 'Save', value: 'save', variant: 'primary' },
+  ],
+});
+```
+
+Both take `title`, and `text` or `html`. `html` keeps the same tags as [in a message](#html-in-a-message), and is not for text that a user typed. Without `actions`, `show` has one button that closes the dialog. The `variant` of a button is one of the looks of `zwe-button`. A `primary` one has the focus at the start, so Enter chooses it. `dialogService.close()` closes all dialogs of the service, for example when your app goes to another page.
+
+Translate the texts once, when your app starts:
+
+```js
+dialogService.configure({
+  confirmLabel: 'OK',
+  cancelLabel: 'Annuleren',
+  closeLabel: 'Sluiten',
+  class: 'my-dialogs',
+});
+```
+
+For a form or other content of your own, put the element in the page, and open it with `isOpen`:
+
+```html
+<zwe-dialog id="project" heading="New project">
+  <form id="project-form" method="dialog">
+    <zwe-input name="name" label="Name" is-required autofocus></zwe-input>
+  </form>
+  <button slot="actions" class="zwe-button --primary" form="project-form">Create</button>
+</zwe-dialog>
+```
+
+```js
+const dialog = document.querySelector('#project');
+
+dialog.isOpen = true;
+dialog.addEventListener('zweClose', event => console.log(event.detail.reason));
+```
+
+A form with `method="dialog"` closes the dialog when everything in it is right, and sends nothing. Read its values in the `submit` event. To keep the dialog open, for example while you save, call `preventDefault()` on that event, and set `isOpen` to `false` later.
+
+**Closing:** `closed-by` says how people can close it:
+
+| `closed-by`        | Close button and Escape | Click outside |
+| ------------------ | ----------------------- | ------------- |
+| `button` (default) | Yes                     | No            |
+| `any`              | Yes                     | Yes           |
+| `none`             | No                      | No            |
+
+To keep it open in some cases, such as with unsaved changes, stop `zweBeforeClose`. It fires for the close button, Escape and a click outside, but not for forms and changes from code:
+
+```js
+dialog.addEventListener('zweBeforeClose', async event => {
+  if (!hasChanges) {
+    return;
+  }
+
+  event.preventDefault();
+
+  if (await dialogService.confirm({ title: 'Discard your changes?' })) {
+    dialog.isOpen = false;
+  }
+});
+```
+
+`zweClose` fires after every close. Its `reason` is `button`, `escape`, `outside`, `submit` or `code`. Both events don't bubble.
+
+**Focus:** it starts at the element with `autofocus`, or else at the content. It stays in the dialog, and goes back to where it was after closing.
+
+**On top of a dialog:** menus of selects, messages of `toastService` and other dialogs work as usual. A `<zwe-toast>` tag of your own and a busy indicator with `placement="page"` stay behind it, so put those inside. A busy indicator without a `placement` covers the dialog that it is in.
+
+Set the largest width with `--zwe-dialog-width`. A dialog never gets wider or higher than the screen: long content scrolls, while the heading and the buttons stay visible.
+
+With a mouse or a trackpad, people can drag a dialog by its header, for example to see what is behind it. It always stays completely on the screen, and opens in the middle again next time.
+
 ## Toast and message
 
 Call `toastService.show` from anywhere to show a short message in a corner of the screen. It needs no tag in the page:
@@ -535,7 +634,7 @@ Needs Node.js 22.12 or later.
 | `npm run build`      | Builds the package                                                                                        |
 | `npm run demo:build` | Builds the demo page into `demo-dist`                                                                     |
 
-Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. What is used outside one component, such as the types that the package exports, is in `src/constants` and `src/models`. Services are classes. Each file exports one ready instance, such as `toastService`, and its class only as a type, so that there is never a second one. What doesn't belong directly to a component goes in a related service. One that apps or several components use is in `src/services`, and one that only one component uses is next to it, such as `toast-layout.service.ts`. Code outside `src/components` doesn't import from it, except for tests, which have to load the element.
+Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. What is used outside one component, such as the types that the package exports, is in `src/constants` and `src/models`. Services are classes. Each file exports a ready instance, such as `toastService`, and its class only as a type, so that there is never a second one. Only `dialog.service.ts` has two services. What doesn't belong directly to a component goes in a related service. One that apps or several components use is in `src/services`, and one that only one component uses is next to it, such as `toast-layout.service.ts`. Code outside `src/components` doesn't import from it, except for tests, which have to load the element.
 
 Names of boolean properties, constants and members start with `is`, `has`, `should` or a similar word, such as `isOpen`. The attribute follows the property: `is-open`.
 
@@ -571,6 +670,8 @@ Fields read their default look from `formService`, with `variant` on top. A new 
 | `select-field` | The closed field with its menu    | Selects and multiselects |
 | `dropdown`     | A menu at a field or a button     | `select-field` and tabs  |
 | `form-errors`  | The errors below a form element   | All form elements        |
+
+While a dialog is open, the browser blocks everything outside it. `dialogLayerService` knows which dialog is on top, so that `toastService` can move its element in there. It also keeps the page behind it still. It is in the same file as `dialogService`, but only for the elements and services, so the package doesn't export it.
 
 Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
 
