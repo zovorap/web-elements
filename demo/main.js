@@ -17,7 +17,7 @@ const prose = text =>
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\((#[\w-]+)\)/g, '<a href="$2">$1</a>');
 const code = text =>
-  `<div class="code"><pre tabindex="0"><code>${esc(text.trim())}</code></pre><button class="plain" type="button" data-copy>Copy</button></div>`;
+  `<div class="code"><pre tabindex="0"><code>${esc(text.trim())}</code></pre><button class="zwe-button --secondary --small" type="button" data-copy>Copy</button></div>`;
 const docsFor = tag => docs.components.find(component => component.tag === tag);
 
 /** A table that turns into labelled rows on phones. Cells hold HTML. */
@@ -271,8 +271,33 @@ function setUpPlayground(el) {
   const target = tag => live.querySelectorAll(tag)[chosen[tag] ?? 0];
   const fields = [];
 
-  const field = (id, label, input) =>
-    `<label class="control" for="${id}"><span>${esc(label)}</span>${input}</label>`;
+  const field = (id, label, control) =>
+    `<div class="control"><label for="${id}">${esc(label)}</label>${control}</div>`;
+
+  // The `variant` keeps the look of these fields when the page changes it for all others with `formService`.
+  const textField = (id, label, attributes = '') =>
+    field(
+      id,
+      label,
+      `<zwe-input id="${id}" label="${esc(label)}" variant="outlined" autocomplete="off" ${attributes}></zwe-input>`,
+    );
+
+  /** Each choice is a value, or a value and its label. */
+  const selectField = (id, label, choices, attributes = '') =>
+    field(
+      id,
+      label,
+      `<zwe-select id="${id}" label="${esc(label)}" variant="outlined" ${choices.length > 10 ? 'has-filter' : ''} ${attributes}>${choices
+        .map(choice => [choice].flat())
+        .map(
+          ([value, text = value]) =>
+            `<option value="${esc(value)}">${esc(text)}</option>`,
+        )
+        .join('')}</zwe-select>`,
+    );
+
+  const toggleField = (id, label) =>
+    `<zwe-toggle id="${id}" label="${esc(label)}" label-position="start"></zwe-toggle>`;
 
   const propField = (tag, prop) => {
     // Starts with the page, because two pages can have the same element.
@@ -283,25 +308,28 @@ function setUpPlayground(el) {
       .map(v => v.value);
 
     if (choices.length && prop.default === undefined) {
-      choices.unshift('');
+      choices.unshift(['', 'not set']);
     }
 
     if (prop.type === 'boolean') {
-      return field(id, prop.attr, `<input id="${id}" type="checkbox">`);
+      return toggleField(id, prop.attr);
     }
 
     if (choices.length) {
-      return field(
-        id,
-        prop.attr,
-        `<select id="${id}">${choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`,
-      );
+      return selectField(id, prop.attr, choices);
     }
 
-    return field(
+    if (prop.type !== 'number') {
+      return textField(id, prop.attr);
+    }
+
+    // Only limits can have decimals or be negative. With a `min` below 0, phones show keys with a minus.
+    const isLimit = ['min', 'max'].includes(prop.name);
+
+    return textField(
       id,
       prop.attr,
-      `<input id="${id}" type="${prop.type === 'number' ? 'number' : 'text'}">`,
+      `type="number" ${isLimit ? 'min="-1000000000"' : 'fraction-digits="0"'}`,
     );
   };
 
@@ -312,13 +340,7 @@ function setUpPlayground(el) {
   }));
 
   const optionField = ({ id, label, choices }) =>
-    field(
-      id,
-      label,
-      choices
-        ? `<select id="${id}">${choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>`
-        : `<input id="${id}" type="checkbox">`,
-    );
+    choices ? selectField(id, label, choices) : toggleField(id, label);
 
   const styles = [
     ...new Map(
@@ -344,11 +366,20 @@ function setUpPlayground(el) {
                 )
               : '';
 
-            const input = field(
-              `${el.id}-style${name}`,
-              label,
-              `<input id="${el.id}-style${name}" data-style="${name}" type="${isColor ? 'color' : 'text'}" ${isColor ? '' : `placeholder="${esc(el.hints?.[name] ?? '')}"`}>`,
-            );
+            const id = `${el.id}-style${name}`;
+
+            // There is no element for colors, or for the slider above.
+            const input = isColor
+              ? field(
+                  id,
+                  label,
+                  `<input id="${id}" data-style="${name}" type="color">`,
+                )
+              : textField(
+                  id,
+                  label,
+                  `data-style="${name}" placeholder="${esc(el.hints?.[name] ?? '')}"`,
+                );
 
             return input + opacity;
           })
@@ -367,10 +398,11 @@ function setUpPlayground(el) {
         const copies = live.querySelectorAll(tag).length;
         const picker =
           copies > 1
-            ? field(
+            ? selectField(
                 `${el.id}-${tag}-pick`,
                 'Item to change',
-                `<select id="${el.id}-${tag}-pick" data-pick="${tag}">${Array.from({ length: copies }, (_, n) => `<option value="${n}">Item ${n + 1}</option>`).join('')}</select>`,
+                Array.from({ length: copies }, (_, n) => [n, `Item ${n + 1}`]),
+                `value="0" data-pick="${tag}"`,
               )
             : '';
         const props = docsFor(tag).props.filter(
@@ -383,7 +415,7 @@ function setUpPlayground(el) {
     (panels
       ? `<zwe-accordion heading-level="2">${panels}</zwe-accordion>`
       : '') +
-    `<button class="plain" type="reset">Reset</button>`;
+    `<button class="zwe-button --secondary" type="reset">Reset</button>`;
 
   /** Fills the color fields that nobody changed with what the element uses now. */
   const showDefaultColors = () => {
@@ -415,18 +447,18 @@ function setUpPlayground(el) {
       el.playgroundCode?.(live) ?? currentMarkup(live);
 
     for (const { id, tag, prop } of fields) {
-      const input = document.getElementById(id);
+      const control = document.getElementById(id);
       const value = target(tag)[prop.name];
 
       if (prop.type === 'boolean') {
-        input.checked = value;
-      } else if (input !== document.activeElement) {
-        input.value = value ?? '';
+        control.isChecked = !!value;
+      } else if (control !== document.activeElement) {
+        control.value = String(value ?? '');
       }
     }
 
     for (const { id, choices, read } of options) {
-      document.getElementById(id)[choices ? 'value' : 'checked'] = read(
+      document.getElementById(id)[choices ? 'value' : 'isChecked'] = read(
         live.firstElementChild,
       );
     }
@@ -451,18 +483,19 @@ function setUpPlayground(el) {
     return `rgb(${red} ${green} ${blue} / ${opacity}%)`;
   };
 
-  form.addEventListener('input', ({ target: input }) => {
-    if (input.dataset.pick) {
-      chosen[input.dataset.pick] = Number(input.value);
+  /** Applies what a person changed in one of the fields to the live copy. */
+  const onControlChange = control => {
+    if (control.dataset.pick) {
+      chosen[control.dataset.pick] = Number(control.value);
     }
 
-    const style = input.dataset.style ?? input.dataset.opacity;
+    const style = control.dataset.style ?? control.dataset.opacity;
 
     if (style) {
       const opacity = form.querySelector(`[data-opacity="${style}"]`);
 
       // A new color would stay invisible on an element that has no background by default.
-      if (input.dataset.style && opacity?.value === '0') {
+      if (control.dataset.style && opacity?.value === '0') {
         opacity.value = 100;
       }
 
@@ -471,32 +504,39 @@ function setUpPlayground(el) {
         .style.setProperty(style, styleValue(style));
     }
 
-    const option = options.find(o => o.id === input.id);
+    const option = options.find(o => o.id === control.id);
 
     if (option) {
       option.write(
         live.firstElementChild,
-        option.choices ? input.value : input.checked,
+        option.choices ? control.value : control.isChecked,
       );
     }
 
-    const match = fields.find(f => f.id === input.id);
+    const match = fields.find(f => f.id === control.id);
 
     if (match) {
       const { tag, prop } = match;
       const node = target(tag);
 
       if (prop.type === 'boolean') {
-        node[prop.name] = input.checked;
+        // Not every element writes this attribute itself, and the code next to it has to show it.
+        node.toggleAttribute(prop.attr, control.isChecked);
+        node[prop.name] = control.isChecked;
       } else {
+        // A number field adds decimals, such as 5.00, which the markup doesn't need.
+        const value =
+          prop.type === 'number' && control.value
+            ? String(Number(control.value))
+            : control.value;
+
         // Only write attributes that differ from the default, so the markup stays short.
-        const isDefault =
-          input.value === (prop.default ?? '').replace(/^'|'$/g, '');
+        const isDefault = value === (prop.default ?? '').replace(/^'|'$/g, '');
 
         if (isDefault) {
           node.removeAttribute(prop.attr);
         } else {
-          node.setAttribute(prop.attr, input.value);
+          node.setAttribute(prop.attr, value);
         }
 
         if (isDefault && prop.default === undefined) {
@@ -504,13 +544,27 @@ function setUpPlayground(el) {
         } else {
           node[prop.name] =
             /\d/.test(prop.type) || prop.type === 'number'
-              ? Number(input.value)
-              : input.value;
+              ? Number(value)
+              : value;
         }
       }
     }
 
     refresh();
+  };
+
+  // Listens on the way down, because these events don't bubble.
+  for (const name of ['zweInput', 'zweChange']) {
+    form.addEventListener(name, event => onControlChange(event.target), {
+      capture: true,
+    });
+  }
+
+  // For the browser's own fields. The ones inside our elements fire this event too, with the element as the target.
+  form.addEventListener('input', event => {
+    if (event.target.localName === 'input') {
+      onControlChange(event.target);
+    }
   });
 
   form.addEventListener('submit', event => event.preventDefault());
@@ -548,7 +602,7 @@ function setUpPlayground(el) {
       delete chosen[tag];
     }
 
-    // The browser empties the fields after this event.
+    // The fields go back to their first values after this event.
     setTimeout(refresh);
   });
 
