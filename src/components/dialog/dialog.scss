@@ -29,6 +29,9 @@ $line: 1px solid var(--zwe-dialog-border-color, tokens.$color-border);
   max-block-size: none;
   margin: 0;
   padding: tokens.space(4);
+  // Not only while it is open, or the box jumps to the corner while it fades out.
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
   border: 0;
   background: var(--zwe-dialog-backdrop-background, rgb(0 0 0 / 0.5));
   color: inherit;
@@ -43,8 +46,6 @@ $line: 1px solid var(--zwe-dialog-border-color, tokens.$color-border);
 
   &[open] {
     display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    place-items: center;
     opacity: 1;
     pointer-events: auto;
     animation: fade-in tokens.$duration ease-out;

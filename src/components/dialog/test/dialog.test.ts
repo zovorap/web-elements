@@ -279,14 +279,14 @@ describe('layout', () => {
     filler.style.height = '5000px';
     root.append(filler);
     scrollTo(0, 200);
-    const before = origin.getBoundingClientRect();
+    const before = origin.getBoundingClientRect().toJSON();
     dialog.isOpen = true;
     await wait();
-    expect(origin.getBoundingClientRect()).toEqual(before);
+    expect(origin.getBoundingClientRect().toJSON()).toEqual(before);
     expect(getComputedStyle(document.documentElement).overflowY).toBe('hidden');
     dialog.isOpen = false;
     await wait();
-    expect(origin.getBoundingClientRect()).toEqual(before);
+    expect(origin.getBoundingClientRect().toJSON()).toEqual(before);
     expect(document.documentElement.getAttribute('style') || '').toBe('');
     await open();
     scrollTo(0, 0);
@@ -338,6 +338,27 @@ describe('dragging', () => {
     await open();
     await wait(250);
     expect([rect().x, rect().y]).toEqual([x, y]);
+  });
+
+  it.each([
+    ['in the middle', 0],
+    ['dragged', 30],
+  ])('fades out where it is: %s', async (_name, distance) => {
+    const { dialog, find, header, rect } = await mountSmall();
+    await drag(header, distance, distance);
+    const before = rect();
+    dialog.style.setProperty('--zwe-duration', '5s');
+    dialog.isOpen = false;
+    await wait();
+    // As if the page got its scrollbar back. The browser of the tests has none that takes room.
+    const { innerWidth, innerHeight } = window;
+    await page.viewport(innerWidth - 20, innerHeight);
+    await wait();
+    const after = rect();
+    await page.viewport(innerWidth, innerHeight);
+    expect(find('dialog').matches('[open]')).toBe(false);
+    expect(getComputedStyle(find('dialog')).display).toBe('grid');
+    expect(after.toJSON()).toEqual(before.toJSON());
   });
 
   it('never leaves the screen, also when it grows', async () => {
