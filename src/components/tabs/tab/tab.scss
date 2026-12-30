@@ -1,0 +1,30 @@
+/**
+ * @prop --zwe-tab-padding-block: Space above and below the content.
+ * @prop --zwe-tab-padding-inline: Space at the start and end of the content.
+ * @prop --zwe-tab-focus-color: Color of the keyboard focus ring around the content.
+ */
+
+@use "@theme/tokens";
+
+:host {
+  display: block;
+  font-family: tokens.$font-family;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.panel {
+  padding: var(--zwe-tab-padding-block, tokens.space(4))
+    var(--zwe-tab-padding-inline, 0);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--zwe-tab-focus-color, tokens.$color-accent);
+    outline-offset: 2px;
+  }
+}

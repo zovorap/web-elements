@@ -1,0 +1,162 @@
+/**
+ * @prop --zwe-tabs-active-color: Color of the open tab. Its line and its light background follow it.
+ * @prop --zwe-tabs-active-background: Background of the open tab.
+ * @prop --zwe-tabs-active-border-color: Color of the line below the open tab.
+ * @prop --zwe-tabs-border-color: Color of the line below the bar.
+ * @prop --zwe-tabs-hover-background: Background of a tab while hovered.
+ * @prop --zwe-tabs-focus-color: Color of the keyboard focus ring.
+ * @prop --zwe-tabs-padding-block: Space above and below the label of a tab.
+ * @prop --zwe-tabs-padding-inline: Space at the start and end of a tab.
+ */
+
+@use "@components/_internal/dropdown/dropdown";
+@use "@components/_internal/field/field";
+@use "@styles/choice/choice";
+@use "@theme/tokens";
+
+// Every tab has room for the line, so that nothing moves when another one opens.
+$line: 3px;
+// Above the label, against the line below it.
+$balance: 1px;
+
+@include dropdown.menu(tabs);
+
+:host {
+  display: block;
+  font-family: tokens.$font-family;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.bar {
+  display: flex;
+  align-items: end;
+  gap: tokens.space(4);
+  border-block-end: 1px solid var(--zwe-tabs-border-color, tokens.$color-border);
+}
+
+// Its width never depends on which tabs are in it. Otherwise the tabs could switch between two states forever.
+.tabs {
+  position: relative;
+  flex: 1 0 0;
+  min-inline-size: min(10rem, 75%);
+  display: flex;
+  // The line of the open tab covers the one of the bar.
+  margin-block-end: -1px;
+  // The tabs that don't fit are still there to be measured, so they must not make the page wider.
+  overflow: clip;
+}
+
+.tablist {
+  display: flex;
+  min-inline-size: 0;
+  overflow: clip;
+}
+
+.tab,
+.more {
+  all: unset;
+  box-sizing: border-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: tokens.space(2);
+  inline-size: max-content;
+  padding: calc(var(--zwe-tabs-padding-block, #{tokens.space(3)}) + #{$balance})
+    var(--zwe-tabs-padding-inline, tokens.space(4)) var(--zwe-tabs-padding-block, tokens.space(3));
+  border-block-end: $line solid transparent;
+  color: field.$color-quiet;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--zwe-tabs-hover-background, tokens.$color-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--zwe-tabs-focus-color, tokens.$color-accent);
+    outline-offset: -2px;
+  }
+
+  // Invisible and out of the way, but as wide as always.
+  &.--hidden {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    visibility: hidden;
+  }
+}
+
+.bar.--small :is(.tab, .more) {
+  gap: tokens.space(1.5);
+  padding: calc(var(--zwe-tabs-padding-block, #{tokens.space(1.5)}) + #{$balance})
+    var(--zwe-tabs-padding-inline, tokens.space(2.5)) var(--zwe-tabs-padding-block, tokens.space(1.5));
+  font-size: 0.875em;
+}
+
+.badge {
+  flex: none;
+  padding-inline: tokens.space(1.5);
+  border-radius: 1em;
+  background-color: dropdown.tint(currentColor, 10%);
+  font-size: 0.8125em;
+}
+
+.tab {
+  &.--active {
+    border-block-end-color: var(--zwe-tabs-active-border-color, #{choice.active-color(tabs)});
+    background-color: var(--zwe-tabs-active-background, #{dropdown.tint(choice.active-color(tabs), 12%)});
+    // Mixed with the text color, because the accent alone is hard to read on a tint of itself.
+    color: var(--zwe-tabs-active-color, color-mix(in srgb, var(--zwe-color-accent, CanvasText) 55%, currentColor));
+  }
+
+  &:disabled {
+    background: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.--cut-off {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+
+    // Leaves what room there is to the label.
+    .badge {
+      display: none;
+    }
+  }
+}
+
+// Digits of the same width, so that the number doesn't move what is next to it.
+.more-label {
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  justify-content: end;
+  gap: tokens.space(2);
+  min-inline-size: 0;
+  padding-block: tokens.space(1);
+  overflow-wrap: anywhere;
+
+  &.--empty {
+    display: none;
+  }
+}
+
+::slotted([slot="end"]) {
+  max-inline-size: 100%;
+}

@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot > closed 1`] = `
+<zwe-tab label="Two" class="hydrated">
+  <mock:shadow-root>
+    <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="Two" hidden>
+      <slot></slot>
+    </div>
+  </mock:shadow-root>
+  Other
+</zwe-tab>
+`;
+
+exports[`markup > matches the snapshot > open 1`] = `
+<zwe-tab label="One" class="hydrated">
+  <mock:shadow-root>
+    <div part="panel" class="panel" role="tabpanel" tabindex="0" aria-label="One">
+      <slot></slot>
+    </div>
+  </mock:shadow-root>
+  Text
+</zwe-tab>
+`;

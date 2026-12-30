@@ -29,6 +29,7 @@
     "select",
     "multiselect",
     "dropdown",
+    "tabs",
     "spinner",
     "icons",
     "accessible",

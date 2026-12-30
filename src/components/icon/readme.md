@@ -27,6 +27,7 @@ and the line thickness with `stroke-width`.
  - [zwe-checkbox](../checkbox)
  - [zwe-input](../input)
  - [zwe-message](../message)
+ - [zwe-tabs](../tabs)
  - [zwe-toast](../toast)
 
 ### Graph
@@ -37,6 +38,7 @@ graph TD;
   zwe-checkbox --> zwe-icon
   zwe-input --> zwe-icon
   zwe-message --> zwe-icon
+  zwe-tabs --> zwe-icon
   zwe-toast --> zwe-icon
   style zwe-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```

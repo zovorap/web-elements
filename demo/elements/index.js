@@ -9,6 +9,7 @@ import message from './message.js';
 import multiselect from './multiselect.js';
 import radioGroup from './radio-group.js';
 import select from './select.js';
+import tabs from './tabs.js';
 import textarea from './textarea.js';
 import toast from './toast.js';
 import toggle from './toggle.js';
@@ -28,6 +29,7 @@ export default [
   multiselect,
   radioGroup,
   select,
+  tabs,
   textarea,
   toast,
   toggle,
