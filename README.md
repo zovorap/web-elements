@@ -524,7 +524,7 @@ To add an element, create it in `src/components`, with its child components nest
 
 ## Release
 
-Push your changes to `main`, then open [Release](https://github.com/zovorap/web-elements/actions/workflows/release.yml) on GitHub and choose "Run workflow":
+Merge your changes into `main`, then open [Release](https://github.com/zovorap/web-elements/actions/workflows/release.yml) on GitHub and choose "Run workflow":
 
 | Type   | npm tag  | Example with the step `patch`    |
 | ------ | -------- | -------------------------------- |
@@ -533,4 +533,4 @@ Push your changes to `main`, then open [Release](https://github.com/zovorap/web-
 
 Keep the step on `patch` to continue or finish the current beta. Choose `minor` or `major` to start a bigger version, such as `0.2.0-beta.0`.
 
-The workflow lints, builds and tests the package, publishes it, and updates the demo page. If a check fails, nothing is published. It saves the new version to `main` as a commit with a tag, so run `git pull` afterwards.
+The workflow lints, builds and tests the package, publishes it, and updates the demo page. If a check fails, nothing is published. It saves the new version to `main` as a commit with a tag, so run `git pull` afterwards. For that it needs a deploy key with write access, stored as the repository secret `RELEASE_DEPLOY_KEY`, and "Deploy keys" on the bypass list of the ruleset for `main`.
