@@ -73,7 +73,7 @@ export default {
       html: `
 <style>
   .plum {
-    --zwe-toggle-color: #7a2f6b;
+    --zwe-toggle-active-color: #7a2f6b;
     --zwe-toggle-mark-color: #ffd84d;
     --zwe-toggle-size: 1.75rem;
   }
@@ -91,6 +91,7 @@ export default {
     'The switch is a real checkbox of the browser with the role `switch`, so screen readers can announce it as on or off. The label can be clicked too.',
     'To change the place in the tab order, use the standard `tabindex` attribute. With `-1`, the Tab key skips it.',
     'To leave out a visible label, for example in a table, set `label` anyway and hide it with `zwe-toggle::part(label) { display: none; }`. Screen readers still announce it.',
+    'A missing required choice shows an error below it, when people leave it or send the form. The [input](#input) page shows how to change the text.',
     'The position of the thumb shows the state too, not only the color.',
   ],
 };

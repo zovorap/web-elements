@@ -1,0 +1,245 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: currency 1`] = `
+<zwe-input type="number" currency="EUR" value="5" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <span id="currency" part="currency" class="currency">
+          €
+        </span>
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-describedby="currency errors" type="text" inputmode="decimal">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: disabled and required 1`] = `
+<zwe-input is-disabled is-required label="Name" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --disabled">
+        <slot>
+          Name
+        </slot>
+        <span class="required" aria-hidden="true">
+          *
+        </span>
+      </label>
+      <div part="box" class="box --disabled">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" disabled required aria-label="Name" aria-describedby="errors" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: icon and clear button 1`] = `
+<zwe-input type="search" icon="search" value="a" has-clear-button class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-describedby="errors" type="search">
+        </form>
+        <button part="clear" class="clear" type="button" tabindex="-1">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Clear">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: icon at the end 1`] = `
+<zwe-input icon="mail" icon-position="end" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-describedby="errors" type="text">
+        </form>
+        <zwe-icon part="icon" class="icon hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: no label 1`] = `
+<zwe-input placeholder="Name" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-describedby="errors" type="text" placeholder="Name">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: plain 1`] = `
+<zwe-input label="Name" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label">
+        <slot>
+          Name
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-label="Name" aria-describedby="errors" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: read-only 1`] = `
+<zwe-input is-readonly value="a" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box --readonly">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" readonly aria-describedby="errors" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: rich label 1`] = `
+<zwe-input type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-describedby="errors" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  Name
+  <small>
+    first
+  </small>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: too long, with a counter 1`] = `
+<zwe-input value="abcd" max-length="3" has-counter type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box --error">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-invalid="true" aria-describedby="errors counter" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+        <div id="counter" part="counter" class="counter --error">
+          4 / 3
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`markup > matches the snapshot: with an error 1`] = `
+<zwe-input errors="Already taken" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box --error">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-invalid="true" aria-describedby="errors" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite">
+          <div>
+            Already taken
+          </div>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;

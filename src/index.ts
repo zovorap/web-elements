@@ -10,8 +10,15 @@ export type {
 } from './models/busy-indicator.model';
 export type { CheckboxGroupChangeDetail } from './models/checkbox-group.model';
 export type { CheckboxChangeDetail } from './models/checkbox.model';
+export type { FieldVariant } from './models/field.model';
 export type { IconName } from './models/icon.model';
+export type {
+  InputChangeDetail,
+  InputIconPosition,
+  InputType,
+} from './models/input.model';
 export type { RadioGroupChangeDetail } from './models/radio-group.model';
+export type { TextareaChangeDetail } from './models/textarea.model';
 export type {
   ToastAction,
   ToastCloseDetail,
@@ -25,7 +32,15 @@ export type {
   ToggleLabelPosition,
 } from './models/toggle.model';
 export type { ChoiceVariant } from './models/button-group.model';
-export type { Orientation } from './models/form.model';
+export type {
+  FormError,
+  FormErrorMessages,
+  FormErrorType,
+  FormSettings,
+  Orientation,
+} from './models/form.model';
 export type { MessageType } from './models/message.model';
+export type { FormService } from './services/form.service';
+export { formService } from './services/form.service';
 export type { ToastService } from './services/toast.service';
 export { toastService } from './services/toast.service';

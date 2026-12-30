@@ -1,0 +1,44 @@
+/**
+ * @prop --zwe-input-border-color: Color of the border.
+ * @prop --zwe-input-active-border-color: Color of the border while the field is hovered or has the focus.
+ * @prop --zwe-input-background: Background of the field.
+ */
+
+@use "@styles/field/field";
+@use "@theme/tokens";
+
+@include field.field(input);
+
+.form {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.icon,
+.currency {
+  flex: none;
+  color: field.$color-quiet;
+}
+
+.clear {
+  flex: none;
+  display: grid;
+  margin-inline-end: tokens.space(-1);
+  padding: tokens.space(1);
+  border: 0;
+  border-radius: tokens.$radius;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background-color: tokens.$color-hover;
+  }
+}
+
+// There is `has-clear-button` for this.
+.control::-webkit-search-cancel-button {
+  display: none;
+}

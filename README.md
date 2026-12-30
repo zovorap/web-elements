@@ -15,7 +15,9 @@ Try them on the [demo page](https://webelements.web.app).
 | Checkbox group | `zwe-checkbox-group`                  |
 | Icon           | `zwe-icon`                            |
 | Radio group    | `zwe-radio-group`, `zwe-radio-button` |
+| Input          | `zwe-input`                           |
 | Message        | `zwe-message`                         |
+| Textarea       | `zwe-textarea`                        |
 | Toast          | `zwe-toast`                           |
 | Toggle         | `zwe-toggle`                          |
 
@@ -77,7 +79,7 @@ To change a color in every theme, use the selector `[data-zwe-theme]`.
 | `--zwe-color-border`     | Lines and outlines                                                       |
 | `--zwe-color-hover`      | Background of hovered headings and text buttons, and of tertiary buttons |
 | `--zwe-color-accent`     | Icons, buttons and the keyboard focus ring                               |
-| `--zwe-color-danger`     | Buttons for actions that delete or can't be undone                       |
+| `--zwe-color-danger`     | Errors in forms, and buttons for actions that delete or can't be undone  |
 | `--zwe-color-shadow`     | Shadows, `rgb(0 0 0 / 0.3)` by default. The same in light and dark       |
 | `--zwe-font-family`      | Font of the elements, and of the page with `app.css`                     |
 | `--zwe-space`            | Unit that all spacing is a multiple of, `0.25rem` by default             |
@@ -229,6 +231,83 @@ To change the tab order, use the standard `tabindex` attribute, as on the browse
 <zwe-radio-group tabindex="1" label="First">…</zwe-radio-group>
 ```
 
+## Inputs and textareas
+
+```html
+<form>
+  <zwe-input name="name" label="Name" autocomplete="name" is-required></zwe-input>
+  <zwe-input name="email" type="email" label="Email" icon="mail" has-clear-button></zwe-input>
+  <zwe-input name="price" type="number" label="Price" currency="EUR" min="0"></zwe-input>
+  <zwe-input name="date" label="Date" mask="99/99/9999" mask-placeholder="dd/mm/yyyy"></zwe-input>
+  <zwe-textarea name="message" label="Message" max-length="500" has-counter is-auto-sized></zwe-textarea>
+</form>
+```
+
+They work in a plain `<form>` too, and Enter in an input sends it. The `value` is always a string:
+
+```js
+const input = document.querySelector('zwe-input');
+
+input.addEventListener('zweInput', event => search(event.detail.value));
+input.addEventListener('zweChange', event => save(event.detail.value));
+```
+
+`zweInput` fires after every change. `zweChange` fires when people leave the field or press Enter. For the focus, use the browser's own `focus` and `blur` events and the `autofocus` attribute.
+
+**Numbers:** with `type="number"`, people can only type a number. When they leave the field, the number goes to the nearest one between `min` and `max`, and is rounded to `fraction-digits`, 2 by default. The value always has a dot before its decimals. For negative numbers, set a `min` below 0, because phones then show keys with a minus.
+
+**Masks:** `mask` is a pattern for the text:
+
+| Character | What people can type                                         |
+| --------- | ------------------------------------------------------------ |
+| `9`       | A digit                                                      |
+| `a`       | A letter. `mask-letters` changes which ones, such as `[A-F]` |
+| `*`       | A letter or a digit                                          |
+| `?`       | Nothing itself, but everything after it is optional          |
+| `\`       | Nothing itself, but it makes the next character a fixed one  |
+| Others    | Nothing. They are in the text already, and in the value      |
+
+An incomplete text is removed when people leave the field. `zweComplete` fires as soon as everything required is typed. `mask-placeholder` is shown for what is still missing: one character, or one for each position. If it fits the mask, it fills in the rest: with `0` in `99:99`, typing 12 becomes `12:00`.
+
+**Look:** fields have a border on all sides. With `variant="underlined"`, they only have a line below. To choose the look for your whole app, set it once:
+
+```js
+import { formService } from '@zovorap/web-elements';
+
+formService.configure({ fieldVariant: 'underlined' });
+```
+
+The `variant` of a single field wins over that, so `variant="outlined"` brings back its full border.
+
+`formService` works with elements that you import from npm. With the script tag, set `variant` on each field.
+
+## Errors in forms
+
+All form elements show their errors below them, in the same way in every browser. An error shows up when people leave the element or try to send the form, and goes away when the value is right. After a failed submit, the focus goes to the first one.
+
+The texts are in English. Change them for all elements when your app starts:
+
+```js
+import { formService } from '@zovorap/web-elements';
+
+formService.configure({
+  errorMessages: {
+    required: 'Vul dit veld in.',
+    max: 'Vul {max} of minder in.',
+  },
+});
+```
+
+The names are `required`, `email`, `url`, `min`, `max` and `maxLength`. For one element, set its `errorMessages` property to the same kind of object.
+
+To show your own errors, such as the answer of a server, set `errors`: a text, or a list with a `type` and a `message` for each. A text for that type in `errorMessages` wins over the `message`. They stay until you remove them, and don't stop the form from being sent.
+
+```js
+input.errors = [{ type: 'taken', message: 'This name is already taken.' }];
+```
+
+`form.checkValidity()` shows nothing, so you can use it at any time. If code sends the form with `requestSubmit()` or calls `reportValidity()` without a click on a button, the browser shows the same text in its own popup.
+
 ## Toast and message
 
 Call `toastService.show` from anywhere to show a short message in a corner of the screen. It needs no tag in the page:
@@ -354,7 +433,7 @@ Needs Node.js 22.12 or later.
 | `npm run build`      | Builds the package                                                                                        |
 | `npm run demo:build` | Builds the demo page into `demo-dist`                                                                     |
 
-Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. What is used outside one component, such as the types that the package exports, is in `src/constants` and `src/models`. Services are classes. Each file exports one ready instance, such as `toastService`, and its class only as a type, so that there is never a second one. What doesn't belong directly to a component goes in a related service. One that apps use is in `src/services`, and one that only the component uses is next to it, such as `toast-layout.service.ts`. Code outside `src/components` doesn't import from it, except for tests, which have to load the element.
+Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. What is used outside one component, such as the types that the package exports, is in `src/constants` and `src/models`. Services are classes. Each file exports one ready instance, such as `toastService`, and its class only as a type, so that there is never a second one. What doesn't belong directly to a component goes in a related service. One that apps or several components use is in `src/services`, and one that only one component uses is next to it, such as `toast-layout.service.ts`. Code outside `src/components` doesn't import from it, except for tests, which have to load the element.
 
 Names of boolean properties, constants and members start with `is`, `has`, `should` or a similar word, such as `isOpen`. The attribute follows the property: `is-open`.
 
@@ -377,7 +456,13 @@ Each component keeps its tests and snapshots in its own `test` folder. Tests imp
 
 Shared theme variables live in `src/assets/styles/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/assets/styles/theme/theme.scss`.
 
-Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So does `message/message.scss`, for toasts and messages.
+Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So do `field/field.scss` for inputs and textareas, `form-errors/form-errors.scss` for the errors of all form elements, and `message/message.scss` for toasts and messages.
+
+Fields read their default look from `formService`, with `variant` on top. A new kind of field, such as a select, can use the same mixin, `field/field.scss`, and the same `FieldVariant`.
+
+Inputs and textareas share `TextField` in `src/utils/text-field.tsx`. It is a function and not an element, so that apps can't use it.
+
+Every form element shows its errors with `FormErrors` and `setProblem` from `src/utils/form-errors.tsx`. `src/services/validation.service.ts` knows when people send a form. It is only for the elements, so the package doesn't export it.
 
 Form elements have no property of their own for the tab order. With `delegatesFocus`, the standard `tabindex` attribute on the tag works. Add a test for it to every new one.
 

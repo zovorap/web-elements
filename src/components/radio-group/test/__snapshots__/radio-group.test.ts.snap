@@ -3,13 +3,14 @@
 exports[`markup > matches the snapshot: buttons 1`] = `
 <zwe-radio-group label="Size" name="size" variant="buttons" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
       <span id="label" part="label" class="label">
         Size
       </span>
       <div part="options" class="options --row --buttons">
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
@@ -65,13 +66,14 @@ exports[`markup > matches the snapshot: buttons 1`] = `
 exports[`markup > matches the snapshot: default 1`] = `
 <zwe-radio-group label="Size" name="size" variant="default" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
       <span id="label" part="label" class="label">
         Size
       </span>
       <div part="options" class="options --column">
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
@@ -127,13 +129,14 @@ exports[`markup > matches the snapshot: default 1`] = `
 exports[`markup > matches the snapshot: disabled 1`] = `
 <zwe-radio-group label="Size" name="size" is-disabled variant="default" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-disabled="true">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-disabled="true" aria-describedby="errors">
       <span id="label" part="label" class="label --disabled">
         Size
       </span>
       <div part="options" class="options --column">
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
@@ -189,13 +192,14 @@ exports[`markup > matches the snapshot: disabled 1`] = `
 exports[`markup > matches the snapshot: merged buttons 1`] = `
 <zwe-radio-group label="Size" name="size" variant="merged-buttons" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
       <span id="label" part="label" class="label">
         Size
       </span>
       <div part="options" class="options --row --buttons --merged" style>
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
@@ -251,13 +255,14 @@ exports[`markup > matches the snapshot: merged buttons 1`] = `
 exports[`markup > matches the snapshot: row, required, with a value 1`] = `
 <zwe-radio-group label="Size" name="size" orientation="row" is-required value="s" variant="default" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-required="true">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-required="true" aria-describedby="errors">
       <span id="label" part="label" class="label">
         Size
       </span>
       <div part="options" class="options --row">
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" is-checked class="hydrated">
@@ -313,13 +318,14 @@ exports[`markup > matches the snapshot: row, required, with a value 1`] = `
 exports[`markup > matches the snapshot: small buttons 1`] = `
 <zwe-radio-group label="Size" name="size" variant="small-buttons" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
       <span id="label" part="label" class="label">
         Size
       </span>
       <div part="options" class="options --row --buttons">
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" class="hydrated">
@@ -375,13 +381,14 @@ exports[`markup > matches the snapshot: small buttons 1`] = `
 exports[`markup > matches the snapshot: small merged buttons 1`] = `
 <zwe-radio-group label="Size" name="size" variant="small-merged-buttons" class="hydrated">
   <mock:shadow-root shadowrootdelegatesfocus>
-    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label">
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
       <span id="label" part="label" class="label">
         Size
       </span>
       <div part="options" class="options --row --buttons --merged" style>
         <slot></slot>
       </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
     </div>
   </mock:shadow-root>
   <zwe-radio-button id="s" value="s" label="Small" class="hydrated">

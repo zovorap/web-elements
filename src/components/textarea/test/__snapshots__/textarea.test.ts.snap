@@ -1,0 +1,98 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: auto-sized 1`] = `
+<zwe-textarea value="a" is-auto-sized class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box">
+        <div class="sizer --auto">
+          <textarea id="control" part="control" class="control" aria-describedby="errors" rows="1"></textarea>
+          <div class="copy" aria-hidden="true">
+            a​
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-textarea>
+`;
+
+exports[`markup > matches the snapshot: counter and error 1`] = `
+<zwe-textarea value="abc" max-length="2" has-counter errors="No" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --empty">
+        <slot></slot>
+      </label>
+      <div part="box" class="box --error">
+        <div class="sizer">
+          <textarea id="control" part="control" class="control" aria-invalid="true" aria-describedby="errors counter" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite">
+          <div>
+            No
+          </div>
+        </div>
+        <div id="counter" part="counter" class="counter --error">
+          3 / 2
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-textarea>
+`;
+
+exports[`markup > matches the snapshot: disabled and required 1`] = `
+<zwe-textarea label="Text" is-disabled is-required class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label --disabled">
+        <slot>
+          Text
+        </slot>
+        <span class="required" aria-hidden="true">
+          *
+        </span>
+      </label>
+      <div part="box" class="box --disabled">
+        <div class="sizer">
+          <textarea id="control" part="control" class="control" disabled required aria-label="Text" aria-describedby="errors" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-textarea>
+`;
+
+exports[`markup > matches the snapshot: plain 1`] = `
+<zwe-textarea label="Text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <label part="label" for="control" class="label">
+        <slot>
+          Text
+        </slot>
+      </label>
+      <div part="box" class="box">
+        <div class="sizer">
+          <textarea id="control" part="control" class="control" aria-label="Text" aria-describedby="errors" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-textarea>
+`;

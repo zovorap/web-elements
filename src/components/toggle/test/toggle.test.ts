@@ -167,7 +167,7 @@ describe('style', () => {
       '<div style="--zwe-color-accent: rgb(1, 2, 3); --zwe-duration: 0s"><zwe-toggle is-checked></zwe-toggle></div>',
     );
     expect(getComputedStyle(input).backgroundColor).toBe('rgb(1, 2, 3)');
-    toggle.style.setProperty('--zwe-toggle-color', 'rgb(4, 5, 6)');
+    toggle.style.setProperty('--zwe-toggle-active-color', 'rgb(4, 5, 6)');
     toggle.style.setProperty('--zwe-toggle-size', '30px');
     expect(getComputedStyle(input).backgroundColor).toBe('rgb(4, 5, 6)');
     expect(input.offsetHeight).toBe(30);

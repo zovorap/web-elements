@@ -64,7 +64,7 @@ export default {
       html: `
 <style>
   .plum {
-    --zwe-checkbox-color: #7a2f6b;
+    --zwe-checkbox-active-color: #7a2f6b;
     --zwe-checkbox-mark-color: #ffd84d;
     --zwe-checkbox-size: 1.75rem;
   }
@@ -83,6 +83,6 @@ export default {
     'To change the place in the tab order, use the standard `tabindex` attribute. With `-1`, the Tab key skips it.',
     'To leave out a visible label, for example in a table, set `label` anyway and hide it with `zwe-checkbox::part(label) { display: none; }`. Screen readers still announce it.',
     'Screen readers announce "partially checked" for the square.',
-    'A missing required choice shows the message of the browser, in its language.',
+    'A missing required choice shows an error below it, when people leave it or send the form. The [input](#input) page shows how to change the text.',
   ],
 };

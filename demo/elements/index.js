@@ -4,8 +4,10 @@ import button from './button.js';
 import checkbox from './checkbox.js';
 import checkboxGroup from './checkbox-group.js';
 import icon from './icon.js';
+import input from './input.js';
 import message from './message.js';
 import radioGroup from './radio-group.js';
+import textarea from './textarea.js';
 import toast from './toast.js';
 import toggle from './toggle.js';
 
@@ -19,8 +21,10 @@ export default [
   checkbox,
   checkboxGroup,
   icon,
+  input,
   message,
   radioGroup,
+  textarea,
   toast,
   toggle,
 ];

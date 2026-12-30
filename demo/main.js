@@ -459,6 +459,13 @@ function setUpPlayground(el) {
     const style = input.dataset.style ?? input.dataset.opacity;
 
     if (style) {
+      const opacity = form.querySelector(`[data-opacity="${style}"]`);
+
+      // A new color would stay invisible on an element that has no background by default.
+      if (input.dataset.style && opacity?.value === '0') {
+        opacity.value = 100;
+      }
+
       live
         .querySelector(el.tags[0])
         .style.setProperty(style, styleValue(style));

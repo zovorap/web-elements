@@ -5,13 +5,21 @@ import {
   Event,
   type EventEmitter,
   Host,
+  Listen,
   Prop,
   State,
   Watch,
   h,
 } from '@stencil/core';
 import type { ButtonShape } from '@models/button-group.model';
+import type {
+  FormError,
+  FormErrorMessages,
+  FormErrorType,
+} from '@models/form.model';
+import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
+import { FormErrors, hasErrors, onInvalid, onLeave } from '@utils/form-errors';
 import type { CheckboxChangeDetail } from '@models/checkbox.model';
 
 const GROUP_TAG = 'zwe-checkbox-group';
@@ -24,6 +32,7 @@ const GROUP_TAG = 'zwe-checkbox-group';
  * @part box - The box, or the whole surface of a button.
  * @part mark - The check mark in the box, or the square of `is-indeterminate`.
  * @part label - The label next to the box.
+ * @part errors - The errors below it.
  */
 @Component({
   tag: 'zwe-checkbox',
@@ -60,6 +69,12 @@ export class ZweCheckbox {
   /** Whether the form can only be sent when the box is checked. */
   @Prop({ reflect: true }) isRequired = false;
 
+  /** Errors to show below the checkbox, for example from a server: a text, or a list from code. */
+  @Prop() errors?: string | FormError[];
+
+  /** Your own texts for errors, by type, such as `required`. */
+  @Prop() errorMessages?: FormErrorMessages;
+
   /** @internal Set by the group. */
   @Prop() isGroupDisabled = false;
 
@@ -74,9 +89,15 @@ export class ZweCheckbox {
   /** Whether a `<fieldset disabled>` around it turns it off. */
   @State() isFieldsetDisabled = false;
 
+  /** Whether people see what is wrong. That is after they left the checkbox or tried to send the form. */
+  @State() isErrorVisible = false;
+
   /** Fires after a person checks or unchecks the box, not after a change from code. It doesn't bubble. */
   @Event({ bubbles: false, cancelable: false, composed: false })
   zweChange!: EventEmitter<CheckboxChangeDetail>;
+
+  /** What is wrong, also while people don't see it yet. */
+  problem?: FormErrorType;
 
   private input?: HTMLInputElement;
   private wasChecked = false;
@@ -87,6 +108,7 @@ export class ZweCheckbox {
   }
 
   componentWillLoad() {
+    validationService.listen();
     this.wasChecked = this.isChecked;
   }
 
@@ -108,6 +130,7 @@ export class ZweCheckbox {
 
   formResetCallback() {
     this.isChecked = this.wasChecked;
+    this.isErrorVisible = false;
     this.isIndeterminate = false;
   }
 
@@ -122,12 +145,22 @@ export class ZweCheckbox {
   @Watch('isGroupDisabled')
   @Watch('isFieldsetDisabled')
   updateForm() {
-    updateCheckedForm(this.internals, this.input, {
+    updateCheckedForm(this, this.input, {
       value: this.value,
       isChecked: this.isChecked,
       isRequired: this.isRequired,
       isOff: this.isOff(),
     });
+  }
+
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    onInvalid(this, event);
+  }
+
+  @Listen('focusout')
+  onLeave(event: FocusEvent) {
+    onLeave(this, event);
   }
 
   render() {
@@ -139,6 +172,7 @@ export class ZweCheckbox {
           class={{
             choice: true,
             '--disabled': isOff,
+            '--error': !this.isInGroup && hasErrors(this),
             '--button': !!this.buttonShape,
             [`--${this.buttonShape}`]: !!this.buttonShape,
             '--small': !!this.buttonShape && this.isSmallButton,
@@ -156,6 +190,10 @@ export class ZweCheckbox {
               aria-label={this.label || undefined}
               disabled={isOff}
               required={this.isRequired}
+              aria-invalid={
+                !this.isInGroup && hasErrors(this) ? 'true' : undefined
+              }
+              aria-describedby={this.isInGroup ? undefined : 'errors'}
               onChange={() => this.onChange()}
             />
 
@@ -170,6 +208,9 @@ export class ZweCheckbox {
             <slot>{this.label}</slot>
           </span>
         </label>
+
+        {/* The group shows one error for all its options. */}
+        {!this.isInGroup && <FormErrors field={this}></FormErrors>}
       </Host>
     );
   }

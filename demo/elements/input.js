@@ -1,0 +1,141 @@
+import '@zovorap/web-elements/components/zwe-input.js';
+
+export default {
+  id: 'input',
+  title: 'Input',
+  summary:
+    'A field for one line of text, a number, or a text with a fixed pattern, such as a date. For longer texts, use a [textarea](#textarea).',
+  tags: ['zwe-input'],
+  eventsHint: 'Type something to see the events.',
+
+  playground: `
+<zwe-input label="Name" name="name" placeholder="First and last name" icon="user" has-clear-button></zwe-input>`,
+
+  examples: [
+    {
+      title: 'Types',
+      text: 'The `type` gives phones the right keyboard, and an `email` and a `url` are checked.',
+      html: `
+<zwe-input type="email" label="Email" autocomplete="email" icon="mail"></zwe-input>
+<zwe-input type="password" label="Password" autocomplete="current-password" icon="lock"></zwe-input>
+<zwe-input type="search" label="Search" icon="search" icon-position="end"></zwe-input>`,
+    },
+    {
+      title: 'Number',
+      text: 'With `type="number"`, people can only type a number. When they leave the field, it goes to the nearest one between `min` and `max`, and gets its decimals. For negative numbers, set a `min` below 0, because phones then show keys with a minus.',
+      html: `
+<zwe-input type="number" label="Guests" min="1" max="12" fraction-digits="0" value="2"></zwe-input>
+<zwe-input type="number" label="Price" currency="EUR" min="0" value="12.5"></zwe-input>`,
+    },
+    {
+      title: 'Mask',
+      text: 'In a `mask`, `9` is a digit, `a` a letter and `*` either of them. Everything after `?` is optional. An incomplete text is removed when people leave the field, and `zweComplete` fires as soon as it is complete.',
+      html: `
+<zwe-input label="Date" mask="99/99/9999" mask-placeholder="dd/mm/yyyy" placeholder="dd/mm/yyyy" icon="calendar" icon-position="end"></zwe-input>
+<zwe-input label="Phone" mask="(999) 999-9999? x99999"></zwe-input>
+<zwe-input label="Duration" mask="99:99:99" mask-placeholder="0" placeholder="hh:mm:ss"></zwe-input>`,
+    },
+    {
+      title: 'Only a line below',
+      text: 'With `variant="underlined"`, the field has only a bottom border. To give all fields of your app this look, set it once with `formService`. The `variant` of a single field wins over that, so `variant="outlined"` brings back the full border.',
+      html: `
+<zwe-input variant="underlined" label="City" placeholder="Where do you live?"></zwe-input>
+<zwe-input variant="underlined" type="search" label="Search" icon="search" has-clear-button value="Shoes"></zwe-input>`,
+      code: `
+<zwe-input variant="underlined" label="City" placeholder="Where do you live?"></zwe-input>
+<zwe-input variant="underlined" type="search" label="Search" icon="search" has-clear-button value="Shoes"></zwe-input>
+
+<script type="module">
+  import { formService } from '@zovorap/web-elements';
+
+  // For all fields.
+  formService.configure({ fieldVariant: 'underlined' });
+</script>`,
+    },
+    {
+      title: 'Counter',
+      text: "With `has-counter`, people see how much they typed. They can go over `max-length`, for example to shorten a text that they pasted, but then the form can't be sent.",
+      html: `
+<zwe-input label="Title" max-length="20" has-counter value="A title that is too long"></zwe-input>`,
+    },
+    {
+      title: 'In a form',
+      text: 'An error shows up when people leave the field or send the form, and goes away when the text is right. Enter sends the form.',
+      html: `
+<form class="card" onsubmit="event.preventDefault(); this.querySelector('output').value = new URLSearchParams(new FormData(this))">
+  <zwe-input name="name" label="Name" is-required></zwe-input>
+  <zwe-input name="email" type="email" label="Email" is-required></zwe-input>
+  <div class="row">
+    <button class="zwe-button --primary" type="submit">Send</button>
+    <button class="zwe-button --text" type="reset">Reset</button>
+    <output></output>
+  </div>
+</form>`,
+      code: `
+<form>
+  <zwe-input name="name" label="Name" is-required></zwe-input>
+  <zwe-input name="email" type="email" label="Email" is-required></zwe-input>
+  <button class="zwe-button --primary" type="submit">Send</button>
+</form>`,
+    },
+    {
+      title: 'Your own errors',
+      text: 'Show what a server answered with `errors`. It stays until you remove it. From code, it can also be a list.',
+      html: `
+<zwe-input label="User name" value="anna" errors="This name is already taken."></zwe-input>`,
+    },
+    {
+      title: 'Error texts',
+      text: 'Change the texts of one element with `errorMessages`, or of all form elements with `formService`, for example to translate them.',
+      code: `
+import { formService } from '@zovorap/web-elements';
+
+formService.configure({
+  errorMessages: {
+    required: 'Vul dit veld in.',
+    max: 'Vul {max} of minder in.',
+  },
+});
+
+const input = document.querySelector('zwe-input');
+input.errorMessages = { required: 'We need your name.' };`,
+      html: '',
+    },
+    {
+      title: 'Disabled and read-only',
+      text: "People can't change either of them. They can still select a read-only text, and only that one is sent with the form.",
+      html: `
+<zwe-input label="Disabled" value="Not sent" is-disabled></zwe-input>
+<zwe-input label="Read-only" value="Sent" is-readonly></zwe-input>`,
+    },
+    {
+      title: 'Your own style',
+      text: 'Colors are CSS custom properties, and they win over the [theme](#theming). For anything else, style the parts with `::part()`.',
+      html: `
+<style>
+  .voucher {
+    --zwe-input-active-border-color: #7a2f6b;
+    --zwe-input-border-color: #b98bb0;
+  }
+  .voucher::part(box) {
+    border-radius: 2rem;
+  }
+</style>
+<zwe-input class="voucher" label="Voucher" placeholder="Code"></zwe-input>`,
+    },
+  ],
+
+  keyboard: [
+    ['Tab', 'Moves to the field'],
+    ['Enter', 'Sends the form around it'],
+    ['Escape', 'Takes back what is typed, in a field with a mask'],
+  ],
+
+  accessibility: [
+    'Always set a `label`. A placeholder is not enough, because it is gone as soon as people type.',
+    'To leave out a visible label, set `label` anyway and hide it with `zwe-input::part(label) { display: none; }`. Screen readers still announce it.',
+    'Errors and the counter belong to the field, so screen readers announce them with it. After a failed submit, the focus goes to the first error.',
+    'To change the place in the tab order, use the standard `tabindex` attribute. With `-1`, the Tab key skips it.',
+    'The clear button is not in the tab order, because the keyboard can already empty the field.',
+  ],
+};

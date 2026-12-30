@@ -9,7 +9,7 @@
 // @prop --zwe-color-border: Lines and outlines.
 // @prop --zwe-color-hover: Background of hovered headings and text buttons, and of tertiary buttons.
 // @prop --zwe-color-accent: Icons, buttons and the keyboard focus ring.
-// @prop --zwe-color-danger: Buttons for actions that delete or can't be undone.
+// @prop --zwe-color-danger: Errors in forms, and buttons for actions that delete or can't be undone.
 // @prop --zwe-color-shadow: Shadows, `rgb(0 0 0 / 0.3)` by default. The same in the light and dark themes.
 // @prop --zwe-font-family: Font of the elements, which follow the page by default, and of the page with `app.css`.
 // @prop --zwe-space: Unit that all spacing is a multiple of, `0.25rem` by default. Lower it for a denser look.
@@ -25,6 +25,7 @@ $color-hover: var(
   color-mix(in srgb, currentColor 7%, transparent)
 );
 $color-accent: var(--zwe-color-accent, currentColor);
+$color-error: var(--zwe-color-danger, #b3261e);
 $color-shadow: var(--zwe-color-shadow, rgb(0 0 0 / 0.3));
 // A button that is raised above the page.
 $shadow-raised:

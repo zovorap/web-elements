@@ -43,7 +43,7 @@ describe('style', () => {
     );
     const circle = radio.shadowRoot!.querySelector<HTMLElement>('.box')!;
     expect(getComputedStyle(circle).backgroundColor).toBe('rgb(1, 2, 3)');
-    radio.style.setProperty('--zwe-radio-button-color', 'rgb(4, 5, 6)');
+    radio.style.setProperty('--zwe-radio-button-active-color', 'rgb(4, 5, 6)');
     radio.style.setProperty('--zwe-radio-button-size', '30px');
     expect(getComputedStyle(circle).backgroundColor).toBe('rgb(4, 5, 6)');
     expect(circle.offsetWidth).toBe(30);

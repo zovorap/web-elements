@@ -177,7 +177,7 @@ describe('style', () => {
       '<div style="--zwe-color-accent: rgb(1, 2, 3); --zwe-duration: 0s"><zwe-checkbox is-checked></zwe-checkbox></div>',
     );
     expect(getComputedStyle(input).backgroundColor).toBe('rgb(1, 2, 3)');
-    checkbox.style.setProperty('--zwe-checkbox-color', 'rgb(4, 5, 6)');
+    checkbox.style.setProperty('--zwe-checkbox-active-color', 'rgb(4, 5, 6)');
     checkbox.style.setProperty('--zwe-checkbox-size', '30px');
     expect(getComputedStyle(input).backgroundColor).toBe('rgb(4, 5, 6)');
     expect(input.offsetWidth).toBe(30);

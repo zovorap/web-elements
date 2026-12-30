@@ -1,5 +1,5 @@
 /**
- * @prop --zwe-checkbox-color: Color of a checked box, a hovered border and the keyboard focus ring.
+ * @prop --zwe-checkbox-active-color: Color of a checked box, a hovered border and the keyboard focus ring.
  * @prop --zwe-checkbox-mark-color: Color of the check mark.
  * @prop --zwe-checkbox-border-color: Border color of an empty box.
  * @prop --zwe-checkbox-size: Width and height of the box.
@@ -62,7 +62,7 @@ $name: checkbox;
   &.--partial {
     border: calc(#{choice.size($name)} * 0.25) solid;
     border-radius: min(var(--zwe-radius, 0.125rem), 0.125rem);
-    color: choice.color($name);
+    color: choice.active-color($name);
     transform: none;
   }
 }

@@ -14,6 +14,8 @@ It takes part in a surrounding form, which gets one entry for every checked box.
 
 | Property         | Attribute          | Description                                                                                                  | Type                                                                                      | Default     |
 | ---------------- | ------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ----------- |
+| `errorMessages`  | --                 | Your own texts for errors, by type, such as `required`.                                                      | `Partial<Record<FormErrorType, string>> & Record<string, string> \| undefined`            | `undefined` |
+| `errors`         | `errors`           | Errors to show below the group, for example from a server: a text, or a list from code.                      | `FormError[] \| string \| undefined`                                                      | `undefined` |
 | `isDisabled`     | `is-disabled`      | Stops people from changing it, and leaves it out of the form.                                                | `boolean`                                                                                 | `false`     |
 | `isRequired`     | `is-required`      | Whether the form can only be sent when at least one box is checked.                                          | `boolean`                                                                                 | `false`     |
 | `label`          | `label`            | Label above the options. Screen readers announce it with them, so always set it.                             | `string`                                                                                  | `''`        |
@@ -42,6 +44,7 @@ It takes part in a surrounding form, which gets one entry for every checked box.
 
 | Part           | Description                              |
 | -------------- | ---------------------------------------- |
+| `"errors"`     | The errors below the options.            |
 | `"label"`      | The label above the options.             |
 | `"options"`    | The box around the options.              |
 | `"select-all"` | The checkbox that checks all the others. |

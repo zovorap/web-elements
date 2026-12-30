@@ -7,24 +7,30 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 import { BusyPlacement, BusyType } from "./models/busy-indicator.model";
+import { FormError, FormErrorMessages, Orientation } from "./models/form.model";
 import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 import { CheckboxChangeDetail } from "./models/checkbox.model";
-import { Orientation } from "./models/form.model";
 import { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
 import { IconName } from "./models/icon.model";
+import { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
+import { FieldVariant } from "./models/field.model";
 import { MessageType } from "./models/message.model";
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
+import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 import { ToggleChangeDetail, ToggleLabelPosition } from "./models/toggle.model";
 export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
+export { FormError, FormErrorMessages, Orientation } from "./models/form.model";
 export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 export { CheckboxChangeDetail } from "./models/checkbox.model";
-export { Orientation } from "./models/form.model";
 export { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
 export { IconName } from "./models/icon.model";
+export { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
+export { FieldVariant } from "./models/field.model";
 export { MessageType } from "./models/message.model";
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
+export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 export { ToggleChangeDetail, ToggleLabelPosition } from "./models/toggle.model";
 export namespace Components {
@@ -111,6 +117,14 @@ export namespace Components {
     interface ZweCheckbox {
         "buttonShape"?: ButtonShape;
         /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the checkbox, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
           * Whether the box is checked.
           * @default false
          */
@@ -158,6 +172,14 @@ export namespace Components {
      * It takes part in a surrounding form, which gets one entry for every checked box.
      */
     interface ZweCheckboxGroup {
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the group, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
         /**
           * Stops people from changing it, and leaves it out of the form.
           * @default false
@@ -210,6 +232,125 @@ export namespace Components {
           * Which icon to show. An unknown name shows nothing.
          */
         "name": IconName;
+    }
+    /**
+     * A field for one line of text, a number, or a text with a fixed pattern such as a date.
+     * It takes part in a surrounding form like the browser's own fields.
+     */
+    interface ZweInput {
+        /**
+          * What the browser may fill in, such as `email` or `off`. The same as on the browser's own input.
+         */
+        "autocomplete"?: string;
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel": string;
+        /**
+          * Shows the symbol of a currency before a number. A code of three letters, such as `EUR`.
+         */
+        "currency"?: string;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * How many decimals a number gets when people leave the field. By default 2, or what the currency has.
+         */
+        "fractionDigits"?: number;
+        /**
+          * Shows a button that empties the field while there is something in it.
+          * @default false
+         */
+        "hasClearButton": boolean;
+        /**
+          * Shows how many characters there are, and how many fit.
+          * @default false
+         */
+        "hasCounter": boolean;
+        /**
+          * Icon inside the field.
+         */
+        "icon"?: IconName;
+        /**
+          * Whether the icon is before (`start`) or after (`end`) the text.
+          * @default 'start'
+         */
+        "iconPosition": InputIconPosition;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Stops people from changing it, but they can still select the text, and the form sends it.
+          * @default false
+         */
+        "isReadonly": boolean;
+        /**
+          * Whether the form can only be sent when there is something in the field.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The pattern of the text, such as `99/99/9999`. `9` is a digit, `a` a letter, `*` either of them, and everything after `?` is optional. Put a backslash before one of these to show the character itself. An incomplete text is removed when people leave the field.
+         */
+        "mask"?: string;
+        /**
+          * Which letters fit `a` and `*` in the mask, as a regular expression for one character.
+          * @default '[A-Za-z]'
+         */
+        "maskLetters": string;
+        /**
+          * What to show where nothing is typed yet: one character, or one for each position, such as `dd/mm/yyyy`.
+          * @default '_'
+         */
+        "maskPlaceholder": string;
+        /**
+          * The highest number. A higher one changes to it when people leave the field.
+         */
+        "max"?: number;
+        /**
+          * How many characters fit. People can type more, but then the form can't be sent.
+         */
+        "maxLength"?: number;
+        /**
+          * The lowest number. A lower one changes to it when people leave the field.
+         */
+        "min"?: number;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * An example or a hint, shown while the field is empty.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * What people type. `number` only takes numbers. The others are the browser's own types: they change the keyboard of phones, and the browser checks an `email` and a `url`.
+          * @default 'text'
+         */
+        "type": InputType;
+        /**
+          * The text in the field. A number has a dot before its decimals, and a masked text includes its fixed characters.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
     }
     /**
      * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
@@ -282,6 +423,14 @@ export namespace Components {
      */
     interface ZweRadioGroup {
         /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the group, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
           * Stops people from changing it, and leaves it out of the form.
           * @default false
          */
@@ -313,6 +462,75 @@ export namespace Components {
           * @default 'default'
          */
         "variant": ChoiceVariant;
+    }
+    /**
+     * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
+     */
+    interface ZweTextarea {
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * Shows how many characters there are, and how many fit.
+          * @default false
+         */
+        "hasCounter": boolean;
+        /**
+          * Whether the field grows with its text, so that it never scrolls.
+          * @default false
+         */
+        "isAutoSized": boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Stops people from changing it, but they can still select the text, and the form sends it.
+          * @default false
+         */
+        "isReadonly": boolean;
+        /**
+          * Whether the form can only be sent when there is something in the field.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * How many characters fit. People can type more, but then the form can't be sent.
+         */
+        "maxLength"?: number;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * An example or a hint, shown while the field is empty.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Height in lines. By default 3, or 1 with `is-auto-sized`.
+         */
+        "rows"?: number;
+        /**
+          * The text in the field.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
     }
     /**
      * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
@@ -351,6 +569,14 @@ export namespace Components {
      * Use it for a single setting, usually one that takes effect right away.
      */
     interface ZweToggle {
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the toggle, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
         /**
           * Whether the toggle is on.
           * @default false
@@ -399,9 +625,17 @@ export interface ZweCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweCheckboxGroupElement;
 }
+export interface ZweInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweInputElement;
+}
 export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweRadioGroupElement;
+}
+export interface ZweTextareaCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweTextareaElement;
 }
 export interface ZweToastCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -503,6 +737,29 @@ declare global {
         prototype: HTMLZweIconElement;
         new (): HTMLZweIconElement;
     };
+    interface HTMLZweInputElementEventMap {
+        "zweInput": InputChangeDetail;
+        "zweChange": InputChangeDetail;
+        "zweComplete": InputChangeDetail;
+    }
+    /**
+     * A field for one line of text, a number, or a text with a fixed pattern such as a date.
+     * It takes part in a surrounding form like the browser's own fields.
+     */
+    interface HTMLZweInputElement extends Components.ZweInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweInputElementEventMap>(type: K, listener: (this: HTMLZweInputElement, ev: ZweInputCustomEvent<HTMLZweInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweInputElementEventMap>(type: K, listener: (this: HTMLZweInputElement, ev: ZweInputCustomEvent<HTMLZweInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweInputElement: {
+        prototype: HTMLZweInputElement;
+        new (): HTMLZweInputElement;
+    };
     /**
      * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
      * and doesn't close.
@@ -543,6 +800,27 @@ declare global {
     var HTMLZweRadioGroupElement: {
         prototype: HTMLZweRadioGroupElement;
         new (): HTMLZweRadioGroupElement;
+    };
+    interface HTMLZweTextareaElementEventMap {
+        "zweInput": TextareaChangeDetail;
+        "zweChange": TextareaChangeDetail;
+    }
+    /**
+     * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
+     */
+    interface HTMLZweTextareaElement extends Components.ZweTextarea, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweTextareaElementEventMap>(type: K, listener: (this: HTMLZweTextareaElement, ev: ZweTextareaCustomEvent<HTMLZweTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweTextareaElementEventMap>(type: K, listener: (this: HTMLZweTextareaElement, ev: ZweTextareaCustomEvent<HTMLZweTextareaElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweTextareaElement: {
+        prototype: HTMLZweTextareaElement;
+        new (): HTMLZweTextareaElement;
     };
     interface HTMLZweToastElementEventMap {
         "zweClose": ToastCloseDetail;
@@ -596,9 +874,11 @@ declare global {
         "zwe-checkbox": HTMLZweCheckboxElement;
         "zwe-checkbox-group": HTMLZweCheckboxGroupElement;
         "zwe-icon": HTMLZweIconElement;
+        "zwe-input": HTMLZweInputElement;
         "zwe-message": HTMLZweMessageElement;
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
+        "zwe-textarea": HTMLZweTextareaElement;
         "zwe-toast": HTMLZweToastElement;
         "zwe-toggle": HTMLZweToggleElement;
     }
@@ -697,6 +977,14 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the checkbox, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -757,6 +1045,14 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the group, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -816,6 +1112,145 @@ declare namespace LocalJSX {
           * Which icon to show. An unknown name shows nothing.
          */
         "name": IconName;
+    }
+    /**
+     * A field for one line of text, a number, or a text with a fixed pattern such as a date.
+     * It takes part in a surrounding form like the browser's own fields.
+     */
+    interface ZweInput {
+        /**
+          * What the browser may fill in, such as `email` or `off`. The same as on the browser's own input.
+         */
+        "autocomplete"?: string;
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel"?: string;
+        /**
+          * Shows the symbol of a currency before a number. A code of three letters, such as `EUR`.
+         */
+        "currency"?: string;
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * How many decimals a number gets when people leave the field. By default 2, or what the currency has.
+         */
+        "fractionDigits"?: number;
+        /**
+          * Shows a button that empties the field while there is something in it.
+          * @default false
+         */
+        "hasClearButton"?: boolean;
+        /**
+          * Shows how many characters there are, and how many fit.
+          * @default false
+         */
+        "hasCounter"?: boolean;
+        /**
+          * Icon inside the field.
+         */
+        "icon"?: IconName;
+        /**
+          * Whether the icon is before (`start`) or after (`end`) the text.
+          * @default 'start'
+         */
+        "iconPosition"?: InputIconPosition;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Stops people from changing it, but they can still select the text, and the form sends it.
+          * @default false
+         */
+        "isReadonly"?: boolean;
+        /**
+          * Whether the form can only be sent when there is something in the field.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The pattern of the text, such as `99/99/9999`. `9` is a digit, `a` a letter, `*` either of them, and everything after `?` is optional. Put a backslash before one of these to show the character itself. An incomplete text is removed when people leave the field.
+         */
+        "mask"?: string;
+        /**
+          * Which letters fit `a` and `*` in the mask, as a regular expression for one character.
+          * @default '[A-Za-z]'
+         */
+        "maskLetters"?: string;
+        /**
+          * What to show where nothing is typed yet: one character, or one for each position, such as `dd/mm/yyyy`.
+          * @default '_'
+         */
+        "maskPlaceholder"?: string;
+        /**
+          * The highest number. A higher one changes to it when people leave the field.
+         */
+        "max"?: number;
+        /**
+          * How many characters fit. People can type more, but then the form can't be sent.
+         */
+        "maxLength"?: number;
+        /**
+          * The lowest number. A lower one changes to it when people leave the field.
+         */
+        "min"?: number;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Fires when a person has changed the text and then leaves the field, presses Enter or clears it. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweInputCustomEvent<InputChangeDetail>) => void;
+        /**
+          * Fires when a person has typed everything that the mask requires. It doesn't bubble.
+         */
+        "onZweComplete"?: (event: ZweInputCustomEvent<InputChangeDetail>) => void;
+        /**
+          * Fires after every change that a person makes, not after a change from code. It doesn't bubble.
+         */
+        "onZweInput"?: (event: ZweInputCustomEvent<InputChangeDetail>) => void;
+        /**
+          * An example or a hint, shown while the field is empty.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * What people type. `number` only takes numbers. The others are the browser's own types: they change the keyboard of phones, and the browser checks an `email` and a `url`.
+          * @default 'text'
+         */
+        "type"?: InputType;
+        /**
+          * The text in the field. A number has a dot before its decimals, and a masked text includes its fixed characters.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
     }
     /**
      * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
@@ -892,6 +1327,14 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the group, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -933,6 +1376,91 @@ declare namespace LocalJSX {
         "variant"?: ChoiceVariant;
     }
     /**
+     * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
+     */
+    interface ZweTextarea {
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Shows how many characters there are, and how many fit.
+          * @default false
+         */
+        "hasCounter"?: boolean;
+        /**
+          * Whether the field grows with its text, so that it never scrolls.
+          * @default false
+         */
+        "isAutoSized"?: boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Stops people from changing it, but they can still select the text, and the form sends it.
+          * @default false
+         */
+        "isReadonly"?: boolean;
+        /**
+          * Whether the form can only be sent when there is something in the field.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * How many characters fit. People can type more, but then the form can't be sent.
+         */
+        "maxLength"?: number;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * Fires when a person has changed the text and then leaves the field. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweTextareaCustomEvent<TextareaChangeDetail>) => void;
+        /**
+          * Fires after every change that a person makes, not after a change from code. It doesn't bubble.
+         */
+        "onZweInput"?: (event: ZweTextareaCustomEvent<TextareaChangeDetail>) => void;
+        /**
+          * An example or a hint, shown while the field is empty.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Height in lines. By default 3, or 1 with `is-auto-sized`.
+         */
+        "rows"?: number;
+        /**
+          * The text in the field.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The look of the field: a border on all sides, or only a line below it. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
+    }
+    /**
      * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
      * page by itself, so most pages don't need the tag. A tag on the page only shows what its own `show` method gets.
      * A bar shows how much time is left, if the message closes by itself. The countdown of all messages waits while
@@ -969,6 +1497,14 @@ declare namespace LocalJSX {
           * If `true`, the user cannot interact with the element.
          */
         "disabled"?: boolean;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the toggle, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -1039,6 +1575,7 @@ declare namespace LocalJSX {
         "isIndeterminate": boolean;
         "isDisabled": boolean;
         "isRequired": boolean;
+        "errors": string | FormError[];
         "isGroupDisabled": boolean;
         "buttonShape": ButtonShape;
         "isSmallButton": boolean;
@@ -1051,10 +1588,37 @@ declare namespace LocalJSX {
         "orientation": Orientation;
         "isDisabled": boolean;
         "isRequired": boolean;
+        "errors": string | FormError[];
     }
     interface ZweIconAttributes {
         "name": IconName;
         "label": string;
+    }
+    interface ZweInputAttributes {
+        "label": string;
+        "type": InputType;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "mask": string;
+        "maskPlaceholder": string;
+        "maskLetters": string;
+        "min": number;
+        "max": number;
+        "fractionDigits": number;
+        "currency": string;
+        "variant": FieldVariant;
+        "maxLength": number;
+        "hasCounter": boolean;
+        "hasClearButton": boolean;
+        "clearLabel": string;
+        "icon": IconName;
+        "iconPosition": InputIconPosition;
+        "autocomplete": string;
+        "isDisabled": boolean;
+        "isReadonly": boolean;
+        "isRequired": boolean;
+        "errors": string | FormError[];
     }
     interface ZweMessageAttributes {
         "type": MessageType;
@@ -1080,6 +1644,22 @@ declare namespace LocalJSX {
         "orientation": Orientation;
         "isDisabled": boolean;
         "isRequired": boolean;
+        "errors": string | FormError[];
+    }
+    interface ZweTextareaAttributes {
+        "label": string;
+        "name": string;
+        "value": string;
+        "placeholder": string;
+        "rows": number;
+        "isAutoSized": boolean;
+        "variant": FieldVariant;
+        "maxLength": number;
+        "hasCounter": boolean;
+        "isDisabled": boolean;
+        "isReadonly": boolean;
+        "isRequired": boolean;
+        "errors": string | FormError[];
     }
     interface ZweToastAttributes {
         "position": ToastPosition;
@@ -1094,6 +1674,7 @@ declare namespace LocalJSX {
         "isChecked": boolean;
         "isDisabled": boolean;
         "isRequired": boolean;
+        "errors": string | FormError[];
     }
 
     interface IntrinsicElements {
@@ -1103,9 +1684,11 @@ declare namespace LocalJSX {
         "zwe-checkbox": Omit<ZweCheckbox, keyof ZweCheckboxAttributes> & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes]?: ZweCheckbox[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `attr:${K}`]?: ZweCheckboxAttributes[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `prop:${K}`]?: ZweCheckbox[K] };
         "zwe-checkbox-group": Omit<ZweCheckboxGroup, keyof ZweCheckboxGroupAttributes> & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes]?: ZweCheckboxGroup[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `attr:${K}`]?: ZweCheckboxGroupAttributes[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `prop:${K}`]?: ZweCheckboxGroup[K] };
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
+        "zwe-input": Omit<ZweInput, keyof ZweInputAttributes> & { [K in keyof ZweInput & keyof ZweInputAttributes]?: ZweInput[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `attr:${K}`]?: ZweInputAttributes[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `prop:${K}`]?: ZweInput[K] };
         "zwe-message": Omit<ZweMessage, keyof ZweMessageAttributes> & { [K in keyof ZweMessage & keyof ZweMessageAttributes]?: ZweMessage[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `attr:${K}`]?: ZweMessageAttributes[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `prop:${K}`]?: ZweMessage[K] };
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
+        "zwe-textarea": Omit<ZweTextarea, keyof ZweTextareaAttributes> & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes]?: ZweTextarea[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `attr:${K}`]?: ZweTextareaAttributes[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `prop:${K}`]?: ZweTextarea[K] };
         "zwe-toast": Omit<ZweToast, keyof ZweToastAttributes> & { [K in keyof ZweToast & keyof ZweToastAttributes]?: ZweToast[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `attr:${K}`]?: ZweToastAttributes[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `prop:${K}`]?: ZweToast[K] };
         "zwe-toggle": Omit<ZweToggle, keyof ZweToggleAttributes> & { [K in keyof ZweToggle & keyof ZweToggleAttributes]?: ZweToggle[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `attr:${K}`]?: ZweToggleAttributes[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `prop:${K}`]?: ZweToggle[K] };
     }
@@ -1143,6 +1726,11 @@ declare module "@stencil/core" {
              */
             "zwe-icon": LocalJSX.IntrinsicElements["zwe-icon"] & JSXBase.HTMLAttributes<HTMLZweIconElement>;
             /**
+             * A field for one line of text, a number, or a text with a fixed pattern such as a date.
+             * It takes part in a surrounding form like the browser's own fields.
+             */
+            "zwe-input": LocalJSX.IntrinsicElements["zwe-input"] & JSXBase.HTMLAttributes<HTMLZweInputElement>;
+            /**
              * A message that is part of the page, for example above a form. It looks like a `zwe-toast`, but it stays in its place
              * and doesn't close.
              */
@@ -1157,6 +1745,10 @@ declare module "@stencil/core" {
              * It takes part in a surrounding form like the browser's own radio buttons.
              */
             "zwe-radio-group": LocalJSX.IntrinsicElements["zwe-radio-group"] & JSXBase.HTMLAttributes<HTMLZweRadioGroupElement>;
+            /**
+             * A field for text of several lines. It takes part in a surrounding form like the browser's own textarea.
+             */
+            "zwe-textarea": LocalJSX.IntrinsicElements["zwe-textarea"] & JSXBase.HTMLAttributes<HTMLZweTextareaElement>;
             /**
              * Short messages in a corner of the screen, on top of everything else. `toastService` adds this element to the
              * page by itself, so most pages don't need the tag. A tag on the page only shows what its own `show` method gets.

@@ -1,0 +1,16 @@
+// The errors below every form element. Only a mixin, so it adds no CSS by itself.
+
+@use "@theme/tokens";
+
+@mixin errors {
+  .errors {
+    min-inline-size: 0;
+    color: tokens.$color-error;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+
+    > * {
+      margin-block-start: tokens.space(1);
+    }
+  }
+}

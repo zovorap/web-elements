@@ -1,3 +1,5 @@
+import type { FieldVariant } from '@models/field.model';
+
 /** Whether the options of a group are below each other or next to each other. */
 export type Orientation = 'column' | 'row';
 
@@ -14,4 +16,58 @@ export type ChoiceElement = HTMLElement & {
   isChecked: boolean;
   isDisabled: boolean;
   value: string;
+};
+
+/** What the form elements check themselves. */
+export type FormErrorType =
+  'required' | 'email' | 'url' | 'min' | 'max' | 'maxLength';
+
+/** Something that is wrong with a field, for example what a server answered. */
+export type FormError = {
+  /** The key of its text in `errorMessages`. */
+  type: string;
+  /** The text to show when there is none for the type. */
+  message?: string;
+};
+
+/** Texts for errors, by type: the types that the elements check, and any others that the page uses. */
+export type FormErrorMessages = Partial<Record<FormErrorType, string>> &
+  Record<string, string>;
+
+/** The settings of all form elements. */
+export type FormSettings = {
+  /** Texts for errors, for example in another language. */
+  errorMessages?: FormErrorMessages;
+  /** The look of all fields that have no `variant` of their own. */
+  fieldVariant?: FieldVariant;
+};
+
+/** A form element, as far as the code for errors needs to know it. */
+export type FormField = {
+  el: HTMLElement;
+  internals: ElementInternals;
+  /** Errors from the page. */
+  errors?: string | FormError[];
+  errorMessages?: FormErrorMessages;
+  /** What the element itself found, also while people don't see it yet. */
+  problem?: FormErrorType;
+  /** Whether people see the problem. */
+  isErrorVisible: boolean;
+  min?: number;
+  max?: number;
+  maxLength?: number;
+};
+
+/** A field that people type in, as far as the code that all of them share needs to know it. */
+export type TextFieldElement = FormField & {
+  label: string;
+  value: string;
+  variant?: FieldVariant;
+  hasCounter: boolean;
+  isDisabled: boolean;
+  isFieldsetDisabled: boolean;
+  isReadonly: boolean;
+  isRequired: boolean;
+  /** Whether there is a label inside the tag. */
+  hasLabelContent: boolean;
 };

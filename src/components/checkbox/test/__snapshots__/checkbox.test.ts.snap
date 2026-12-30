@@ -5,7 +5,7 @@ exports[`markup > matches the snapshot: checked 1`] = `
   <mock:shadow-root shadowrootdelegatesfocus>
     <label class="choice">
       <span class="control">
-        <input part="box" class="box" type="checkbox" aria-label="News">
+        <input part="box" class="box" type="checkbox" aria-label="News" aria-describedby="errors">
         <zwe-icon part="mark" class="mark hydrated">
           <mock:shadow-root>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -20,6 +20,7 @@ exports[`markup > matches the snapshot: checked 1`] = `
         </slot>
       </span>
     </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
   </mock:shadow-root>
 </zwe-checkbox>
 `;
@@ -29,7 +30,7 @@ exports[`markup > matches the snapshot: disabled and required 1`] = `
   <mock:shadow-root shadowrootdelegatesfocus>
     <label class="choice --disabled">
       <span class="control">
-        <input part="box" class="box" type="checkbox" aria-label="News" disabled required>
+        <input part="box" class="box" type="checkbox" aria-label="News" disabled required aria-describedby="errors">
         <zwe-icon part="mark" class="mark hydrated">
           <mock:shadow-root>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -44,6 +45,7 @@ exports[`markup > matches the snapshot: disabled and required 1`] = `
         </slot>
       </span>
     </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
   </mock:shadow-root>
 </zwe-checkbox>
 `;
@@ -53,7 +55,7 @@ exports[`markup > matches the snapshot: indeterminate 1`] = `
   <mock:shadow-root shadowrootdelegatesfocus>
     <label class="choice">
       <span class="control">
-        <input part="box" class="box" type="checkbox" aria-label="News">
+        <input part="box" class="box" type="checkbox" aria-label="News" aria-describedby="errors">
         <span part="mark" class="mark --partial"></span>
       </span>
       <span part="label" class="label">
@@ -62,6 +64,7 @@ exports[`markup > matches the snapshot: indeterminate 1`] = `
         </slot>
       </span>
     </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
   </mock:shadow-root>
 </zwe-checkbox>
 `;
@@ -71,7 +74,7 @@ exports[`markup > matches the snapshot: rich label 1`] = `
   <mock:shadow-root shadowrootdelegatesfocus>
     <label class="choice">
       <span class="control">
-        <input part="box" class="box" type="checkbox">
+        <input part="box" class="box" type="checkbox" aria-describedby="errors">
         <zwe-icon part="mark" class="mark hydrated">
           <mock:shadow-root>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -84,6 +87,7 @@ exports[`markup > matches the snapshot: rich label 1`] = `
         <slot></slot>
       </span>
     </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
   </mock:shadow-root>
   News
   <small>
@@ -97,7 +101,7 @@ exports[`markup > matches the snapshot: unchecked 1`] = `
   <mock:shadow-root shadowrootdelegatesfocus>
     <label class="choice">
       <span class="control">
-        <input part="box" class="box" type="checkbox" aria-label="News">
+        <input part="box" class="box" type="checkbox" aria-label="News" aria-describedby="errors">
         <zwe-icon part="mark" class="mark hydrated">
           <mock:shadow-root>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -112,6 +116,7 @@ exports[`markup > matches the snapshot: unchecked 1`] = `
         </slot>
       </span>
     </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
   </mock:shadow-root>
 </zwe-checkbox>
 `;

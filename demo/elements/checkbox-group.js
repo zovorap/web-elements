@@ -122,6 +122,6 @@ group.addEventListener('zweChange', event => {
     'Screen readers announce the `label` of the group before its options, and "partially checked" for the square of "select all".',
     'To change the place in the tab order, use the standard `tabindex` attribute on the group. With `-1`, the Tab key skips all of it.',
     'To leave out a visible label, set `label` anyway and hide it with `::part(label) { display: none; }`. Screen readers still announce it.',
-    'A missing required choice shows the message of the browser, in its language. Say in the label that a group is required.',
+    'A missing required choice shows an error below it, when people leave it or send the form. The [input](#input) page shows how to change the text. Say in the label that a group is required.',
   ],
 };

@@ -263,6 +263,10 @@ html:has(.menu:popover-open) {
   padding: 24px;
   background: var(--bg);
   border: 1px solid var(--line);
+
+  > :is(zwe-input, zwe-textarea) {
+    justify-self: stretch;
+  }
 }
 
 // Stays above a busy indicator that covers the page, so that people can turn it off again.

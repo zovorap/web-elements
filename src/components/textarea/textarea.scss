@@ -1,0 +1,48 @@
+/**
+ * @prop --zwe-textarea-border-color: Color of the border.
+ * @prop --zwe-textarea-active-border-color: Color of the border while the field is hovered or has the focus.
+ * @prop --zwe-textarea-background: Background of the field.
+ */
+
+@use "@styles/field/field";
+@use "@theme/tokens";
+
+@include field.field(textarea);
+
+// The padding is inside the textarea, so that its scrollbar and its handle are at the edge.
+.box {
+  padding-inline: 0;
+}
+
+.sizer {
+  flex: 1;
+  display: grid;
+  min-inline-size: 0;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.control {
+  padding-inline: tokens.space(3);
+  resize: vertical;
+
+  .--auto > & {
+    resize: none;
+    overflow: hidden;
+  }
+}
+
+.copy {
+  min-inline-size: 0;
+  padding: tokens.space(2.5) tokens.space(3);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  visibility: hidden;
+}
+
+.--underlined :is(.control, .copy) {
+  padding-inline: 0;
+}

@@ -1,0 +1,160 @@
+// What the fields that people type in have in common. Only mixins, so it adds no CSS by itself.
+// $name is the element's name in its own variables, such as `input` in --zwe-input-border-color.
+
+@use "@styles/choice/choice";
+@use "@styles/form-errors/form-errors";
+@use "@theme/tokens";
+
+// Light enough for a hint, and still readable.
+$color-quiet: color-mix(in srgb, currentColor 70%, transparent);
+
+// The border while the field has the pointer or the focus. Not called `color`, which would sound like the text.
+@function active-border-color($name) {
+  @return var(
+    --zwe-#{$name}-active-border-color,
+    var(--zwe-color-accent, CanvasText)
+  );
+}
+
+@mixin field($name) {
+  :host {
+    display: block;
+    font-family: tokens.$font-family;
+  }
+
+  :host([hidden]) {
+    display: none;
+  }
+
+  .label {
+    display: block;
+    margin-block-end: tokens.space(1);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+
+    &.--disabled {
+      opacity: 0.5;
+    }
+
+    &.--empty {
+      display: none;
+    }
+  }
+
+  .required {
+    margin-inline-start: tokens.space(1);
+    color: tokens.$color-error;
+    font-weight: 400;
+  }
+
+  .box {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: tokens.space(2);
+    padding-inline: tokens.space(3);
+    border: 1px solid choice.border-color($name);
+    border-radius: choice.$button-radius;
+    background-color: var(--zwe-#{$name}-background, transparent);
+    transition: border-color tokens.$duration;
+
+    &:hover,
+    &:focus-within {
+      border-color: active-border-color($name);
+    }
+
+    &:focus-within {
+      outline: 1px solid active-border-color($name);
+    }
+
+    &.--readonly {
+      border-color: tokens.$color-border;
+      background-color: tokens.$color-hover;
+    }
+
+    &.--error {
+      border-color: tokens.$color-error;
+      outline-color: tokens.$color-error;
+    }
+
+    &.--disabled {
+      border-color: choice.border-color($name);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &.--underlined {
+      // Keeps the height of a field with a border.
+      padding-block-start: 1px;
+      padding-inline: 0;
+      border-width: 0 0 1px;
+      border-radius: 0;
+
+      // A thicker line instead of the ring. The margin keeps what is below in its place.
+      &:focus-within {
+        margin-block-end: -1px;
+        border-block-end-width: 2px;
+        outline: none;
+      }
+
+      // The text would stick to the edge of a tinted background.
+      &.--readonly {
+        border-color: choice.border-color($name);
+        border-block-end-style: dashed;
+        background-color: transparent;
+      }
+    }
+  }
+
+  .control {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    padding: tokens.space(2.5) 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1.5;
+    cursor: inherit;
+
+    &:enabled {
+      cursor: text;
+    }
+
+    &::placeholder {
+      color: $color-quiet;
+      opacity: 1;
+    }
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: tokens.space(4);
+    font-size: 0.875rem;
+  }
+
+  @include form-errors.errors;
+
+  .counter {
+    flex: none;
+    margin-block-start: tokens.space(1);
+    color: $color-quiet;
+    font-variant-numeric: tabular-nums;
+
+    &.--error {
+      color: tokens.$color-error;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .box {
+      transition: none;
+    }
+  }
+}

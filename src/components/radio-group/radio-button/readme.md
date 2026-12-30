@@ -40,8 +40,8 @@ so a radio button does nothing without one.
 
 | Name                              | Description                                                               |
 | --------------------------------- | ------------------------------------------------------------------------- |
+| `--zwe-radio-button-active-color` | Color of the chosen circle, a hovered border and the keyboard focus ring. |
 | `--zwe-radio-button-border-color` | Border color of an empty circle.                                          |
-| `--zwe-radio-button-color`        | Color of the chosen circle, a hovered border and the keyboard focus ring. |
 | `--zwe-radio-button-mark-color`   | Color of the dot.                                                         |
 | `--zwe-radio-button-size`         | Width and height of the circle.                                           |
 

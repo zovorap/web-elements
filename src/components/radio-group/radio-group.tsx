@@ -19,8 +19,21 @@ import {
   optionsStyle,
 } from '@utils/button-group';
 import type { ChoiceVariant } from '@models/button-group.model';
-import { isChecked, optionsOf, requiredMessage, getValue } from '@utils/form';
-import type { Orientation } from '@models/form.model';
+import { isChecked, optionsOf, getValue } from '@utils/form';
+import {
+  FormErrors,
+  hasErrors,
+  onInvalid,
+  onLeave,
+  setProblem,
+} from '@utils/form-errors';
+import { validationService } from '@services/validation.service';
+import type {
+  FormError,
+  FormErrorMessages,
+  FormErrorType,
+  Orientation,
+} from '@models/form.model';
 import type { RadioGroupChangeDetail } from '@models/radio-group.model';
 
 const OPTION_TAG = 'zwe-radio-button';
@@ -40,6 +53,7 @@ const STEPS: Record<string, number> = {
  * @slot - Two or more `zwe-radio-button` elements. They can be inside other tags, such as a grid.
  * @part label - The label above the options.
  * @part options - The box around the options.
+ * @part errors - The errors below the options.
  */
 @Component({
   tag: 'zwe-radio-group',
@@ -73,8 +87,17 @@ export class ZweRadioGroup {
   /** Whether the form can only be sent when an option is chosen. */
   @Prop({ reflect: true }) isRequired = false;
 
+  /** Errors to show below the group, for example from a server: a text, or a list from code. */
+  @Prop() errors?: string | FormError[];
+
+  /** Your own texts for errors, by type, such as `required`. */
+  @Prop() errorMessages?: FormErrorMessages;
+
   /** Whether a `<fieldset disabled>` around it turns it off. */
   @State() isFieldsetDisabled = false;
+
+  /** Whether people see what is wrong. That is after they left the group or tried to send the form. */
+  @State() isErrorVisible = false;
 
   /** The width that a row of merged buttons needs, if there is less. The buttons are stacked then. */
   @State() missingWidth?: number;
@@ -82,6 +105,9 @@ export class ZweRadioGroup {
   /** Fires after a person chooses another option, not after a change from code. It doesn't bubble. */
   @Event({ bubbles: false, cancelable: false, composed: false })
   zweChange!: EventEmitter<RadioGroupChangeDetail>;
+
+  /** What is wrong, also while people don't see it yet. */
+  problem?: FormErrorType;
 
   private optionsBox?: HTMLElement;
   private observer?: MutationObserver;
@@ -102,6 +128,8 @@ export class ZweRadioGroup {
   }
 
   componentWillLoad() {
+    validationService.listen();
+
     if (this.value === undefined) {
       this.adoptChecked();
     }
@@ -132,6 +160,7 @@ export class ZweRadioGroup {
 
   formResetCallback() {
     this.value = this.startValue;
+    this.isErrorVisible = false;
   }
 
   formStateRestoreCallback(state: string) {
@@ -165,15 +194,11 @@ export class ZweRadioGroup {
       this.value ?? null,
     );
 
-    if (this.isRequired && !chosen && !isOff) {
-      this.internals.setValidity(
-        { valueMissing: true },
-        requiredMessage('radio'),
-        tabStop,
-      );
-    } else {
-      this.internals.setValidity({});
-    }
+    setProblem(
+      this,
+      this.isRequired && !chosen && !isOff ? 'required' : undefined,
+      tabStop,
+    );
   }
 
   @Listen('click')
@@ -217,12 +242,22 @@ export class ZweRadioGroup {
     next?.focus();
   }
 
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    onInvalid(this, event);
+  }
+
+  @Listen('focusout')
+  onLeave(event: FocusEvent) {
+    onLeave(this, event);
+  }
+
   render() {
     const isOff = this.isOff();
 
     return (
       <Host>
-        {/* Focusable from code, so that the browser can go here when a required choice is missing. */}
+        {/* Focusable from code, so that people get here when a required choice is missing. */}
         <div
           class="group"
           role="radiogroup"
@@ -230,6 +265,8 @@ export class ZweRadioGroup {
           aria-labelledby={this.label ? 'label' : undefined}
           aria-required={this.isRequired ? 'true' : undefined}
           aria-disabled={isOff ? 'true' : undefined}
+          aria-invalid={hasErrors(this) ? 'true' : undefined}
+          aria-describedby="errors"
           onFocus={() => this.tabStop()?.focus()}
         >
           {this.label && (
@@ -250,6 +287,8 @@ export class ZweRadioGroup {
           >
             <slot></slot>
           </div>
+
+          <FormErrors field={this}></FormErrors>
         </div>
       </Host>
     );

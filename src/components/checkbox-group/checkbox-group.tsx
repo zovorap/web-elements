@@ -20,8 +20,15 @@ import {
   optionsStyle,
 } from '@utils/button-group';
 import type { ChoiceVariant } from '@models/button-group.model';
-import { isChecked, optionsOf, requiredMessage, getValue } from '@utils/form';
-import type { Orientation } from '@models/form.model';
+import { isChecked, optionsOf, getValue } from '@utils/form';
+import { FormErrors, onInvalid, onLeave, setProblem } from '@utils/form-errors';
+import { validationService } from '@services/validation.service';
+import type {
+  FormError,
+  FormErrorMessages,
+  FormErrorType,
+  Orientation,
+} from '@models/form.model';
 import type {
   CheckboxGroupChangeDetail,
   CheckedAmount,
@@ -36,6 +43,7 @@ const OPTION_TAG = 'zwe-checkbox';
  * @slot - One or more `zwe-checkbox` elements. They can be inside other tags, such as a grid.
  * @part label - The label above the options.
  * @part options - The box around the options.
+ * @part errors - The errors below the options.
  * @part select-all - The checkbox that checks all the others.
  */
 @Component({
@@ -73,8 +81,17 @@ export class ZweCheckboxGroup {
   /** Whether the form can only be sent when at least one box is checked. */
   @Prop({ reflect: true }) isRequired = false;
 
+  /** Errors to show below the group, for example from a server: a text, or a list from code. */
+  @Prop() errors?: string | FormError[];
+
+  /** Your own texts for errors, by type, such as `required`. */
+  @Prop() errorMessages?: FormErrorMessages;
+
   /** Whether a `<fieldset disabled>` around it turns it off. */
   @State() isFieldsetDisabled = false;
+
+  /** Whether people see what is wrong. That is after they left the group or tried to send the form. */
+  @State() isErrorVisible = false;
 
   /** The width that a row of merged buttons needs, if there is less. The buttons are stacked then. */
   @State() missingWidth?: number;
@@ -84,6 +101,9 @@ export class ZweCheckboxGroup {
   /** Fires after a person checks or unchecks a box, not after a change from code. It doesn't bubble. */
   @Event({ bubbles: false, cancelable: false, composed: false })
   zweChange!: EventEmitter<CheckboxGroupChangeDetail>;
+
+  /** What is wrong, also while people don't see it yet. */
+  problem?: FormErrorType;
 
   private optionsBox?: HTMLElement;
   private observer?: MutationObserver;
@@ -99,7 +119,7 @@ export class ZweCheckboxGroup {
     );
 
     this.observer.observe(this.el, {
-      attributeFilter: ['is-checked', 'is-disabled', 'value'],
+      attributeFilter: ['is-checked', 'is-disabled', 'is-required', 'value'],
       childList: true,
       subtree: true,
     });
@@ -110,6 +130,8 @@ export class ZweCheckboxGroup {
   }
 
   componentWillLoad() {
+    validationService.listen();
+
     if (!this.value) {
       this.adopt([]);
     }
@@ -140,6 +162,7 @@ export class ZweCheckboxGroup {
 
   formResetCallback() {
     this.value = this.startValue;
+    this.isErrorVisible = false;
   }
 
   formStateRestoreCallback(state: string) {
@@ -192,19 +215,19 @@ export class ZweCheckboxGroup {
 
     this.internals.setFormValue(data, JSON.stringify(this.value ?? []));
 
-    if (
-      this.isRequired &&
-      !isOff &&
-      !options.some(option => this.isIncluded(option))
-    ) {
-      this.internals.setValidity(
-        { valueMissing: true },
-        requiredMessage('radio'),
-        enabled[0],
-      );
-    } else {
-      this.internals.setValidity({});
-    }
+    const isMissing =
+      this.isRequired && !options.some(option => this.isIncluded(option));
+
+    // A single box can be required too, and leaves its error to the group.
+    const missing = enabled.find(
+      option => option.isRequired && !this.isIncluded(option),
+    );
+
+    setProblem(
+      this,
+      !isOff && (isMissing || missing) ? 'required' : undefined,
+      missing ?? enabled[0],
+    );
   }
 
   // The event of a checkbox doesn't bubble, but it does pass the group on its way down.
@@ -218,6 +241,16 @@ export class ZweCheckboxGroup {
     this.zweChange.emit({ value: this.value ?? [] });
   }
 
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    onInvalid(this, event);
+  }
+
+  @Listen('focusout')
+  onLeave(event: FocusEvent) {
+    onLeave(this, event);
+  }
+
   render() {
     const isOff = this.isOff();
     const isButtonLook = areButtons(this.variant);
@@ -228,10 +261,11 @@ export class ZweCheckboxGroup {
         <div
           class="group"
           role="group"
-          // Focusable from code, so that the browser can go here when a required choice is missing.
+          // Focusable from code, so that people get here when a required choice is missing.
           tabindex={-1}
           aria-labelledby={this.label ? 'label' : undefined}
           aria-disabled={isOff ? 'true' : undefined}
+          aria-describedby="errors"
           onFocus={() => this.focusFirst()}
         >
           {this.label && (
@@ -256,6 +290,8 @@ export class ZweCheckboxGroup {
 
             <slot></slot>
           </div>
+
+          <FormErrors field={this}></FormErrors>
         </div>
       </Host>
     );

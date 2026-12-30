@@ -12,15 +12,17 @@ It takes part in a surrounding form like the browser's own radio buttons.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                                                               | Type                                                                                      | Default     |
-| ------------- | ------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------- |
-| `isDisabled`  | `is-disabled` | Stops people from changing it, and leaves it out of the form.                                             | `boolean`                                                                                 | `false`     |
-| `isRequired`  | `is-required` | Whether the form can only be sent when an option is chosen.                                               | `boolean`                                                                                 | `false`     |
-| `label`       | `label`       | Label above the options. Screen readers announce it with them, so always set it.                          | `string`                                                                                  | `''`        |
-| `name`        | `name`        | Name of the field in the form.                                                                            | `string \| undefined`                                                                     | `undefined` |
-| `orientation` | `orientation` | Puts the options below each other or next to each other. By default, only buttons are next to each other. | `"column" \| "row" \| undefined`                                                          | `undefined` |
-| `value`       | `value`       | The value of the chosen option. Starts with the option that has `is-checked`.                             | `string \| undefined`                                                                     | `undefined` |
-| `variant`     | `variant`     | Shows the options as buttons. Merged ones have no gap, and go below each other when a row doesn't fit.    | `"buttons" \| "default" \| "merged-buttons" \| "small-buttons" \| "small-merged-buttons"` | `'default'` |
+| Property        | Attribute     | Description                                                                                               | Type                                                                                      | Default     |
+| --------------- | ------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------- |
+| `errorMessages` | --            | Your own texts for errors, by type, such as `required`.                                                   | `Partial<Record<FormErrorType, string>> & Record<string, string> \| undefined`            | `undefined` |
+| `errors`        | `errors`      | Errors to show below the group, for example from a server: a text, or a list from code.                   | `FormError[] \| string \| undefined`                                                      | `undefined` |
+| `isDisabled`    | `is-disabled` | Stops people from changing it, and leaves it out of the form.                                             | `boolean`                                                                                 | `false`     |
+| `isRequired`    | `is-required` | Whether the form can only be sent when an option is chosen.                                               | `boolean`                                                                                 | `false`     |
+| `label`         | `label`       | Label above the options. Screen readers announce it with them, so always set it.                          | `string`                                                                                  | `''`        |
+| `name`          | `name`        | Name of the field in the form.                                                                            | `string \| undefined`                                                                     | `undefined` |
+| `orientation`   | `orientation` | Puts the options below each other or next to each other. By default, only buttons are next to each other. | `"column" \| "row" \| undefined`                                                          | `undefined` |
+| `value`         | `value`       | The value of the chosen option. Starts with the option that has `is-checked`.                             | `string \| undefined`                                                                     | `undefined` |
+| `variant`       | `variant`     | Shows the options as buttons. Merged ones have no gap, and go below each other when a row doesn't fit.    | `"buttons" \| "default" \| "merged-buttons" \| "small-buttons" \| "small-merged-buttons"` | `'default'` |
 
 
 ## Events
@@ -39,10 +41,11 @@ It takes part in a surrounding form like the browser's own radio buttons.
 
 ## Shadow Parts
 
-| Part        | Description                  |
-| ----------- | ---------------------------- |
-| `"label"`   | The label above the options. |
-| `"options"` | The box around the options.  |
+| Part        | Description                   |
+| ----------- | ----------------------------- |
+| `"errors"`  | The errors below the options. |
+| `"label"`   | The label above the options.  |
+| `"options"` | The box around the options.   |
 
 
 ----------------------------------------------

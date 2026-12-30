@@ -5,12 +5,20 @@ import {
   Event,
   type EventEmitter,
   Host,
+  Listen,
   Prop,
   State,
   Watch,
   h,
 } from '@stencil/core';
+import type {
+  FormError,
+  FormErrorMessages,
+  FormErrorType,
+} from '@models/form.model';
+import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
+import { FormErrors, hasErrors, onInvalid, onLeave } from '@utils/form-errors';
 import type {
   ToggleChangeDetail,
   ToggleLabelPosition,
@@ -24,6 +32,7 @@ import type {
  * @part track - The track that the thumb moves in.
  * @part thumb - The round thumb.
  * @part label - The label next to the switch.
+ * @part errors - The errors below it.
  */
 @Component({
   tag: 'zwe-toggle',
@@ -57,17 +66,30 @@ export class ZweToggle {
   /** Whether the form can only be sent when the toggle is on. */
   @Prop({ reflect: true }) isRequired = false;
 
+  /** Errors to show below the toggle, for example from a server: a text, or a list from code. */
+  @Prop() errors?: string | FormError[];
+
+  /** Your own texts for errors, by type, such as `required`. */
+  @Prop() errorMessages?: FormErrorMessages;
+
   /** Whether a `<fieldset disabled>` around it turns it off. */
   @State() isFieldsetDisabled = false;
+
+  /** Whether people see what is wrong. That is after they left the toggle or tried to send the form. */
+  @State() isErrorVisible = false;
 
   /** Fires after a person turns it on or off, not after a change from code. It doesn't bubble. */
   @Event({ bubbles: false, cancelable: false, composed: false })
   zweChange!: EventEmitter<ToggleChangeDetail>;
 
+  /** What is wrong, also while people don't see it yet. */
+  problem?: FormErrorType;
+
   private input?: HTMLInputElement;
   private wasChecked = false;
 
   componentWillLoad() {
+    validationService.listen();
     this.wasChecked = this.isChecked;
   }
 
@@ -88,6 +110,7 @@ export class ZweToggle {
 
   formResetCallback() {
     this.isChecked = this.wasChecked;
+    this.isErrorVisible = false;
   }
 
   formStateRestoreCallback(state: string) {
@@ -100,12 +123,22 @@ export class ZweToggle {
   @Watch('isRequired')
   @Watch('isFieldsetDisabled')
   updateForm() {
-    updateCheckedForm(this.internals, this.input, {
+    updateCheckedForm(this, this.input, {
       value: this.value,
       isChecked: this.isChecked,
       isRequired: this.isRequired,
       isOff: this.isOff(),
     });
+  }
+
+  @Listen('invalid')
+  onInvalid(event: Event) {
+    onInvalid(this, event);
+  }
+
+  @Listen('focusout')
+  onLeave(event: FocusEvent) {
+    onLeave(this, event);
   }
 
   render() {
@@ -117,6 +150,7 @@ export class ZweToggle {
           class={{
             choice: true,
             '--disabled': isOff,
+            '--error': hasErrors(this),
             '--label-start': this.labelPosition === 'start',
           }}
         >
@@ -133,6 +167,8 @@ export class ZweToggle {
               aria-label={this.label || undefined}
               disabled={isOff}
               required={this.isRequired}
+              aria-invalid={hasErrors(this) ? 'true' : undefined}
+              aria-describedby="errors"
               onChange={() => this.onChange()}
             />
 
@@ -143,6 +179,8 @@ export class ZweToggle {
             <slot>{this.label}</slot>
           </span>
         </label>
+
+        <FormErrors field={this}></FormErrors>
       </Host>
     );
   }

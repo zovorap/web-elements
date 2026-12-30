@@ -1,6 +1,7 @@
 // What checkboxes, radio buttons, their groups and toggles have in common. Only mixins, so it adds no CSS by itself.
-// $name is the element's name in its own variables, such as `checkbox` in --zwe-checkbox-color.
+// $name is the element's name in its own variables, such as `checkbox` in --zwe-checkbox-active-color.
 
+@use "@styles/form-errors/form-errors";
 @use "@theme/tokens";
 
 // Between a box and its label.
@@ -10,8 +11,8 @@ $label-space: tokens.space(2);
 $button-radius: var(--zwe-radius, 0.25rem);
 
 // Without a theme, these two stay readable on each other on any page.
-@function color($name) {
-  @return var(--zwe-#{$name}-color, var(--zwe-color-accent, CanvasText));
+@function active-color($name) {
+  @return var(--zwe-#{$name}-active-color, var(--zwe-color-accent, CanvasText));
 }
 
 @function mark-color($name) {
@@ -40,6 +41,8 @@ $button-radius: var(--zwe-radius, 0.25rem);
   :host([hidden]) {
     display: none;
   }
+
+  @include form-errors.errors;
 }
 
 // The row with the box and the label.
@@ -53,6 +56,10 @@ $button-radius: var(--zwe-radius, 0.25rem);
   &.--disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  &.--error :is(.box, .track) {
+    border-color: tokens.$color-error;
   }
 }
 
@@ -77,16 +84,16 @@ $button-radius: var(--zwe-radius, 0.25rem);
 }
 
 @mixin box-hovered($name) {
-  border-color: color($name);
+  border-color: active-color($name);
 }
 
 @mixin box-checked($name) {
-  border-color: color($name);
-  background-color: color($name);
+  border-color: active-color($name);
+  background-color: active-color($name);
 }
 
 @mixin focused($name) {
-  outline: 2px solid color($name);
+  outline: 2px solid active-color($name);
   outline-offset: 2px;
 }
 
@@ -282,4 +289,6 @@ $button-radius: var(--zwe-radius, 0.25rem);
       gap: 0;
     }
   }
+
+  @include form-errors.errors;
 }

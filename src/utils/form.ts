@@ -1,35 +1,26 @@
-import type { CheckedFormState, ChoiceElement } from '@models/form.model';
-
-/** The browser's own message for a required field without a value, in the language of the browser. */
-export function requiredMessage(type: 'checkbox' | 'radio') {
-  const input = document.createElement('input');
-  input.type = type;
-  input.name = type;
-  input.required = true;
-
-  return input.validationMessage;
-}
+import type {
+  CheckedFormState,
+  ChoiceElement,
+  FormField,
+} from '@models/form.model';
+import { setProblem } from '@utils/form-errors';
 
 /** Gives the form the value and the validity of a field that is either checked or not. */
 export function updateCheckedForm(
-  internals: ElementInternals,
+  field: FormField,
   input: HTMLInputElement | undefined,
   { value, isChecked, isRequired, isOff }: CheckedFormState,
 ) {
-  internals.setFormValue(
+  field.internals.setFormValue(
     isChecked && !isOff ? (value ?? 'on') : null,
     isChecked ? 'checked' : 'unchecked',
   );
 
-  if (isRequired && !isChecked && !isOff) {
-    internals.setValidity(
-      { valueMissing: true },
-      requiredMessage('checkbox'),
-      input,
-    );
-  } else {
-    internals.setValidity({});
-  }
+  setProblem(
+    field,
+    isRequired && !isChecked && !isOff ? 'required' : undefined,
+    input,
+  );
 }
 
 /** The options of a group, at any depth, but not the ones of another group inside it. */

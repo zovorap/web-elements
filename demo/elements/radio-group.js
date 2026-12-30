@@ -113,7 +113,7 @@ group.addEventListener('zweChange', event => {
       html: `
 <style>
   .plum {
-    --zwe-radio-button-color: #7a2f6b;
+    --zwe-radio-button-active-color: #7a2f6b;
     --zwe-radio-button-mark-color: #ffd84d;
     --zwe-radio-button-size: 1.75rem;
   }
@@ -140,6 +140,6 @@ group.addEventListener('zweChange', event => {
     'The whole label can be clicked, not only the circle.',
     'To leave out a visible label, set `label` anyway and hide it with `::part(label) { display: none; }`. Screen readers still announce it.',
     'Choose an option in advance when one fits most people. It can be changed, but not cleared, like the radio buttons of the browser.',
-    'A missing required choice shows the message of the browser, in its language. Say in the label that a group is required.',
+    'A missing required choice shows an error below it, when people leave it or send the form. The [input](#input) page shows how to change the text. Say in the label that a group is required.',
   ],
 };
