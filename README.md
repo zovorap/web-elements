@@ -21,6 +21,7 @@ Try them on the [demo page](https://webelements.web.app).
 | Input          | `zwe-input`                           |
 | Message        | `zwe-message`                         |
 | Multiselect    | `zwe-multiselect`                     |
+| Pill           | `zwe-pill`                            |
 | Popover        | `zwe-popover`                         |
 | Select         | `zwe-select`                          |
 | Tabs           | `zwe-tabs`, `zwe-tab`                 |
@@ -783,6 +784,23 @@ A form with `method="dialog"` also closes it, [as in a dialog](#dialog). From co
 
 Set the largest width with `--zwe-popover-width`. It never gets wider than the screen.
 
+## Pill
+
+A word or a number in a small round box, such as a status or a count:
+
+```html
+<zwe-pill>Draft</zwe-pill>
+<zwe-pill type="success" icon="check">Paid</zwe-pill>
+```
+
+`type` sets the color: `neutral` (default), `info`, `success`, `warning` or `error`, in the same colors as a [message](#toast-and-message). Screen readers don't announce the color or the icon, so the text has to say what it means.
+
+A pill only shows something, so people can't click it, select it or remove it. For a choice, use a [checkbox or radio group](#checkboxes-and-radio-buttons) with buttons. To explain a pill, put a [tooltip](#tooltip) around it. The keyboard can reach it then.
+
+Keep it to one or two words. It stays on one line, and a text that doesn't fit is cut off. It has the same size everywhere, also in a large heading, and is never bold. The size is in `rem`, so it follows the text size that people set in their browser. To change it, use `::part(pill)`. If your headings have their own font, set `--zwe-font-family`, so that a pill in a heading doesn't use it.
+
+Change the colors of a type with `--zwe-pill-success-color` and `--zwe-pill-success-background`, for example. With only a color, the background is a light tint of it.
+
 ## Icons
 
 ```html
@@ -831,7 +849,7 @@ Each component keeps its tests and snapshots in its own `test` folder. Tests imp
 
 Shared theme variables live in `src/assets/styles/theme/tokens.scss`. An element reads its own variable first and falls back to the shared one, for example `var(--zwe-accordion-icon-color, tokens.$color-accent)`. Use `tokens.space(3)` for spacing. The colors of the light and dark themes are in `src/assets/styles/theme/theme.scss`.
 
-Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So does `message/message.scss` for toasts and messages.
+Styles that need no component live in `src/assets/styles`, each in its own folder with its tests, such as `button/button.scss`. List them in `src/assets/styles/styles.scss`, which becomes `theme.css`. `choice/choice.scss` is different: it only holds mixins that checkboxes, radio buttons and toggles share. So does `message/message.scss` for toasts and messages, and pills take their colors from it.
 
 Fields read their default look from `formService`, with `variant` on top. A new kind of field can use the same mixin, `src/components/_internal/field/field.scss`, and the same `FieldVariant`.
 

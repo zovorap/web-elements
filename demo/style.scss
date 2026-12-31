@@ -10,6 +10,8 @@
   --line: light-dark(#dcdcde, #3f4045);
   --field: light-dark(#d6f2ef, #17423f);
   --code: light-dark(#f4f4f5, #2b2c30);
+  // Without it, an element in a heading would have the font of the heading.
+  --zwe-font-family: Inter, system-ui, sans-serif;
   --display: "Space Grotesk", "Arial Black", sans-serif;
   --bar: 60px;
   // The space that the menu takes next to the page.
@@ -36,7 +38,7 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--zwe-font-family);
   overflow-x: clip;
 }
 
@@ -416,16 +418,6 @@ legend {
   color: var(--zwe-color-accent);
   font-size: 1.25em;
   vertical-align: -0.2em;
-}
-
-// A small box with a word that has a tooltip. Without a border or a pointer, because it is not a button.
-.pill {
-  padding: 2px 12px;
-  border-radius: 999px;
-  background: color-mix(in srgb, currentColor 10%, transparent);
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: default;
 }
 
 .gallery {

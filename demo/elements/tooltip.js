@@ -1,3 +1,4 @@
+import '@zovorap/web-elements/components/zwe-pill.js';
 import '@zovorap/web-elements/components/zwe-tooltip.js';
 
 const SIDES = [
@@ -9,7 +10,7 @@ const SIDES = [
 
 const placementBox = placement => `
   <zwe-tooltip content="This text is long enough to show which edges line up" placement="${placement}" style="--zwe-tooltip-width: 11rem">
-    <span class="pill">${placement}</span>
+    <zwe-pill>${placement}</zwe-pill>
   </zwe-tooltip>`;
 
 export default {
@@ -99,15 +100,15 @@ export default {
       ).join(''),
       code: `
 <zwe-tooltip content="In the middle above the text" placement="top">
-  <span>top</span>
+  <zwe-pill>top</zwe-pill>
 </zwe-tooltip>
 
 <zwe-tooltip content="Starts where the text starts" placement="top-start">
-  <span>top-start</span>
+  <zwe-pill>top-start</zwe-pill>
 </zwe-tooltip>
 
 <zwe-tooltip content="After the text, with the tops at the same height" placement="end-top">
-  <span>end-top</span>
+  <zwe-pill>end-top</zwe-pill>
 </zwe-tooltip>`,
     },
     {
@@ -116,26 +117,26 @@ export default {
       html: `
 <div class="row">
   <zwe-tooltip content="Close to it" distance="0">
-    <span class="pill">0</span>
+    <zwe-pill>0</zwe-pill>
   </zwe-tooltip>
   <zwe-tooltip content="Further away" distance="20">
-    <span class="pill">20</span>
+    <zwe-pill>20</zwe-pill>
   </zwe-tooltip>
   <zwe-tooltip content="Over the edge" distance="-10">
-    <span class="pill">-10</span>
+    <zwe-pill>-10</zwe-pill>
   </zwe-tooltip>
 </div>`,
       code: `
 <zwe-tooltip content="Close to it" distance="0">
-  <span>0</span>
+  <zwe-pill>0</zwe-pill>
 </zwe-tooltip>
 
 <zwe-tooltip content="Further away" distance="20">
-  <span>20</span>
+  <zwe-pill>20</zwe-pill>
 </zwe-tooltip>
 
 <zwe-tooltip content="Over the edge" distance="-10">
-  <span>-10</span>
+  <zwe-pill>-10</zwe-pill>
 </zwe-tooltip>`,
     },
     {

@@ -35,6 +35,7 @@ export type {
   InputIconPosition,
   InputType,
 } from './models/input.model';
+export type { PillType } from './models/pill.model';
 export type {
   PopoverBeforeCloseDetail,
   PopoverCloseDetail,

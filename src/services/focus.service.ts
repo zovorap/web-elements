@@ -6,9 +6,12 @@ const FOCUSABLE =
 const ACTION =
   'a[href], button, summary, [role="button"], [role="link"], [role="menuitem"], [role="option"], [role="tab"]';
 
-/** Custom elements take care of the focus themselves. An icon is the only one of ours that never has it. */
+/** Our own elements that only show something, so they never have the focus. */
+const DISPLAY_TAGS = new Set(['zwe-icon', 'zwe-pill']);
+
+/** Custom elements take care of the focus themselves, apart from those that only show something. */
 export const isOtherElement = ({ localName }: Element) =>
-  localName.includes('-') && localName !== 'zwe-icon';
+  localName.includes('-') && !DISPLAY_TAGS.has(localName);
 
 /**
  * Lets people reach something that can't have the focus itself, such as an icon or a text, because it has a tooltip or
