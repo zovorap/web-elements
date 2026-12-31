@@ -35,6 +35,8 @@
     "popup",
     "tooltip",
     "popover",
+    "pill",
+    "badge",
     "calendar",
     "datepicker",
     "spinner",

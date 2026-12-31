@@ -1,0 +1,71 @@
+/**
+ * @prop --zwe-pill-neutral-color: Color of the text and the icon of a `neutral` pill, and a light tint of it as the background.
+ * @prop --zwe-pill-info-color: The same for an `info` pill.
+ * @prop --zwe-pill-success-color: The same for a `success` pill.
+ * @prop --zwe-pill-warning-color: The same for a `warning` pill.
+ * @prop --zwe-pill-error-color: The same for an `error` pill.
+ * @prop --zwe-pill-neutral-background: Background of a `neutral` pill, instead of the tint.
+ * @prop --zwe-pill-info-background: Background of an `info` pill, instead of the tint.
+ * @prop --zwe-pill-success-background: Background of a `success` pill, instead of the tint.
+ * @prop --zwe-pill-warning-background: Background of a `warning` pill, instead of the tint.
+ * @prop --zwe-pill-error-background: Background of an `error` pill, instead of the tint.
+ */
+
+@use "@styles/message/message";
+@use "@theme/tokens";
+
+$text: var(--zwe-color-text, CanvasText);
+$radius: 999px;
+
+:host {
+  display: inline-flex;
+  // A grid or a flex box of the page would otherwise stretch it.
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  // Puts the middle of its capitals at the middle of those around it. Capitals are about 0.72em high.
+  vertical-align: calc(0.36em - 0.36 * 0.875rem);
+  // For the focus ring, when it has a tooltip.
+  border-radius: $radius;
+  font-family: tokens.$font-family;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.pill {
+  @include message.colors(pill);
+  @include message.type(pill, neutral, $text, $text, 10%, 16%);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: tokens.space(1);
+  min-inline-size: 0;
+  padding: tokens.space(0.25) tokens.space(2.5);
+  // Only visible in high contrast mode, where backgrounds disappear.
+  border: 1px solid transparent;
+  border-radius: $radius;
+  // The same everywhere, whatever the text around it looks like, such as a heading.
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  // Makes the pill 24px high. With a fraction of a pixel, browsers round the box and the text differently, and then the
+  // text is not in the middle.
+  line-height: 1.25rem;
+
+  // A word is easy to read in orange. Only the long text of a message is gray.
+  &.--warning {
+    color: var(--tone);
+  }
+}
+
+.text {
+  // The position of the pill counts from its text. Otherwise, it would count from the icon.
+  align-self: baseline;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

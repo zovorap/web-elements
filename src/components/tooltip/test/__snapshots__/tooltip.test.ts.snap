@@ -67,6 +67,32 @@ exports[`markup > matches the snapshot: icon button 1`] = `
 </zwe-tooltip>
 `;
 
+exports[`markup > matches the snapshot: pill 1`] = `
+<zwe-tooltip content="Help" delay="0" class="hydrated">
+  <mock:shadow-root>
+    <slot class="--made-reachable"></slot>
+    <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+      <div class="html">
+        <slot name="html"></slot>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <zwe-pill tabindex="0" aria-description="Help" type="neutral" class="hydrated">
+    <mock:shadow-root>
+      <span part="pill" class="pill --neutral">
+        <span part="text" class="text">
+          <slot></slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+    Text
+  </zwe-pill>
+  <div class="zwe-html" slot="html">
+    Help
+  </div>
+</zwe-tooltip>
+`;
+
 exports[`markup > matches the snapshot: text 1`] = `
 <zwe-tooltip content="Help" delay="0" class="hydrated">
   <mock:shadow-root>

@@ -20,6 +20,7 @@ import { IconName } from "./models/icon.model";
 import { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
 import { MessageType } from "./models/message.model";
 import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
+import { PillType } from "./models/pill.model";
 import { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
 import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
@@ -41,6 +42,7 @@ export { IconName } from "./models/icon.model";
 export { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
 export { MessageType } from "./models/message.model";
 export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
+export { PillType } from "./models/pill.model";
 export { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
 export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
@@ -756,6 +758,20 @@ export namespace Components {
           * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
          */
         "variant"?: FieldVariant;
+    }
+    /**
+     * A word or a number in a small round box, such as a status or a count. It only shows something: people can't click it.
+     */
+    interface ZwePill {
+        /**
+          * An icon before the text.
+         */
+        "icon"?: IconName;
+        /**
+          * What it means. Sets the color, which is not announced, so the text has to say it too.
+          * @default 'neutral'
+         */
+        "type": PillType;
     }
     /**
      * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
@@ -1496,6 +1512,15 @@ declare global {
         prototype: HTMLZweMultiselectElement;
         new (): HTMLZweMultiselectElement;
     };
+    /**
+     * A word or a number in a small round box, such as a status or a count. It only shows something: people can't click it.
+     */
+    interface HTMLZwePillElement extends Components.ZwePill, HTMLStencilElement {
+    }
+    var HTMLZwePillElement: {
+        prototype: HTMLZwePillElement;
+        new (): HTMLZwePillElement;
+    };
     interface HTMLZwePopoverElementEventMap {
         "zweOpen": void;
         "zweBeforeClose": PopoverBeforeCloseDetail;
@@ -1707,6 +1732,7 @@ declare global {
         "zwe-input": HTMLZweInputElement;
         "zwe-message": HTMLZweMessageElement;
         "zwe-multiselect": HTMLZweMultiselectElement;
+        "zwe-pill": HTMLZwePillElement;
         "zwe-popover": HTMLZwePopoverElement;
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
@@ -2521,6 +2547,20 @@ declare namespace LocalJSX {
         "variant"?: FieldVariant;
     }
     /**
+     * A word or a number in a small round box, such as a status or a count. It only shows something: people can't click it.
+     */
+    interface ZwePill {
+        /**
+          * An icon before the text.
+         */
+        "icon"?: IconName;
+        /**
+          * What it means. Sets the color, which is not announced, so the text has to say it too.
+          * @default 'neutral'
+         */
+        "type"?: PillType;
+    }
+    /**
      * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
      * that. The rest of the page still works while it is open. For a short text on hover, use `zwe-tooltip`.
      * Long content scrolls, while the heading stays visible.
@@ -3198,6 +3238,10 @@ declare namespace LocalJSX {
         "isRequired": boolean;
         "errors": string | FormError[];
     }
+    interface ZwePillAttributes {
+        "type": PillType;
+        "icon": IconName;
+    }
     interface ZwePopoverAttributes {
         "isOpen": boolean;
         "heading": string;
@@ -3311,6 +3355,7 @@ declare namespace LocalJSX {
         "zwe-input": Omit<ZweInput, keyof ZweInputAttributes> & { [K in keyof ZweInput & keyof ZweInputAttributes]?: ZweInput[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `attr:${K}`]?: ZweInputAttributes[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `prop:${K}`]?: ZweInput[K] };
         "zwe-message": Omit<ZweMessage, keyof ZweMessageAttributes> & { [K in keyof ZweMessage & keyof ZweMessageAttributes]?: ZweMessage[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `attr:${K}`]?: ZweMessageAttributes[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `prop:${K}`]?: ZweMessage[K] };
         "zwe-multiselect": Omit<ZweMultiselect, keyof ZweMultiselectAttributes> & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes]?: ZweMultiselect[K] } & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes as `attr:${K}`]?: ZweMultiselectAttributes[K] } & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes as `prop:${K}`]?: ZweMultiselect[K] };
+        "zwe-pill": Omit<ZwePill, keyof ZwePillAttributes> & { [K in keyof ZwePill & keyof ZwePillAttributes]?: ZwePill[K] } & { [K in keyof ZwePill & keyof ZwePillAttributes as `attr:${K}`]?: ZwePillAttributes[K] } & { [K in keyof ZwePill & keyof ZwePillAttributes as `prop:${K}`]?: ZwePill[K] };
         "zwe-popover": Omit<ZwePopover, keyof ZwePopoverAttributes> & { [K in keyof ZwePopover & keyof ZwePopoverAttributes]?: ZwePopover[K] } & { [K in keyof ZwePopover & keyof ZwePopoverAttributes as `attr:${K}`]?: ZwePopoverAttributes[K] } & { [K in keyof ZwePopover & keyof ZwePopoverAttributes as `prop:${K}`]?: ZwePopover[K] };
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
@@ -3388,6 +3433,10 @@ declare module "@stencil/core" {
              * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
              */
             "zwe-multiselect": LocalJSX.IntrinsicElements["zwe-multiselect"] & JSXBase.HTMLAttributes<HTMLZweMultiselectElement>;
+            /**
+             * A word or a number in a small round box, such as a status or a count. It only shows something: people can't click it.
+             */
+            "zwe-pill": LocalJSX.IntrinsicElements["zwe-pill"] & JSXBase.HTMLAttributes<HTMLZwePillElement>;
             /**
              * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
              * that. The rest of the page still works while it is open. For a short text on hover, use `zwe-tooltip`.

@@ -5,6 +5,7 @@ import '@stencil/vitest';
 import '@components/dialog/dialog';
 import '@components/icon/icon';
 import '@components/input/input';
+import '@components/pill/pill';
 import '@components/select/select';
 import '@components/checkbox/checkbox';
 import '@components/tooltip/tooltip';
@@ -69,6 +70,7 @@ describe('markup', () => {
     ['icon button', ICON_BUTTON],
     ['icon', ICON],
     ['text', '<span>Text</span>'],
+    ['pill', '<zwe-pill>Text</zwe-pill>'],
   ])('matches the snapshot: %s', async (_name, content) => {
     const { tooltip } = await mount(content);
     expect(tooltip).toMatchSnapshot();
@@ -120,11 +122,19 @@ describe('mouse', () => {
   });
 
   it('still shows after a click during the delay', async () => {
-    const { tooltip, trigger } = await mount(BUTTON, 'delay="300"');
-    await userEvent.hover(trigger);
-    await userEvent.click(trigger);
-    expect(isShown(tooltip)).toBe(false);
-    await vi.waitFor(() => expect(isShown(tooltip)).toBe(true));
+    // So long that a busy computer can't be slower with the click. The test doesn't wait for it.
+    const { tooltip, trigger } = await mount(BUTTON, 'delay="60000"');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    try {
+      await userEvent.hover(trigger);
+      await userEvent.click(trigger);
+      expect(isShown(tooltip)).toBe(false);
+      vi.advanceTimersByTime(60000);
+      expect(isShown(tooltip)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('hides after a click on a button that already had the keyboard focus', async () => {
