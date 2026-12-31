@@ -25,6 +25,8 @@ import type {
 } from '@models/form.model';
 import { dropdownService } from '@services/dropdown.service';
 import { formService } from '@services/form.service';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
+import { updateTooltipIcon } from '@components/_internal/label-tooltip/label-tooltip';
 import { validationService } from '@services/validation.service';
 import { Field, hasContent, isOff } from '@components/_internal/field/field';
 import {
@@ -69,6 +71,12 @@ export class ZweDatepicker {
 
   /** Label text. */
   @Prop() label = '';
+
+  /**
+   * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation.
+   * It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+   */
+  @Prop() tooltip?: string | LabelTooltipOptions;
 
   /** Name of the field in the form. */
   @Prop({ reflect: true }) name?: string;
@@ -348,6 +356,10 @@ export class ZweDatepicker {
       event.preventDefault();
       this.close();
     }
+  }
+
+  componentWillRender() {
+    updateTooltipIcon(this);
   }
 
   render() {

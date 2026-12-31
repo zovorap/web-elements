@@ -103,9 +103,7 @@
 
   margin-block-start: tokens.space(1);
 
-  &.--html {
-    @include message.html;
-  }
+  @include message.html;
 }
 
 .actions {

@@ -34,6 +34,8 @@ $shadow-raised:
 $font-family: var(--zwe-font-family, inherit);
 $radius: var(--zwe-radius, 0);
 $duration: var(--zwe-duration, 200ms);
+// A tooltip icon next to a label. Larger than the text, so that its sign is easy to see.
+$help-icon-size: 1.25em;
 
 @function space($multiple) {
   @return calc(var(--zwe-space, 0.25rem) * #{$multiple});

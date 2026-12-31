@@ -20,6 +20,8 @@ import type {
 } from '@models/form.model';
 import type { TextareaChangeDetail } from '@models/textarea.model';
 import { formService } from '@services/form.service';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
+import { updateTooltipIcon } from '@components/_internal/label-tooltip/label-tooltip';
 import { validationService } from '@services/validation.service';
 import { hasContent } from '@components/_internal/field/field';
 import { onInvalid, onLeave } from '@utils/form-errors';
@@ -52,6 +54,12 @@ export class ZweTextarea {
 
   /** Label text. */
   @Prop() label = '';
+
+  /**
+   * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation.
+   * It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+   */
+  @Prop() tooltip?: string | LabelTooltipOptions;
 
   /** Name of the field in the form. */
   @Prop({ reflect: true }) name?: string;
@@ -198,6 +206,10 @@ export class ZweTextarea {
   @Listen('focusout')
   onLeave(event: FocusEvent) {
     onLeave(this, event);
+  }
+
+  componentWillRender() {
+    updateTooltipIcon(this);
   }
 
   render() {

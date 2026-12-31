@@ -3,6 +3,7 @@
 
 @use "@styles/choice/choice";
 @use "@components/_internal/form-errors/form-errors";
+@use "@components/_internal/label-tooltip/label-tooltip";
 @use "@theme/tokens";
 
 // Light enough for a hint, and still readable. A field with a background of its own needs a bit more.
@@ -43,6 +44,8 @@ $color-shade: color-mix(in srgb, currentColor 6%, transparent);
       display: none;
     }
   }
+
+  @include label-tooltip.label-line;
 
   .required {
     margin-inline-start: tokens.space(1);

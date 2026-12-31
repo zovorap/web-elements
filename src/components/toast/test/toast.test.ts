@@ -56,8 +56,10 @@ describe('markup', () => {
     'matches the snapshot: %s',
     async type => {
       const { toast, all, show } = await mount();
-      await show({ type, text: 'All changes are saved.' });
+      await show({ type, content: 'All changes are saved.' });
       all('.toast')[0].id = 'id';
+      all('slot')[0].setAttribute('name', 'id');
+      toast.querySelector('.zwe-html')!.slot = 'id';
       expect(toast).toMatchSnapshot();
     },
   );
@@ -73,7 +75,7 @@ describe('markup', () => {
 
   it('matches the snapshot: html', async () => {
     const { toast, all, show } = await mount();
-    await show({ text: 'Not shown', html: '<a href="/a">Open <b>it</b></a>' });
+    await show({ content: '<a href="/a">Open <b>it</b></a>' });
     all('.toast')[0].id = 'id';
     all('slot')[0].setAttribute('name', 'id');
     toast.querySelector('.zwe-html')!.slot = 'id';
@@ -83,15 +85,16 @@ describe('markup', () => {
   it('leaves out HTML that is not safe', async () => {
     const { toast, show } = await mount();
     await show({
-      html: '<a href="javascript:attack()" onclick="attack()">Hi</a><img src="x" onerror="attack()">',
+      content:
+        '<a href="javascript:attack()" onclick="attack()">Hi</a><img src="x" onerror="attack()">',
     });
     expect(toast.querySelector('.zwe-html')!.innerHTML).toBe('<a>Hi</a>');
   });
 
   it('removes the HTML of a message that closes, and only that', async () => {
     const { toast, show } = await mount();
-    const id = await show({ html: 'One' });
-    await show({ html: 'Two' });
+    const id = await show({ content: 'One' });
+    await show({ content: 'Two' });
     expect(toast.textContent).toBe('OneTwo');
     await toast.close(id);
     await wait();
@@ -100,7 +103,7 @@ describe('markup', () => {
 
   it('keeps the focus on a link when another message comes', async () => {
     const { toast, all, show } = await mount();
-    await show({ html: '<a href="#a">Open</a>' });
+    await show({ content: '<a href="#a">Open</a>' });
     const link = toast.querySelector('a')!;
     link.focus();
     await show();
@@ -108,11 +111,11 @@ describe('markup', () => {
     expect(document.activeElement).toBe(link);
   });
 
-  it('shows HTML in the title and the text as plain text', async () => {
-    const { all, show } = await mount();
-    await show({ title: '<b>Hi</b>', text: '<img src="x">' });
-    expect(all('b, img')).toEqual([]);
-    expect(all('.text')[0].textContent).toBe('<img src="x">');
+  it('shows HTML in the title as plain text', async () => {
+    const { toast, all, show } = await mount();
+    await show({ title: '<b>Hi</b>', content: '&lt;b>' });
+    expect(all('.title')[0].textContent).toBe('<b>Hi</b>');
+    expect(toast.querySelector('.zwe-html')!.textContent).toBe('<b>');
   });
 });
 
@@ -153,7 +156,7 @@ describe('several messages', () => {
 
   it('closes a message right after it was added', async () => {
     const { toast, log, titles } = await mount();
-    const id = await toast.show({ title: 'Quick', html: 'Hi' });
+    const id = await toast.show({ title: 'Quick', content: 'Hi' });
     await toast.close(id);
     await wait();
     expect(titles()).toEqual([]);
@@ -421,7 +424,7 @@ describe('keyboard', () => {
     origin.focus();
     await show({
       title: 'One',
-      html: '<a class="toast" href="#a">Open</a>',
+      content: '<a class="toast" href="#a">Open</a>',
       duration: 500,
     });
     await userEvent.keyboard('{Tab}');
@@ -448,7 +451,8 @@ describe('style', () => {
       'h1 { font-size: 90px; } .big { font-size: 40px; color: rgb(1, 2, 3); }';
     toast.before(style);
     await show({
-      html: '<h1>One</h1><h1 class="big">Two</h1><h1 class="big" style="font-size: 50px">Three</h1>',
+      content:
+        '<h1>One</h1><h1 class="big">Two</h1><h1 class="big" style="font-size: 50px">Three</h1>',
     });
     const [plain, big, inline] = [...toast.querySelectorAll('h1')].map(
       heading => getComputedStyle(heading),
@@ -466,7 +470,7 @@ describe('style', () => {
     style.textContent =
       '.cover { position: fixed; inset: -999px; z-index: 9999; }';
     toast.before(style);
-    await show({ html: 'Hi <a class="cover" href="#a">you</a>' });
+    await show({ content: 'Hi <a class="cover" href="#a">you</a>' });
     const link = toast.querySelector('a')!;
     const box = all('.text')[0].getBoundingClientRect();
     expect(document.elementFromPoint(box.x + 2, box.y + 2)).toBe(link);

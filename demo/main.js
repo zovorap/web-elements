@@ -249,6 +249,13 @@ document.querySelector('#links').innerHTML =
 document.querySelector('#main').innerHTML =
   startView + themingView + appStylesView + elements.map(elementView).join('');
 
+// What an example can only set from code.
+for (const el of elements) {
+  for (const example of el.examples) {
+    example.setUp?.(document.getElementById(`${el.id}-examples`));
+  }
+}
+
 /** The playground's current markup, without what the elements add to themselves. */
 function currentMarkup(live) {
   const copy = live.cloneNode(true);

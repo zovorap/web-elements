@@ -426,7 +426,7 @@ describe('on top of it', () => {
   });
 
   it('takes the toasts along, and gives them back', async () => {
-    await toastService.show({ title: 'Before', html: '<b>Hi</b>' });
+    await toastService.show({ title: 'Before', content: '<b>Hi</b>' });
     const toast = document.querySelector('zwe-toast')!;
     const { dialog, isShown, open } = await mount(NESTED);
     await open();

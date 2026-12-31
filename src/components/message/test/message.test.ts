@@ -26,22 +26,19 @@ describe('markup', () => {
     'matches the snapshot: %s',
     async type => {
       const { message } = await mount(
-        `<zwe-message type="${type}" heading="Saved" text="All of it."></zwe-message>`,
+        `<zwe-message type="${type}" heading="Saved" content="All of it."></zwe-message>`,
       );
       expect(message).toMatchSnapshot();
     },
   );
 
   it.each([
-    ['only text', '<zwe-message text="All of it."></zwe-message>'],
+    ['only text', '<zwe-message content="All of it."></zwe-message>'],
     [
       'rich text',
       '<zwe-message heading="Saved">All <b>of</b> it.</zwe-message>',
     ],
-    [
-      'html',
-      '<zwe-message text="Not shown" html="All &lt;b>of&lt;/b> it."></zwe-message>',
-    ],
+    ['html', '<zwe-message content="All &lt;b>of&lt;/b> it."></zwe-message>'],
   ])('matches the snapshot: %s', async (_name, html) => {
     const { message } = await mount(html);
     expect(message).toMatchSnapshot();
@@ -49,23 +46,25 @@ describe('markup', () => {
 
   it('shows new HTML, and only what is safe', async () => {
     const { message, box } = await mount(
-      '<zwe-message html="Hi"></zwe-message>',
+      '<zwe-message content="Hi"></zwe-message>',
     );
-    message.html =
+    message.content =
       '<a href="javascript:attack()" onclick="attack()">Hi</a><img src="x">';
     await wait();
     expect(message.children).toHaveLength(1);
     expect(message.children[0].innerHTML).toBe('<a>Hi</a>');
-    message.html = '';
-    message.text = 'Plain';
+    message.content = 'Plain, 2 &lt; 3';
+    await wait();
+    expect(message.children[0].textContent).toBe('Plain, 2 < 3');
+    message.content = '';
     await wait();
     expect(message.children).toHaveLength(0);
-    expect(box.querySelector('slot:not([name])')!.innerHTML).toBe('Plain');
+    expect(box.querySelector('.--empty')).not.toBeNull();
   });
 
   it('shows its own content instead of HTML', async () => {
     const { message, box } = await mount(
-      '<zwe-message html="Hidden">Hi</zwe-message>',
+      '<zwe-message content="Hidden">Hi</zwe-message>',
     );
     expect(message.querySelector('.zwe-html')!.checkVisibility()).toBe(false);
     message.firstChild!.remove();
@@ -75,7 +74,7 @@ describe('markup', () => {
   });
 
   it('shows HTML once in a copy', async () => {
-    const { message } = await mount('<zwe-message html="Hi"></zwe-message>');
+    const { message } = await mount('<zwe-message content="Hi"></zwe-message>');
     const copy = message.cloneNode(true) as HTMLElement;
     root.append(copy);
     await wait();
@@ -116,7 +115,7 @@ describe('style', () => {
         p { color: rgb(4, 5, 6); margin: 90px; }
         .note { color: rgb(1, 2, 3); }
       </style>
-      <zwe-message html="<p>One</p><p class='note'>Two</p>"></zwe-message>`,
+      <zwe-message content="<p>One</p><p class='note'>Two</p>"></zwe-message>`,
     );
     const [plain, note] = message.querySelectorAll('p');
     expect(getComputedStyle(plain).marginTop).toBe('0px');
@@ -126,7 +125,7 @@ describe('style', () => {
   it('has the same look inside the shadow DOM of another element', async () => {
     root.innerHTML = '<div></div>';
     const shadow = root.firstElementChild!.attachShadow({ mode: 'open' });
-    shadow.innerHTML = '<zwe-message html="<h1>Hi</h1>"></zwe-message>';
+    shadow.innerHTML = '<zwe-message content="<h1>Hi</h1>"></zwe-message>';
     await wait();
     const { fontSize } = getComputedStyle(shadow.querySelector('h1')!);
     expect(Number.parseFloat(fontSize)).toBeLessThan(25);

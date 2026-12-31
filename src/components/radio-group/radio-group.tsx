@@ -21,7 +21,12 @@ import {
 import type { ChoiceVariant } from '@models/button-group.model';
 import { isChecked, optionsOf, getValue } from '@utils/form';
 import { FormErrors } from '@components/_internal/form-errors/form-errors';
+import {
+  LabelLine,
+  updateTooltipIcon,
+} from '@components/_internal/label-tooltip/label-tooltip';
 import { hasErrors, onInvalid, onLeave, setProblem } from '@utils/form-errors';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
 import { validationService } from '@services/validation.service';
 import type {
   FormError,
@@ -63,6 +68,12 @@ export class ZweRadioGroup {
 
   /** Label above the options. Screen readers announce it with them, so always set it. */
   @Prop() label = '';
+
+  /**
+   * Explains the group on a question mark icon next to the label. Only use it for something that needs an explanation.
+   * It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+   */
+  @Prop() tooltip?: string | LabelTooltipOptions;
 
   /** Name of the field in the form. */
   @Prop({ reflect: true }) name?: string;
@@ -247,6 +258,10 @@ export class ZweRadioGroup {
     onLeave(this, event);
   }
 
+  componentWillRender() {
+    updateTooltipIcon(this);
+  }
+
   render() {
     const isOff = this.isOff();
 
@@ -264,15 +279,17 @@ export class ZweRadioGroup {
           aria-describedby="errors"
           onFocus={() => this.tabStop()?.focus()}
         >
-          {this.label && (
-            <span
-              id="label"
-              part="label"
-              class={{ label: true, '--disabled': isOff }}
-            >
-              {this.label}
-            </span>
-          )}
+          <LabelLine field={this}>
+            {this.label && (
+              <span
+                id="label"
+                part="label"
+                class={{ label: true, '--disabled': isOff }}
+              >
+                {this.label}
+              </span>
+            )}
+          </LabelLine>
 
           <div
             ref={box => (this.optionsBox = box)}

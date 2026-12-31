@@ -1,0 +1,51 @@
+// The question mark icon next to the label of a form element. Only mixins, so it adds no CSS by itself.
+
+@use "@theme/tokens";
+
+@mixin help {
+  .help {
+    flex: none;
+    display: grid;
+    align-content: center;
+    align-items: center;
+    // In the middle of the first line, also when the label has several lines. The icon never makes that line higher.
+    block-size: 1lh;
+    // Not a margin, so that people don't have to tap exactly on the icon.
+    padding-inline: tokens.space(1.5);
+    color: tokens.$color-accent;
+    cursor: default;
+
+    // An icon of the page, without the space above and below a line of text.
+    ::slotted(*) {
+      display: grid;
+      font-size: tokens.$help-icon-size;
+      line-height: 1;
+    }
+  }
+}
+
+// For a label above the element.
+@mixin label-line {
+  @include help;
+
+  .label-line {
+    display: flex;
+    align-items: start;
+    margin-block-end: tokens.space(1);
+
+    .label {
+      min-inline-size: 0;
+      margin-block-end: 0;
+    }
+
+    // Without a label, the icon starts where the field does.
+    .help:first-child,
+    .label.--empty + .help {
+      padding-inline-start: 0;
+    }
+
+    .label.--disabled + .help {
+      opacity: 0.5;
+    }
+  }
+}

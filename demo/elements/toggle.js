@@ -41,6 +41,12 @@ export default {
 </zwe-toggle>`,
     },
     {
+      title: 'Explanation next to the label',
+      text: 'With `tooltip`, there is an icon next to the label. A click on the icon leaves the toggle as it is.',
+      html: `
+<zwe-toggle label="Private mode" tooltip="Other people can not see when you are online"></zwe-toggle>`,
+    },
+    {
       title: 'In a form',
       text: 'While the toggle is on, the form sends its `value` under its `name`. With `is-required`, the form can only be sent when it is on.',
       html: `

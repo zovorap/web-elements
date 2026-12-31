@@ -25,6 +25,8 @@ import type {
   SelectOptionGroup,
 } from '@models/select.model';
 import { formService } from '@services/form.service';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
+import { updateTooltipIcon } from '@components/_internal/label-tooltip/label-tooltip';
 import { validationService } from '@services/validation.service';
 import { isOff } from '@components/_internal/field/field';
 import { onInvalid, setProblem } from '@utils/form-errors';
@@ -69,6 +71,12 @@ export class ZweMultiselect {
 
   /** Label text. */
   @Prop() label = '';
+
+  /**
+   * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation.
+   * It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+   */
+  @Prop() tooltip?: string | LabelTooltipOptions;
 
   /** Name of the field in the form. */
   @Prop({ reflect: true }) name?: string;
@@ -291,6 +299,10 @@ export class ZweMultiselect {
     );
 
     this.changeValue(kept.map(({ value }) => value));
+  }
+
+  componentWillRender() {
+    updateTooltipIcon(this);
   }
 
   render() {

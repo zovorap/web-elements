@@ -94,13 +94,13 @@ describe('show', () => {
     expect(await answer).toBe(undefined);
   });
 
-  it('shows text as written, and cleans HTML', async () => {
-    dialogService.show({ title: '<b>A</b>', text: '<img src="x">' });
-    dialogService.show({ title: 'B', html: '<b>Hi</b><img src="x">' });
+  it('shows the title as written, and cleans the content', async () => {
+    dialogService.show({ title: '<b>A</b>', content: 'Plain' });
+    dialogService.show({ title: 'B', content: '<b>Hi</b><img src="x">' });
     await wait();
     const [one, two] = dialogs();
     expect(one.shadowRoot!.querySelector('h2')!.textContent).toBe('<b>A</b>');
-    expect(one.textContent).toBe('<img src="x">');
+    expect(one.textContent).toBe('Plain');
     expect(two.querySelector('.zwe-html')!.innerHTML).toBe('<b>Hi</b>');
   });
 

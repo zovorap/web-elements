@@ -120,14 +120,12 @@ class DialogService {
     }
   }
 
-  private addContent(dialog: HTMLElement, { text, html }: DialogOptions) {
-    if (html) {
-      const content = createHtml(html, '');
+  private addContent(dialog: HTMLElement, { content }: DialogOptions) {
+    if (content) {
+      const element = createHtml(content, '');
       // Whatever its classes do, nothing in it can show outside this box.
-      content.style.contain = 'layout paint';
-      dialog.append(content);
-    } else if (text) {
-      dialog.append(text);
+      element.style.contain = 'layout paint';
+      dialog.append(element);
     }
   }
 

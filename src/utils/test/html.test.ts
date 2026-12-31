@@ -20,6 +20,15 @@ afterEach(() => {
   attack.mockReset();
 });
 
+describe('plain text', () => {
+  it('needs no parser, which Trusted Types can forbid', () => {
+    const parse = vi.spyOn(DOMParser.prototype, 'parseFromString');
+    expect(clean('Saved, 3 > 2')).toBe('Saved, 3 &gt; 2');
+    expect(parse).not.toHaveBeenCalled();
+    parse.mockRestore();
+  });
+});
+
 describe('what stays', () => {
   it.each([
     '<h1>1</h1><h2>2</h2><h3>3</h3><h4>4</h4><h5>5</h5><h6>6</h6>',
@@ -28,6 +37,7 @@ describe('what stays', () => {
     '<dl><dt>Name</dt><dd>Value</dd></dl>',
     '<b>1</b><strong>2</strong><i>3</i><em>4</em><u>5</u><code>6</code><span>7</span>',
     'Plain text, 2 &lt; 3 &amp; 4',
+    '<zwe-icon name="info" label="Note"></zwe-icon>',
   ])('keeps %s', html => {
     expect(clean(html)).toBe(html);
   });

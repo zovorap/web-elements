@@ -58,7 +58,7 @@ export default {
       html: `
 <div>
   <zwe-popover heading="How we calculate it">
-    <span slot="trigger">Your score is 720 <zwe-icon name="circle-question-mark"></zwe-icon></span>
+    <span slot="trigger">Your score is 720 <zwe-icon name="circle-question-mark-solid"></zwe-icon></span>
     We look at your payments of the last two years. <a href="#popover">Read more</a>
   </zwe-popover>
 </div>`,

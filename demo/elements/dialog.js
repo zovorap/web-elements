@@ -6,7 +6,7 @@ import '@zovorap/web-elements/components/zwe-select.js';
 async function deleteFile() {
   const isSure = await dialogService.confirm({
     title: 'Delete this file?',
-    text: 'You can not undo this.',
+    content: 'You can not undo this.',
     confirmLabel: 'Delete',
     variant: 'danger',
   });
@@ -19,7 +19,7 @@ async function deleteFile() {
 async function leavePage() {
   const answer = await dialogService.show({
     title: 'Save your changes?',
-    html: '<p>You changed <b>two</b> fields.</p>',
+    content: '<p>You changed <b>two</b> fields.</p>',
     actions: [
       { label: 'Discard', value: 'discard', variant: 'text' },
       { label: 'Save', value: 'save', variant: 'primary' },
@@ -106,8 +106,7 @@ export default {
   <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
   <tbody>
     ${option('title', 'The heading, as plain text. The only one you have to set.')}
-    ${option('text', 'More details, as plain text.')}
-    ${option('html', 'The same as <code>text</code>, but with links, lists, headings and other simple HTML. Shown instead of <code>text</code>. Not for text that a user typed.')}
+    ${option('content', 'More details: a text, or simple HTML with links, lists and headings. Escape text that a user typed.')}
     ${option('actions', 'Only for <code>show</code>. A button for each entry: its <code>label</code>, the <code>value</code> that <code>show</code> returns, and its <code>variant</code>, which is one of the looks of a <a href="#button">button</a>. By default one button that closes the dialog.')}
     ${option('confirmLabel', 'Only for <code>confirm</code>. Text of the button that says yes, <code>OK</code> by default.')}
     ${option('cancelLabel', 'Only for <code>confirm</code>. Text of the button that says no, <code>Cancel</code> by default.')}
@@ -129,7 +128,7 @@ import { dialogService } from '@zovorap/web-elements';
 
 const isSure = await dialogService.confirm({
   title: 'Delete this file?',
-  text: 'You can not undo this.',
+  content: 'You can not undo this.',
   confirmLabel: 'Delete',
   variant: 'danger',
 });
@@ -148,7 +147,7 @@ if (isSure) {
       code: `
 const answer = await dialogService.show({
   title: 'Save your changes?',
-  html: '<p>You changed <b>two</b> fields.</p>',
+  content: '<p>You changed <b>two</b> fields.</p>',
   actions: [
     { label: 'Discard', value: 'discard', variant: 'text' },
     { label: 'Save', value: 'save', variant: 'primary' },

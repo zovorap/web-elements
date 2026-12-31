@@ -1,4 +1,5 @@
 import type { FieldVariant } from '@models/field.model';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
 
 /** Whether the options of a group are below each other or next to each other. */
 export type Orientation = 'column' | 'row';
@@ -72,17 +73,25 @@ export type FormField = {
   errorValues?: Record<string, string>;
 };
 
-/** A field with a label and a box, as far as the code that all of them share needs to know it. */
-export type FieldElement = FormField & {
-  label: string;
-  variant?: FieldVariant;
-  isDisabled: boolean;
-  isFieldsetDisabled: boolean;
-  isReadonly?: boolean;
-  isRequired: boolean;
-  /** Whether there is a label inside the tag. */
-  hasLabelContent: boolean;
+/** A form element with a label, as far as the code for its tooltip needs to know it. */
+export type LabelledElement = {
+  el: HTMLElement;
+  /** What the icon next to the label explains. */
+  tooltip?: string | LabelTooltipOptions;
 };
+
+/** A field with a label and a box, as far as the code that all of them share needs to know it. */
+export type FieldElement = FormField &
+  LabelledElement & {
+    label: string;
+    variant?: FieldVariant;
+    isDisabled: boolean;
+    isFieldsetDisabled: boolean;
+    isReadonly?: boolean;
+    isRequired: boolean;
+    /** Whether there is a label inside the tag. */
+    hasLabelContent: boolean;
+  };
 
 /** A field that people type in. */
 export type TextFieldElement = FieldElement & {

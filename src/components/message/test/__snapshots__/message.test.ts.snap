@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`markup > matches the snapshot: error 1`] = `
-<zwe-message type="error" heading="Saved" text="All of it." class="hydrated">
+<zwe-message type="error" heading="Saved" content="All of it." class="hydrated">
   <mock:shadow-root>
     <div part="message" class="message --error">
       <zwe-icon part="icon" class="icon hydrated">
@@ -17,17 +17,22 @@ exports[`markup > matches the snapshot: error 1`] = `
         </div>
         <div part="text" class="text">
           <slot>
-            All of it.
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
           </slot>
         </div>
       </div>
     </div>
   </mock:shadow-root>
+  <div class="zwe-html" slot="html">
+    All of it.
+  </div>
 </zwe-message>
 `;
 
 exports[`markup > matches the snapshot: html 1`] = `
-<zwe-message text="Not shown" html="All <b>
+<zwe-message content="All <b>
   of
 </b>
 it." type="info" class="hydrated">
@@ -62,7 +67,7 @@ it." type="info" class="hydrated">
 `;
 
 exports[`markup > matches the snapshot: info 1`] = `
-<zwe-message type="info" heading="Saved" text="All of it." class="hydrated">
+<zwe-message type="info" heading="Saved" content="All of it." class="hydrated">
   <mock:shadow-root>
     <div part="message" class="message --info">
       <zwe-icon part="icon" class="icon hydrated">
@@ -78,17 +83,22 @@ exports[`markup > matches the snapshot: info 1`] = `
         </div>
         <div part="text" class="text">
           <slot>
-            All of it.
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
           </slot>
         </div>
       </div>
     </div>
   </mock:shadow-root>
+  <div class="zwe-html" slot="html">
+    All of it.
+  </div>
 </zwe-message>
 `;
 
 exports[`markup > matches the snapshot: only text 1`] = `
-<zwe-message text="All of it." type="info" class="hydrated">
+<zwe-message content="All of it." type="info" class="hydrated">
   <mock:shadow-root>
     <div part="message" class="message --info">
       <zwe-icon part="icon" class="icon hydrated">
@@ -101,12 +111,17 @@ exports[`markup > matches the snapshot: only text 1`] = `
       <div class="content">
         <div part="text" class="text">
           <slot>
-            All of it.
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
           </slot>
         </div>
       </div>
     </div>
   </mock:shadow-root>
+  <div class="zwe-html" slot="html">
+    All of it.
+  </div>
 </zwe-message>
 `;
 
@@ -140,7 +155,7 @@ exports[`markup > matches the snapshot: rich text 1`] = `
 `;
 
 exports[`markup > matches the snapshot: success 1`] = `
-<zwe-message type="success" heading="Saved" text="All of it." class="hydrated">
+<zwe-message type="success" heading="Saved" content="All of it." class="hydrated">
   <mock:shadow-root>
     <div part="message" class="message --success">
       <zwe-icon part="icon" class="icon hydrated">
@@ -156,17 +171,22 @@ exports[`markup > matches the snapshot: success 1`] = `
         </div>
         <div part="text" class="text">
           <slot>
-            All of it.
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
           </slot>
         </div>
       </div>
     </div>
   </mock:shadow-root>
+  <div class="zwe-html" slot="html">
+    All of it.
+  </div>
 </zwe-message>
 `;
 
 exports[`markup > matches the snapshot: warning 1`] = `
-<zwe-message type="warning" heading="Saved" text="All of it." class="hydrated">
+<zwe-message type="warning" heading="Saved" content="All of it." class="hydrated">
   <mock:shadow-root>
     <div part="message" class="message --warning">
       <zwe-icon part="icon" class="icon hydrated">
@@ -182,11 +202,16 @@ exports[`markup > matches the snapshot: warning 1`] = `
         </div>
         <div part="text" class="text">
           <slot>
-            All of it.
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
           </slot>
         </div>
       </div>
     </div>
   </mock:shadow-root>
+  <div class="zwe-html" slot="html">
+    All of it.
+  </div>
 </zwe-message>
 `;

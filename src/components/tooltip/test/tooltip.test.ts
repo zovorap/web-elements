@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cdp, userEvent } from 'vitest/browser';
+import { userEvent } from 'vitest/browser';
 // Prints elements in snapshots as HTML, with their shadow DOM.
 import '@stencil/vitest';
 import '@components/dialog/dialog';
@@ -8,6 +8,7 @@ import '@components/input/input';
 import '@components/select/select';
 import '@components/checkbox/checkbox';
 import '@components/tooltip/tooltip';
+import { readFocused } from '@utils/test/read-focused';
 
 const root = document.createElement('main');
 /** Something without a tooltip, to move the mouse to. */
@@ -25,7 +26,7 @@ const isShown = (tooltip: Element) =>
   bubbleOf(tooltip).matches(':popover-open');
 
 async function mount(content = BUTTON, attributes = 'delay="0"') {
-  root.innerHTML = `<zwe-tooltip text="Help" ${attributes}>${content}</zwe-tooltip>`;
+  root.innerHTML = `<zwe-tooltip content="Help" ${attributes}>${content}</zwe-tooltip>`;
   await wait();
   const tooltip = root.querySelector('zwe-tooltip')!;
 
@@ -46,50 +47,6 @@ async function focus(element: HTMLElement) {
 async function press(keys: string) {
   await userEvent.keyboard(keys);
   await wait();
-}
-
-/** What the browser tells screen readers about the element with the focus. */
-async function readFocused() {
-  const session = cdp() as unknown as {
-    send(method: string, options?: object): Promise<any>;
-  };
-  let focused = document.activeElement!;
-
-  while (focused.shadowRoot?.activeElement) {
-    focused = focused.shadowRoot.activeElement;
-  }
-
-  // The tests run in a frame, whose elements the protocol only finds by looking through everything.
-  focused.setAttribute('data-found', '');
-
-  const { root: page } = await session.send('DOM.getDocument', {
-    depth: -1,
-    pierce: true,
-  });
-
-  focused.removeAttribute('data-found');
-
-  const find = (node: any): any =>
-    node.attributes?.includes('data-found')
-      ? node
-      : [
-          ...(node.children ?? []),
-          ...(node.shadowRoots ?? []),
-          ...(node.contentDocument ? [node.contentDocument] : []),
-        ]
-          .map(find)
-          .find(Boolean);
-
-  const { backendNodeId } = find(page);
-  const { nodes } = await session.send('Accessibility.getPartialAXTree', {
-    backendNodeId,
-    fetchRelatives: false,
-  });
-
-  return {
-    name: nodes[0].name?.value,
-    description: nodes[0].description?.value,
-  };
 }
 
 beforeEach(async () => {
@@ -284,7 +241,7 @@ describe('mouse', () => {
     await mount();
     root.insertAdjacentHTML(
       'beforeend',
-      '<zwe-tooltip text="Other" delay="5000"><button>Other</button></zwe-tooltip>',
+      '<zwe-tooltip content="Other" delay="5000"><button>Other</button></zwe-tooltip>',
     );
     await wait();
     const [first, second] = root.querySelectorAll('zwe-tooltip');
@@ -336,6 +293,14 @@ describe('mouse on a tooltip that overlaps', () => {
     await userEvent.hover(bubble, { position: outside, force: true });
     await wait(300);
     expect(isShown(tooltip)).toBe(true);
+
+    // The browser only notices that it is on the text when it moves again.
+    await userEvent.hover(bubble, {
+      position: { ...outside, x: outside.x + 1 },
+      force: true,
+    });
+    await wait(300);
+    expect(isShown(tooltip)).toBe(true);
     expect(bubble.matches(':hover')).toBe(true);
 
     // And back over the button.
@@ -349,6 +314,18 @@ describe('mouse on a tooltip that overlaps', () => {
     await userEvent.click(trigger, { position: { x: 45, y: 50 } });
     expect(onClick).toHaveBeenCalledOnce();
   });
+
+  it('hides when the mouse goes from the text to somewhere else', async () => {
+    const { tooltip, trigger, bubble } = await mountOverlapping();
+    const { height, width } = bubble.getBoundingClientRect();
+    const outside = { x: width / 2, y: height - 3 };
+
+    await userEvent.hover(trigger, { position: { x: 45, y: 50 } });
+    await userEvent.hover(bubble, { position: outside, force: true });
+    await userEvent.hover(document.body, { position: { x: 1, y: 1 } });
+    await wait(300);
+    expect(isShown(tooltip)).toBe(false);
+  });
 });
 
 describe('keyboard', () => {
@@ -361,7 +338,7 @@ describe('keyboard', () => {
   });
 
   it('hides with Escape, and only then closes the dialog', async () => {
-    root.innerHTML = `<zwe-dialog heading="Title" is-open><zwe-tooltip text="Help">${BUTTON}</zwe-tooltip></zwe-dialog>`;
+    root.innerHTML = `<zwe-dialog heading="Title" is-open><zwe-tooltip content="Help">${BUTTON}</zwe-tooltip></zwe-dialog>`;
     await wait();
     const dialog = root.querySelector('zwe-dialog')!;
     const tooltip = root.querySelector('zwe-tooltip')!;
@@ -370,9 +347,8 @@ describe('keyboard', () => {
 
     // It is on top of the dialog.
     const { x, y, width, height } = bubbleOf(tooltip).getBoundingClientRect();
-    expect(document.elementFromPoint(x + width / 2, y + height / 2)).toBe(
-      tooltip,
-    );
+    const onTop = document.elementFromPoint(x + width / 2, y + height / 2)!;
+    expect(onTop.closest('zwe-tooltip')).toBe(tooltip);
 
     await press('{Escape}');
     expect(isShown(tooltip)).toBe(false);
@@ -453,10 +429,10 @@ describe('on an icon or a text', () => {
   it('takes everything back', async () => {
     const { tooltip, trigger } = await mount(ICON);
     expect(trigger.getAttribute('tabindex')).toBe('0');
-    tooltip.text = '';
+    tooltip.content = '';
     await wait();
     expect(trigger.getAttributeNames().sort()).toEqual(['class', 'name']);
-    tooltip.text = 'Help';
+    tooltip.content = 'Help';
     await wait();
     expect(trigger.getAttribute('tabindex')).toBe('0');
     tooltip.remove();
@@ -476,7 +452,7 @@ describe('on an icon or a text', () => {
   });
 
   it('gives no focus to an icon in a button', async () => {
-    root.innerHTML = `<button><zwe-tooltip text="Help">${ICON}</zwe-tooltip></button>`;
+    root.innerHTML = `<button><zwe-tooltip content="Help">${ICON}</zwe-tooltip></button>`;
     await wait();
     expect(root.querySelector('zwe-icon')!.hasAttribute('tabindex')).toBe(
       false,
@@ -501,9 +477,9 @@ describe('on an icon or a text', () => {
 
   it('does not use the label around it', async () => {
     root.innerHTML = `
-      <label>Name <input id="native"> <zwe-tooltip text="Help">${ICON}</zwe-tooltip></label>
-      <zwe-input>Name <zwe-tooltip text="Help">${ICON}</zwe-tooltip></zwe-input>
-      <zwe-checkbox>Name <zwe-tooltip text="Help">${ICON}</zwe-tooltip></zwe-checkbox>`;
+      <label>Name <input id="native"> <zwe-tooltip content="Help">${ICON}</zwe-tooltip></label>
+      <zwe-input>Name <zwe-tooltip content="Help">${ICON}</zwe-tooltip></zwe-input>
+      <zwe-checkbox>Name <zwe-tooltip content="Help">${ICON}</zwe-tooltip></zwe-checkbox>`;
     await wait();
 
     for (const icon of root.querySelectorAll('zwe-icon')) {
@@ -587,7 +563,7 @@ describe('touch and hold', () => {
     const { tooltip, trigger, onClick } = await mountClickable(content);
 
     if (name !== 'a link') {
-      tooltip.text = '';
+      tooltip.content = '';
       await wait();
     }
 
@@ -615,7 +591,7 @@ describe('html', () => {
 
   async function mountHtml(content = BUTTON) {
     const mounted = await mount(content);
-    mounted.tooltip.html = HTML;
+    mounted.tooltip.content = HTML;
     await wait();
 
     return {
@@ -624,7 +600,7 @@ describe('html', () => {
     };
   }
 
-  it('shows safe HTML instead of the text, and keeps links', async () => {
+  it('shows safe HTML, and keeps links', async () => {
     const { tooltip, trigger, html } = await mountHtml();
     expect(html.innerHTML).toBe(
       '<b class="mine">Strong</b><ul><li>One</li><li>Two <a href="/a">link</a></li></ul>',
@@ -649,7 +625,7 @@ describe('html', () => {
 
     async function mountLink(content = BUTTON, attributes = 'delay="0"') {
       const mounted = await mount(content, attributes);
-      mounted.tooltip.html = LINK;
+      mounted.tooltip.content = LINK;
       await wait();
       const link = mounted.tooltip.querySelector<HTMLElement>('.zwe-html a')!;
       const onClick = vi.fn();
@@ -703,7 +679,7 @@ describe('html', () => {
       await wait();
 
       for (const tooltip of root.querySelectorAll('zwe-tooltip')) {
-        tooltip.html = LINK;
+        tooltip.content = LINK;
         await wait();
         await userEvent.hover(tooltip.querySelector('zwe-icon')!);
         await vi.waitFor(() => expect(isShown(tooltip)).toBe(true));
@@ -791,18 +767,18 @@ describe('html', () => {
     style.remove();
   });
 
-  it('goes back to the text', async () => {
+  it('changes to a plain text', async () => {
     const { tooltip, trigger } = await mountHtml();
-    tooltip.html = '';
+    tooltip.content = 'Help';
     await wait();
-    expect(tooltip.querySelector('.zwe-html')).toBeNull();
-    expect(bubbleOf(tooltip).textContent).toBe('Help');
+    expect(tooltip.querySelector('.zwe-html')!.innerHTML).toBe('Help');
+    expect(bubbleOf(tooltip).getAttribute('role')).toBe('tooltip');
     expect(trigger.getAttribute('aria-description')).toBe('Help');
   });
 
   it('shows nothing when nothing in it is safe', async () => {
     const { tooltip, trigger } = await mount();
-    tooltip.html = '<script>1</script>';
+    tooltip.content = '<script>1</script>';
     await wait();
     await focus(trigger);
     expect(isShown(tooltip)).toBe(false);
@@ -810,7 +786,7 @@ describe('html', () => {
 
   it('has one copy when the element is copied', async () => {
     const { tooltip } = await mountHtml();
-    tooltip.setAttribute('html', HTML);
+    tooltip.setAttribute('content', HTML);
     await wait();
     const copy = tooltip.cloneNode(true) as Element;
     root.append(copy);
@@ -864,7 +840,7 @@ describe('screen readers', () => {
   it('get a changed text, and nothing after it is removed', async () => {
     const { tooltip, trigger } = await mount();
     expect(trigger.getAttribute('aria-description')).toBe('Help');
-    tooltip.text = 'More help';
+    tooltip.content = 'More help';
     await wait();
     expect(trigger.getAttribute('aria-description')).toBe('More help');
     root.append(trigger);
@@ -886,7 +862,7 @@ describe('text', () => {
     const { tooltip, trigger } = await mount();
     await focus(trigger);
     expect(isShown(tooltip)).toBe(true);
-    tooltip.text = '';
+    tooltip.content = '';
     await wait();
     expect(isShown(tooltip)).toBe(false);
     await focus(away);
@@ -1088,7 +1064,7 @@ describe('position', () => {
     const { tooltip, trigger, bubble } = await mount(
       '<button style="position: fixed; left: 0; top: 200px">Save</button>',
     );
-    tooltip.text = 'A long text about this button. '.repeat(5);
+    tooltip.content = 'A long text about this button. '.repeat(5);
     await wait();
     await focus(trigger);
     const { left, right, width } = bubble.getBoundingClientRect();
@@ -1100,7 +1076,7 @@ describe('position', () => {
   it('is not cut off by a scrolling box, follows it, and hides with the button', async () => {
     root.innerHTML = `
       <div style="overflow: auto; height: 60px">
-        <zwe-tooltip text="Help">${BUTTON}</zwe-tooltip>
+        <zwe-tooltip content="Help">${BUTTON}</zwe-tooltip>
         <div style="height: 500px"></div>
       </div>`;
     await wait();
@@ -1135,7 +1111,7 @@ describe('style', () => {
       BUTTON,
       'style="--zwe-tooltip-color: rgb(1, 2, 3); --zwe-tooltip-background: rgb(4, 5, 6); --zwe-tooltip-width: 100px"',
     );
-    tooltip.text = 'A text that needs a few lines';
+    tooltip.content = 'A text that needs a few lines';
     await wait();
     await focus(trigger);
     expect(getComputedStyle(bubble).color).toBe('rgb(1, 2, 3)');

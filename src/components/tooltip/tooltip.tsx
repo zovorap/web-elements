@@ -35,7 +35,7 @@ const HTML_SLOT = 'html';
  *
  * Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
  * that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
- * on a button. The tooltip of a field goes on an icon in its label.
+ * on a button. Form elements have a `tooltip` of their own, for an icon next to their label.
  *
  * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
  * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
@@ -47,16 +47,17 @@ const HTML_SLOT = 'html';
 export class ZweTooltip {
   @Element() el!: HTMLElement;
 
-  /** The text to show, as plain text. Without it, there is no tooltip. */
-  @Prop() text = '';
-
   /**
-   * The same as `text`, but with simple HTML, such as links, bold words and lists. Shown instead of `text`.
+   * What the tooltip says: a text, or simple HTML such as links, bold words and lists. Without it, there is no tooltip.
    * Classes of the page work in it. Tags, attributes and styles that are not safe are left out.
    *
-   * Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
+   * Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it
+   * could use your classes or link to a bad site.
    */
-  @Prop() html = '';
+  @Prop() content = '';
+
+  /** @internal Set by form elements. Shows a question mark icon instead of an element of the page. */
+  @Prop() hasIcon = false;
 
   /** Whether the keyboard can only reach the element because of the tooltip. */
   @State() isMadeReachable = false;
@@ -108,8 +109,15 @@ export class ZweTooltip {
     }
   };
 
+  private readonly onMoveAway = (event: PointerEvent) => {
+    if (!this.isOnBubble(event)) {
+      document.removeEventListener('pointermove', this.onMoveAway);
+      this.hideSoon();
+    }
+  };
+
   connectedCallback() {
-    this.updateHtml();
+    this.updateContent();
     // Only after it was moved. The first time, there is no slot yet.
     this.updateTrigger();
   }
@@ -121,6 +129,13 @@ export class ZweTooltip {
     this.hide();
     this.clearTexts();
     this.trigger = undefined;
+  }
+
+  componentDidLoad() {
+    // The slot only reports a change for an element of the page, and not for its own icon.
+    if (this.hasIcon) {
+      this.updateTrigger();
+    }
   }
 
   componentDidRender() {
@@ -136,32 +151,23 @@ export class ZweTooltip {
     }
   }
 
-  @Watch('html')
-  updateHtml() {
+  @Watch('content')
+  updateContent() {
     // Looks for it in the page, because a copy of this element already has one.
     this.el.querySelector(`:scope > [slot="${HTML_SLOT}"]`)?.remove();
-    let text = this.text ?? '';
+    this.plainText = '';
     this.hasLinks = false;
 
-    if (this.html) {
-      const content = createHtml(this.html, HTML_SLOT);
+    if (this.content) {
+      const element = createHtml(this.content, HTML_SLOT);
 
-      text = textOf(content);
-      this.hasLinks = !!content.querySelector('a[href]');
+      this.plainText = textOf(element);
+      this.hasLinks = !!element.querySelector('a[href]');
       addHtmlStyles(this.el);
-      this.el.append(content);
+      this.el.append(element);
     }
 
-    this.plainText = text;
     this.updateTexts();
-  }
-
-  @Watch('text')
-  onTextChange() {
-    if (!this.html) {
-      this.plainText = this.text ?? '';
-      this.updateTexts();
-    }
   }
 
   @Listen('pointerenter')
@@ -172,6 +178,7 @@ export class ZweTooltip {
     }
 
     clearTimeout(this.timer);
+    document.removeEventListener('pointermove', this.onMoveAway);
     this.isHovered = true;
     this.timer = setTimeout(
       () => this.show(),
@@ -190,13 +197,11 @@ export class ZweTooltip {
     // The pointer can go on to the part of the text that is not over the element.
     this.letThrough(false);
 
-    if (!this.hasKeyboardFocus) {
-      const delay = this.hasLinks ? HIDE_DELAY_WITH_LINKS : HIDE_DELAY;
-
-      this.timer = setTimeout(
-        () => this.hide(),
-        delay + Math.max(this.distance, 0) * HIDE_DELAY_PER_PIXEL,
-      );
+    // It is already there, but the browser only notices when it moves again. Until then, it can rest on the text.
+    if (this.isOnBubble(event)) {
+      document.addEventListener('pointermove', this.onMoveAway);
+    } else {
+      this.hideSoon();
     }
   }
 
@@ -347,7 +352,11 @@ export class ZweTooltip {
           {...{ class: { '--made-reachable': this.isMadeReachable } }}
           ref={slot => (this.slotElement = slot as HTMLSlotElement)}
           onSlotchange={() => this.updateTrigger()}
-        ></slot>
+        >
+          {this.hasIcon && (
+            <zwe-icon name="circle-question-mark-solid"></zwe-icon>
+          )}
+        </slot>
 
         {/* Opened with `tooltipLayerService`. */}
         <div
@@ -358,13 +367,9 @@ export class ZweTooltip {
           role={this.hasLinks ? undefined : 'tooltip'}
           popover="manual"
         >
-          {this.html ? (
-            <div class="html">
-              <slot name={HTML_SLOT}></slot>
-            </div>
-          ) : (
-            this.text
-          )}
+          <div class="html">
+            <slot name={HTML_SLOT}></slot>
+          </div>
         </div>
       </Host>
     );
@@ -433,10 +438,36 @@ export class ZweTooltip {
     );
   }
 
+  private isOnBubble({ clientX, clientY }: PointerEvent) {
+    const bubble = this.bubble?.getBoundingClientRect();
+
+    return (
+      !!bubble &&
+      clientX > bubble.left &&
+      clientX < bubble.right &&
+      clientY > bubble.top &&
+      clientY < bubble.bottom
+    );
+  }
+
   /** Whether the mouse goes through the text. So people can still click on the element where the text is over it. */
   private letThrough(isLetThrough: boolean) {
     if (this.bubble) {
       this.bubble.style.pointerEvents = isLetThrough ? 'none' : '';
+    }
+  }
+
+  /** After a moment, so that the pointer can go from the element to the text. */
+  private hideSoon() {
+    clearTimeout(this.timer);
+
+    if (!this.hasKeyboardFocus) {
+      const delay = this.hasLinks ? HIDE_DELAY_WITH_LINKS : HIDE_DELAY;
+
+      this.timer = setTimeout(
+        () => this.hide(),
+        delay + Math.max(this.distance, 0) * HIDE_DELAY_PER_PIXEL,
+      );
     }
   }
 
@@ -519,6 +550,7 @@ export class ZweTooltip {
 
     clearTimeout(this.timer);
     this.isTapped = false;
+    document.removeEventListener('pointermove', this.onMoveAway);
     window.removeEventListener('pointerdown', this.onTapElsewhere, {
       capture: true,
     });

@@ -76,6 +76,35 @@ export default {
 <zwe-input variant="filled" type="search" label="Search" icon="search" has-clear-button value="Shoes"></zwe-input>`,
     },
     {
+      title: 'Explanation next to the label',
+      text: 'With `tooltip`, there is a question mark icon next to the label, which shows the text on hover, on keyboard focus and on a tap. It can have a link and other simple HTML. All form elements have it. Only use it for a field that needs an explanation.',
+      html: `
+<zwe-input label="Account number" tooltip="You find it at the top of your bank statement"></zwe-input>
+<zwe-input label="Tax number" tooltip="It has 9 digits. <a href='#tooltip'>Where to find it</a>"></zwe-input>`,
+    },
+    {
+      title: 'Your own icon next to the label',
+      text: 'From code, `tooltip` can also be an object with a `content` and an `icon`. The icon is HTML, so it can be a `zwe-icon` or the icon of another library, with its own classes.',
+      html: `
+<zwe-input id="voucher" label="Voucher"></zwe-input>`,
+      code: `
+<zwe-input label="Voucher"></zwe-input>
+
+<script>
+  document.querySelector('zwe-input').tooltip = {
+    content: 'You find it on the back of your gift card',
+    icon: '<zwe-icon name="info"></zwe-icon>',
+    // Or for example: '<i class="fa-solid fa-circle-info"></i>'
+  };
+</script>`,
+      setUp: view => {
+        view.querySelector('#voucher').tooltip = {
+          content: 'You find it on the back of your gift card',
+          icon: '<zwe-icon name="info"></zwe-icon>',
+        };
+      },
+    },
+    {
       title: 'Counter',
       text: "With `has-counter`, people see how much they typed. They can go over `max-length`, for example to shorten a text that they pasted, but then the form can't be sent.",
       html: `
@@ -158,6 +187,7 @@ input.errorMessages = { required: 'We need your name.' };`,
   accessibility: [
     'Always set a `label`. A placeholder is not enough, because it is gone as soon as people type.',
     'To leave out a visible label, set `label` anyway and hide it with `zwe-input::part(label) { display: none; }`. Screen readers still announce it.',
+    'The icon of a `tooltip` is a stop of its own for the Tab key, before the field. Screen readers read its text there, and it does not change the name of the field.',
     'Errors and the counter belong to the field, so screen readers announce them with it. After a failed submit, the focus goes to the first error.',
     'To change the place in the tab order, use the standard `tabindex` attribute. With `-1`, the Tab key skips it.',
     'The clear button and the arrow buttons are not in the tab order, because the keyboard can already do the same.',
