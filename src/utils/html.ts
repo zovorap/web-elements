@@ -6,6 +6,7 @@ const TAGS = new Set([
   ...['div', 'section', 'p', 'br', 'hr'],
   ...['ul', 'ol', 'li', 'dl', 'dt', 'dd'],
   ...['a', 'b', 'strong', 'i', 'em', 'u', 'code', 'span'],
+  'zwe-icon',
 ]);
 
 /** What is inside these tags is not text for people, so it goes too. Of any other tag, the text stays. */
@@ -61,9 +62,18 @@ let sheet: CSSStyleSheet | undefined;
  * and copies only what is on the lists above. Never add nodes of that document, or their `innerHTML`, to the page.
  */
 export function sanitizeHtml(html: string): DocumentFragment {
+  const fragment = document.createDocumentFragment();
+
+  // Plain text doesn't need the parser, which some pages forbid with Trusted Types.
+  if (!/[<&]/.test(html)) {
+    fragment.append(html);
+
+    return fragment;
+  }
+
   const { body } = new DOMParser().parseFromString(html, 'text/html');
 
-  return copySafely(body, document.createDocumentFragment());
+  return copySafely(body, fragment);
 }
 
 /**
@@ -136,6 +146,10 @@ function createSafely(source: Element) {
     copyLink(source, element);
   }
 
+  if (element.localName === 'zwe-icon') {
+    copyIcon(source, element);
+  }
+
   return element;
 }
 
@@ -174,6 +188,16 @@ function copyLink(source: Element, link: HTMLAnchorElement) {
 
   if (title) {
     link.setAttribute('title', title);
+  }
+}
+
+function copyIcon(source: Element, icon: Element) {
+  for (const name of ['name', 'label']) {
+    const value = source.getAttribute(name);
+
+    if (value !== null) {
+      icon.setAttribute(name, value);
+    }
   }
 }
 

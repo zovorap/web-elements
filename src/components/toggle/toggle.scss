@@ -68,6 +68,7 @@ $size: choice.size($name);
 }
 
 @include choice.label-start;
+@include choice.help;
 
 @media (prefers-reduced-motion: reduce) {
   .track,

@@ -2,13 +2,18 @@ import { type FunctionalComponent, type VNode, h } from '@stencil/core';
 import type { FieldElement } from '@models/form.model';
 import { formService } from '@services/form.service';
 import { FormErrors } from '@components/_internal/form-errors/form-errors';
+import { LabelLine } from '@components/_internal/label-tooltip/label-tooltip';
 
 export const isOff = (field: FieldElement) =>
   field.isDisabled || field.isFieldsetDisabled;
 
-/** Whether a tag has text or other tags inside. */
+/** Whether a tag has text or other tags inside. What goes in another slot, such as an icon, doesn't count. */
 export const hasContent = (element: HTMLElement) =>
-  element.childElementCount > 0 || !!element.textContent?.trim();
+  [...element.childNodes].some(node =>
+    node instanceof Element
+      ? !node.slot
+      : node instanceof Text && !!node.data.trim(),
+  );
 
 type FieldProps = {
   field: FieldElement;
@@ -44,25 +49,27 @@ export const Field: FunctionalComponent<FieldProps> = (
 
   return (
     <div class="field">
-      <label
-        part="label"
-        {...labelAttributes}
-        class={{
-          label: true,
-          '--disabled': isOff(field),
-          '--empty': !field.label && !field.hasLabelContent,
-        }}
-      >
-        <slot name={labelSlot} onSlotchange={onLabelChange}>
-          {field.label}
-        </slot>
+      <LabelLine field={field}>
+        <label
+          part="label"
+          {...labelAttributes}
+          class={{
+            label: true,
+            '--disabled': isOff(field),
+            '--empty': !field.label && !field.hasLabelContent,
+          }}
+        >
+          <slot name={labelSlot} onSlotchange={onLabelChange}>
+            {field.label}
+          </slot>
 
-        {field.isRequired && (
-          <span class="required" aria-hidden="true">
-            *
-          </span>
-        )}
-      </label>
+          {field.isRequired && (
+            <span class="required" aria-hidden="true">
+              *
+            </span>
+          )}
+        </label>
+      </LabelLine>
 
       {/* biome-ignore lint/a11y/noStaticElementInteractions: only makes the control larger, which has the keys */}
       <div

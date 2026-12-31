@@ -382,7 +382,7 @@ describe('trigger', () => {
     const { popover, box } = await mount(
       'Hello',
       '',
-      `<zwe-tooltip slot="trigger" text="Help" delay="0">${content}</zwe-tooltip>`,
+      `<zwe-tooltip slot="trigger" content="Help" delay="0">${content}</zwe-tooltip>`,
     );
     const tooltip = popover.querySelector('zwe-tooltip')!;
     const trigger = tooltip.firstElementChild as HTMLElement;
@@ -403,7 +403,7 @@ describe('trigger', () => {
     );
 
     // A changed text makes the tooltip look at its element again.
-    tooltip.text = 'Other help';
+    tooltip.content = 'Other help';
     await wait();
     expect(trigger.tabIndex).toBe(0);
     expect(trigger.getAttribute('role') ?? 'button').toBe('button');

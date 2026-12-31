@@ -73,7 +73,7 @@ export default {
 <button class="zwe-button --primary" onclick="this.previousElementSibling.show({
   type: this.previousElementSibling.dataset.type ?? 'warning',
   title: 'The disk is almost full',
-  text: '2 GB left.',
+  content: '2 GB left.',
   duration: 10000,
   actions: [{
     label: 'Snooze for 1 hour',
@@ -105,7 +105,7 @@ export default {
 ${configure}toastService.show({
   type: '${toast.dataset.type ?? 'warning'}',
   title: 'The disk is almost full',
-  text: '2 GB left.',
+  content: '2 GB left.',
   duration: 10000,${positionLine}
   actions: [{ label: 'Snooze for 1 hour', action: () => snooze(60) }],
 });${css}`;
@@ -123,8 +123,7 @@ ${configure}toastService.show({
   <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
   <tbody>
     ${option('title', 'The main message, as plain text. The only one you have to set.')}
-    ${option('text', 'More details below the title, as plain text.')}
-    ${option('html', 'The same as <code>text</code>, but with links, lists, headings and other simple HTML. Shown instead of <code>text</code>. Not for text that a user typed.')}
+    ${option('content', 'More details below the title: a text, or simple HTML with links, lists and headings. Escape text that a user typed.')}
     ${option('type', '<code>info</code> (default), <code>success</code>, <code>warning</code> or <code>error</code>. Sets the icon and the color.')}
     ${option('actions', 'A button for each entry: its <code>label</code> and the function to run (<code>action</code>). A click also closes the message, unless the entry has <code>shouldKeepOpen: true</code>.')}
     ${option('duration', 'Milliseconds until it closes, or <code>0</code> to keep it until someone closes it. By default 5000. Errors and messages with actions stay.')}
@@ -142,7 +141,7 @@ ${configure}toastService.show({
   <button class="zwe-button --secondary --info" onclick="toastService.show({ title: 'A new version is available' })">Info</button>
   <button class="zwe-button --secondary --success" onclick="toastService.show({ type: 'success', title: 'Your changes are saved' })">Success</button>
   <button class="zwe-button --secondary --warning" onclick="toastService.show({ type: 'warning', title: 'You are offline' })">Warning</button>
-  <button class="zwe-button --secondary --error" onclick="toastService.show({ type: 'error', title: 'The file could not be saved', text: 'Check your connection and try again.' })">Error</button>
+  <button class="zwe-button --secondary --error" onclick="toastService.show({ type: 'error', title: 'The file could not be saved', content: 'Check your connection and try again.' })">Error</button>
 </div>`,
       code: `
 import { toastService } from '@zovorap/web-elements';
@@ -153,7 +152,7 @@ toastService.show({ type: 'warning', title: 'You are offline' });
 toastService.show({
   type: 'error',
   title: 'The file could not be saved',
-  text: 'Check your connection and try again.',
+  content: 'Check your connection and try again.',
 });`,
     },
     {
@@ -164,7 +163,7 @@ toastService.show({
   <button class="zwe-button --secondary" onclick="toastService.show({
     type: 'warning',
     title: 'The disk is almost full',
-    text: '2 GB left.',
+    content: '2 GB left.',
     actions: [
       { label: 'Snooze for 1 hour', action: () => {} },
       { label: 'Snooze for 1 day', action: () => {} },
@@ -176,7 +175,7 @@ toastService.show({
 toastService.show({
   type: 'warning',
   title: 'The disk is almost full',
-  text: '2 GB left.',
+  content: '2 GB left.',
   actions: [
     { label: 'Snooze for 1 hour', action: () => snooze(60) },
     { label: 'Snooze for 1 day', action: () => snooze(24 * 60) },
@@ -186,13 +185,13 @@ toastService.show({
     },
     {
       title: 'Links, lists and other HTML',
-      text: '`html` takes a string with simple HTML and shows it instead of `text`. It keeps `h1` to `h6`, `div`, `section`, `p`, `br`, `hr`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `a`, `b`, `strong`, `i`, `em`, `u`, `code` and `span`, with `class` and `style`, and the `href`, `target` and `title` of links. Classes of your page work in it. Everything else is left out, such as scripts, images, and styles that could cover the page or load something. Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.',
+      text: '`content` takes a text or a string with simple HTML. It keeps `h1` to `h6`, `div`, `section`, `p`, `br`, `hr`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `a`, `b`, `strong`, `i`, `em`, `u`, `code`, `span` and `zwe-icon`, with `class` and `style`, and the `href`, `target` and `title` of links. Classes of your page work in it. Everything else is left out, such as scripts, images, and styles that could cover the page or load something. Escape anything that a user typed, at least each `&` and `<`: without that, a part of it can disappear, and it could use your classes or link to a bad site.',
       html: `
 <div>
   <button class="zwe-button --secondary" onclick="toastService.show({
     type: 'warning',
     title: 'The upload is not complete',
-    html: '<p>Two files are missing:</p><ul><li><code>report.pdf</code> is too large</li><li><code>photo.png</code> is <b>damaged</b></li></ul><hr><p style=&quot;text-align: end&quot;><a class=&quot;zwe-button --secondary --small&quot; href=&quot;#toast&quot;>How to fix them</a></p>',
+    content: '<p>Two files are missing:</p><ul><li><code>report.pdf</code> is too large</li><li><code>photo.png</code> is <b>damaged</b></li></ul><hr><p style=&quot;text-align: end&quot;><a class=&quot;zwe-button --secondary --small&quot; href=&quot;#toast&quot;>How to fix them</a></p>',
     duration: 0,
   })">Show a message</button>
 </div>`,
@@ -200,7 +199,7 @@ toastService.show({
 toastService.show({
   type: 'warning',
   title: 'The upload is not complete',
-  html: \`
+  content: \`
     <p>Two files are missing:</p>
     <ul>
       <li><code>report.pdf</code> is too large</li>

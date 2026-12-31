@@ -1,25 +1,32 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`markup > matches the snapshot: button 1`] = `
-<zwe-tooltip text="Help" delay="0" class="hydrated">
+<zwe-tooltip content="Help" delay="0" class="hydrated">
   <mock:shadow-root>
     <slot class></slot>
     <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
-      Help
+      <div class="html">
+        <slot name="html"></slot>
+      </div>
     </div>
   </mock:shadow-root>
   <button aria-description="Help">
     Save
   </button>
+  <div class="zwe-html" slot="html">
+    Help
+  </div>
 </zwe-tooltip>
 `;
 
 exports[`markup > matches the snapshot: icon 1`] = `
-<zwe-tooltip text="Help" delay="0" class="hydrated">
+<zwe-tooltip content="Help" delay="0" class="hydrated">
   <mock:shadow-root>
     <slot class="--made-reachable"></slot>
     <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
-      Help
+      <div class="html">
+        <slot name="html"></slot>
+      </div>
     </div>
   </mock:shadow-root>
   <zwe-icon name="circle-question-mark" tabindex="0" role="img" aria-label="Help" class="hydrated">
@@ -29,15 +36,20 @@ exports[`markup > matches the snapshot: icon 1`] = `
       </svg>
     </mock:shadow-root>
   </zwe-icon>
+  <div class="zwe-html" slot="html">
+    Help
+  </div>
 </zwe-tooltip>
 `;
 
 exports[`markup > matches the snapshot: icon button 1`] = `
-<zwe-tooltip text="Help" delay="0" class="hydrated">
+<zwe-tooltip content="Help" delay="0" class="hydrated">
   <mock:shadow-root>
     <slot class></slot>
     <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
-      Help
+      <div class="html">
+        <slot name="html"></slot>
+      </div>
     </div>
   </mock:shadow-root>
   <button aria-label="Help">
@@ -49,19 +61,27 @@ exports[`markup > matches the snapshot: icon button 1`] = `
       </mock:shadow-root>
     </zwe-icon>
   </button>
+  <div class="zwe-html" slot="html">
+    Help
+  </div>
 </zwe-tooltip>
 `;
 
 exports[`markup > matches the snapshot: text 1`] = `
-<zwe-tooltip text="Help" delay="0" class="hydrated">
+<zwe-tooltip content="Help" delay="0" class="hydrated">
   <mock:shadow-root>
     <slot class="--made-reachable"></slot>
     <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
-      Help
+      <div class="html">
+        <slot name="html"></slot>
+      </div>
     </div>
   </mock:shadow-root>
   <span tabindex="0" aria-description="Help">
     Text
   </span>
+  <div class="zwe-html" slot="html">
+    Help
+  </div>
 </zwe-tooltip>
 `;

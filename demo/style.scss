@@ -411,6 +411,23 @@ legend {
   gap: 28px;
 }
 
+// The same size and color as the icon that form elements show for their `tooltip`.
+:is(zwe-tooltip, zwe-popover) zwe-icon[name="circle-question-mark-solid"] {
+  color: var(--zwe-color-accent);
+  font-size: 1.25em;
+  vertical-align: -0.2em;
+}
+
+// A small box with a word that has a tooltip. Without a border or a pointer, because it is not a button.
+.pill {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: default;
+}
+
 .gallery {
   margin: 0;
   padding: 0;
@@ -423,6 +440,7 @@ legend {
     display: grid;
     gap: 10px;
     justify-items: start;
+    align-content: start;
   }
 
   zwe-icon {

@@ -8,6 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 import { BusyPlacement, BusyType } from "./models/busy-indicator.model";
 import { CalendarChangeDetail, CalendarVariant, DisabledDates } from "./models/calendar.model";
+import { LabelTooltipOptions, TooltipPlacement } from "./models/tooltip.model";
 import { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
 import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 import { CheckboxChangeDetail } from "./models/checkbox.model";
@@ -25,10 +26,10 @@ import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 import { ToggleChangeDetail } from "./models/toggle.model";
-import { TooltipPlacement } from "./models/tooltip.model";
 export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
 export { CalendarChangeDetail, CalendarVariant, DisabledDates } from "./models/calendar.model";
+export { LabelTooltipOptions, TooltipPlacement } from "./models/tooltip.model";
 export { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
 export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 export { CheckboxChangeDetail } from "./models/checkbox.model";
@@ -46,7 +47,6 @@ export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 export { ToggleChangeDetail } from "./models/toggle.model";
-export { TooltipPlacement } from "./models/tooltip.model";
 export namespace Components {
     /**
      * Groups accordion items, so that opening one closes the others and arrow keys move between them.
@@ -258,6 +258,10 @@ export namespace Components {
          */
         "name"?: string;
         /**
+          * Explains the checkbox on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`. It has no effect on the buttons of a group.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * What the form sends for the name while the box is checked. In a group, every checkbox needs its own.
           * @default 'on'
          */
@@ -304,6 +308,10 @@ export namespace Components {
           * @default ''
          */
         "selectAllLabel": string;
+        /**
+          * Explains the group on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
         /**
           * The values of the checked boxes. Set a new array to change it. Starts with the boxes that have `is-checked`.
          */
@@ -426,6 +434,10 @@ export namespace Components {
          */
         "todayLabel": string;
         /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * The date as `yyyy-mm-dd`, such as `2026-12-31`, in every language. With `is-range`, two dates with a slash in between: `2026-12-24/2026-12-31`. Empty while there is no date, or one that doesn't exist.
           * @default ''
          */
@@ -484,7 +496,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Which icon to show. An unknown name shows nothing.
+          * Which icon to show. The names of the solid ones end with `-solid`. An unknown name shows nothing.
          */
         "name": IconName;
     }
@@ -611,6 +623,10 @@ export namespace Components {
          */
         "step"?: number;
         /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * What people type. `number` only takes numbers. The others are the browser's own types: they change the keyboard of phones, and the browser checks an `email` and a `url`.
           * @default 'text'
          */
@@ -631,20 +647,15 @@ export namespace Components {
      */
     interface ZweMessage {
         /**
+          * More details below the heading: a text, or simple HTML such as links, lists and headings. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it could use your classes or link to a bad site.
+          * @default ''
+         */
+        "content": string;
+        /**
           * The main message, in bold.
           * @default ''
          */
         "heading": string;
-        /**
-          * The same as `text`, but with simple HTML, such as links, lists and headings. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
-          * @default ''
-         */
-        "html": string;
-        /**
-          * More details below the heading.
-          * @default ''
-         */
-        "text": string;
         /**
           * Sets the icon and the color.
           * @default 'info'
@@ -732,6 +743,10 @@ export namespace Components {
           * @default ''
          */
         "selectAllLabel": string;
+        /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
         /**
           * The values of the selected options. Set a new array to change it. Starts with the options that have `selected`.
           * @default []
@@ -855,6 +870,10 @@ export namespace Components {
          */
         "orientation"?: Orientation;
         /**
+          * Explains the group on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * The value of the chosen option. Starts with the option that has `is-checked`.
          */
         "value"?: string;
@@ -930,6 +949,10 @@ export namespace Components {
           * @default 'Select'
          */
         "placeholder": string;
+        /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
         /**
           * The value of the selected option, or an empty text. Starts with the option that has `selected`.
           * @default ''
@@ -1061,6 +1084,10 @@ export namespace Components {
          */
         "rows"?: number;
         /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * The text in the field.
           * @default ''
          */
@@ -1145,6 +1172,10 @@ export namespace Components {
          */
         "name"?: string;
         /**
+          * Explains the toggle on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * What the form sends for the name while the toggle is on.
           * @default 'on'
          */
@@ -1155,11 +1186,16 @@ export namespace Components {
      * On touch screens, it shows on a tap on an icon or a text, and when people touch and hold a button.
      * Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
      * that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
-     * on a button. The tooltip of a field goes on an icon in its label.
+     * on a button. Form elements have a `tooltip` of their own, for an icon next to their label.
      * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
      * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
      */
     interface ZweTooltip {
+        /**
+          * What the tooltip says: a text, or simple HTML such as links, bold words and lists. Without it, there is no tooltip. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it could use your classes or link to a bad site.
+          * @default ''
+         */
+        "content": string;
         /**
           * How many milliseconds the pointer has to stay on the element before the tooltip shows.
           * @default 500
@@ -1171,20 +1207,14 @@ export namespace Components {
          */
         "distance": number;
         /**
-          * The same as `text`, but with simple HTML, such as links, bold words and lists. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
-          * @default ''
+          * @default false
          */
-        "html": string;
+        "hasIcon": boolean;
         /**
           * Where it shows: `top`, `bottom`, `start` or `end`, in the middle of that side. To line up the edges instead, add the edge: `top-start`, `top-end`, `bottom-start`, `bottom-end`, `start-top`, `start-bottom`, `end-top` or `end-bottom`. It moves to another side when there is no room.
           * @default 'top'
          */
         "placement": TooltipPlacement;
-        /**
-          * The text to show, as plain text. Without it, there is no tooltip.
-          * @default ''
-         */
-        "text": string;
     }
 }
 export interface ZweAccordionItemCustomEvent<T> extends CustomEvent<T> {
@@ -1654,7 +1684,7 @@ declare global {
      * On touch screens, it shows on a tap on an icon or a text, and when people touch and hold a button.
      * Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
      * that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
-     * on a button. The tooltip of a field goes on an icon in its label.
+     * on a button. Form elements have a `tooltip` of their own, for an icon next to their label.
      * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
      * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
      */
@@ -1923,6 +1953,10 @@ declare namespace LocalJSX {
          */
         "onZweChange"?: (event: ZweCheckboxCustomEvent<CheckboxChangeDetail>) => void;
         /**
+          * Explains the checkbox on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`. It has no effect on the buttons of a group.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * What the form sends for the name while the box is checked. In a group, every checkbox needs its own.
           * @default 'on'
          */
@@ -1981,6 +2015,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "selectAllLabel"?: string;
+        /**
+          * Explains the group on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
         /**
           * The values of the checked boxes. Set a new array to change it. Starts with the boxes that have `is-checked`.
          */
@@ -2119,6 +2157,10 @@ declare namespace LocalJSX {
          */
         "todayLabel"?: string;
         /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * The date as `yyyy-mm-dd`, such as `2026-12-31`, in every language. With `is-range`, two dates with a slash in between: `2026-12-24/2026-12-31`. Empty while there is no date, or one that doesn't exist.
           * @default ''
          */
@@ -2185,7 +2227,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Which icon to show. An unknown name shows nothing.
+          * Which icon to show. The names of the solid ones end with `-solid`. An unknown name shows nothing.
          */
         "name": IconName;
     }
@@ -2332,6 +2374,10 @@ declare namespace LocalJSX {
          */
         "step"?: number;
         /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * What people type. `number` only takes numbers. The others are the browser's own types: they change the keyboard of phones, and the browser checks an `email` and a `url`.
           * @default 'text'
          */
@@ -2352,20 +2398,15 @@ declare namespace LocalJSX {
      */
     interface ZweMessage {
         /**
+          * More details below the heading: a text, or simple HTML such as links, lists and headings. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it could use your classes or link to a bad site.
+          * @default ''
+         */
+        "content"?: string;
+        /**
           * The main message, in bold.
           * @default ''
          */
         "heading"?: string;
-        /**
-          * The same as `text`, but with simple HTML, such as links, lists and headings. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
-          * @default ''
-         */
-        "html"?: string;
-        /**
-          * More details below the heading.
-          * @default ''
-         */
-        "text"?: string;
         /**
           * Sets the icon and the color.
           * @default 'info'
@@ -2465,6 +2506,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "selectAllLabel"?: string;
+        /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
         /**
           * The values of the selected options. Set a new array to change it. Starts with the options that have `selected`.
           * @default []
@@ -2612,6 +2657,10 @@ declare namespace LocalJSX {
          */
         "orientation"?: Orientation;
         /**
+          * Explains the group on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * The value of the chosen option. Starts with the option that has `is-checked`.
          */
         "value"?: string;
@@ -2699,6 +2748,10 @@ declare namespace LocalJSX {
           * @default 'Select'
          */
         "placeholder"?: string;
+        /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
         /**
           * The value of the selected option, or an empty text. Starts with the option that has `selected`.
           * @default ''
@@ -2851,6 +2904,10 @@ declare namespace LocalJSX {
          */
         "rows"?: number;
         /**
+          * Explains the field on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * The text in the field.
           * @default ''
          */
@@ -2943,6 +3000,10 @@ declare namespace LocalJSX {
          */
         "onZweChange"?: (event: ZweToggleCustomEvent<ToggleChangeDetail>) => void;
         /**
+          * Explains the toggle on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+         */
+        "tooltip"?: string | LabelTooltipOptions;
+        /**
           * What the form sends for the name while the toggle is on.
           * @default 'on'
          */
@@ -2953,11 +3014,16 @@ declare namespace LocalJSX {
      * On touch screens, it shows on a tap on an icon or a text, and when people touch and hold a button.
      * Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
      * that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
-     * on a button. The tooltip of a field goes on an icon in its label.
+     * on a button. Form elements have a `tooltip` of their own, for an icon next to their label.
      * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
      * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
      */
     interface ZweTooltip {
+        /**
+          * What the tooltip says: a text, or simple HTML such as links, bold words and lists. Without it, there is no tooltip. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it could use your classes or link to a bad site.
+          * @default ''
+         */
+        "content"?: string;
         /**
           * How many milliseconds the pointer has to stay on the element before the tooltip shows.
           * @default 500
@@ -2969,20 +3035,14 @@ declare namespace LocalJSX {
          */
         "distance"?: number;
         /**
-          * The same as `text`, but with simple HTML, such as links, bold words and lists. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
-          * @default ''
+          * @default false
          */
-        "html"?: string;
+        "hasIcon"?: boolean;
         /**
           * Where it shows: `top`, `bottom`, `start` or `end`, in the middle of that side. To line up the edges instead, add the edge: `top-start`, `top-end`, `bottom-start`, `bottom-end`, `start-top`, `start-bottom`, `end-top` or `end-bottom`. It moves to another side when there is no room.
           * @default 'top'
          */
         "placement"?: TooltipPlacement;
-        /**
-          * The text to show, as plain text. Without it, there is no tooltip.
-          * @default ''
-         */
-        "text"?: string;
     }
 
     interface ZweAccordionAttributes {
@@ -3022,6 +3082,7 @@ declare namespace LocalJSX {
     }
     interface ZweCheckboxAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "labelPosition": LabelPosition;
         "name": string;
         "value": string;
@@ -3036,6 +3097,7 @@ declare namespace LocalJSX {
     }
     interface ZweCheckboxGroupAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "name": string;
         "selectAllLabel": string;
         "variant": ChoiceVariant;
@@ -3046,6 +3108,7 @@ declare namespace LocalJSX {
     }
     interface ZweDatepickerAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "name": string;
         "value": string;
         "isRange": boolean;
@@ -3083,6 +3146,7 @@ declare namespace LocalJSX {
     }
     interface ZweInputAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "type": InputType;
         "name": string;
         "value": string;
@@ -3114,11 +3178,11 @@ declare namespace LocalJSX {
     interface ZweMessageAttributes {
         "type": MessageType;
         "heading": string;
-        "text": string;
-        "html": string;
+        "content": string;
     }
     interface ZweMultiselectAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "name": string;
         "placeholder": string;
         "maxLabels": number;
@@ -3154,6 +3218,7 @@ declare namespace LocalJSX {
     }
     interface ZweRadioGroupAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "name": string;
         "value": string;
         "variant": ChoiceVariant;
@@ -3164,6 +3229,7 @@ declare namespace LocalJSX {
     }
     interface ZweSelectAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "name": string;
         "value": string;
         "placeholder": string;
@@ -3194,6 +3260,7 @@ declare namespace LocalJSX {
     }
     interface ZweTextareaAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "name": string;
         "value": string;
         "placeholder": string;
@@ -3214,6 +3281,7 @@ declare namespace LocalJSX {
     }
     interface ZweToggleAttributes {
         "label": string;
+        "tooltip": string | LabelTooltipOptions;
         "labelPosition": LabelPosition;
         "name": string;
         "value": string;
@@ -3223,8 +3291,8 @@ declare namespace LocalJSX {
         "errors": string | FormError[];
     }
     interface ZweTooltipAttributes {
-        "text": string;
-        "html": string;
+        "content": string;
+        "hasIcon": boolean;
         "placement": TooltipPlacement;
         "distance": number;
         "delay": number;
@@ -3372,7 +3440,7 @@ declare module "@stencil/core" {
              * On touch screens, it shows on a tap on an icon or a text, and when people touch and hold a button.
              * Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
              * that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
-             * on a button. The tooltip of a field goes on an icon in its label.
+             * on a button. Form elements have a `tooltip` of their own, for an icon next to their label.
              * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
              * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
              */

@@ -16,8 +16,14 @@
   display: none;
 }
 
+// The icon of a form element, which is only here without an element of the page.
+slot > zwe-icon {
+  font-size: tokens.$help-icon-size;
+}
+
 // The same ring as in `app.css`, for something that the page never expects to have the focus.
-.--made-reachable::slotted(:focus-visible) {
+.--made-reachable::slotted(:focus-visible),
+.--made-reachable > :focus-visible {
   outline: 2px solid tokens.$color-accent;
   outline-offset: 2px;
 }

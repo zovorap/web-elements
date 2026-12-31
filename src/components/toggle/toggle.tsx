@@ -17,9 +17,15 @@ import type {
   FormErrorType,
   LabelPosition,
 } from '@models/form.model';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
 import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
 import { FormErrors } from '@components/_internal/form-errors/form-errors';
+import {
+  LabelTooltip,
+  hasTooltip,
+  updateTooltipIcon,
+} from '@components/_internal/label-tooltip/label-tooltip';
 import { hasErrors, onInvalid, onLeave } from '@utils/form-errors';
 import type { ToggleChangeDetail } from '@models/toggle.model';
 
@@ -46,6 +52,12 @@ export class ZweToggle {
 
   /** Label text. */
   @Prop() label = '';
+
+  /**
+   * Explains the toggle on a question mark icon next to the label. Only use it for something that needs an explanation.
+   * It is a text or simple HTML, or from code an object with that as `content` and your own `icon`.
+   */
+  @Prop() tooltip?: string | LabelTooltipOptions;
 
   /** Whether the label is before (`start`) or after (`end`) the switch. */
   @Prop({ reflect: true }) labelPosition: LabelPosition = 'end';
@@ -140,8 +152,13 @@ export class ZweToggle {
     onLeave(this, event);
   }
 
+  componentWillRender() {
+    updateTooltipIcon(this);
+  }
+
   render() {
     const isOff = this.isOff();
+    const hasHelp = hasTooltip(this);
 
     return (
       <Host>
@@ -151,6 +168,7 @@ export class ZweToggle {
             '--disabled': isOff,
             '--error': hasErrors(this),
             '--label-start': this.labelPosition === 'start',
+            '--with-help': hasHelp,
           }}
         >
           <span class="control">
@@ -164,6 +182,8 @@ export class ZweToggle {
               role="switch"
               // Keeps the name when a page hides the label with ::part(label).
               aria-label={this.label || undefined}
+              // Only the text, without the icon next to it.
+              aria-labelledby={hasHelp && !this.label ? 'label' : undefined}
               disabled={isOff}
               required={this.isRequired}
               aria-invalid={hasErrors(this) ? 'true' : undefined}
@@ -174,9 +194,11 @@ export class ZweToggle {
             <span part="thumb" class="thumb"></span>
           </span>
 
-          <span part="label" class="label">
+          <span id={hasHelp ? 'label' : undefined} part="label" class="label">
             <slot>{this.label}</slot>
           </span>
+
+          <LabelTooltip field={this}></LabelTooltip>
         </label>
 
         <FormErrors field={this}></FormErrors>

@@ -374,6 +374,36 @@ datepicker.addEventListener('zweChange', event => save(event.detail.value));
 
 In a range, only the first and the last day have to be possible. `zweInput` and `zweChange` fire as in inputs. A calendar only has `zweChange`. For the look, a datepicker follows the same `variant` and `formService.configure({ fieldVariant })` as inputs.
 
+## Explanations in forms
+
+If a form element needs an explanation, set its `tooltip`. A solid question mark icon in the accent color shows next to the label then, and the text on hover, on keyboard focus or on a tap on the icon:
+
+```html
+<zwe-input name="iban" label="Account number" tooltip="You find it at the top of your bank statement"></zwe-input>
+<zwe-checkbox name="device" label="Remember this device" tooltip="We don't ask for a code here for 30 days"></zwe-checkbox>
+```
+
+It can have a link and other simple HTML. That is cleaned [as in a message](#html-in-a-message), so escape anything that a user typed. Classes of your page don't work in it:
+
+```html
+<zwe-input name="tax" label="Tax number" tooltip="It has 9 digits. <a href='/help/tax'>Where to find it</a>"></zwe-input>
+```
+
+From code, `tooltip` can also be an object with that text as `content` and your own icon:
+
+```js
+input.tooltip = {
+  content: 'You find it at the top of your bank statement',
+  icon: '<i class="fa-solid fa-circle-info"></i>',
+};
+```
+
+The `icon` is HTML too, such as an `<i>` with the classes of your icon library, or a `<zwe-icon>`. An `<svg>` doesn't work. Your classes do, because the icon is part of your page.
+
+Inputs, textareas, selects, multiselects, datepickers, checkboxes, toggles and both groups have a `tooltip`. In a group that looks like buttons, only the group itself shows the icon, and not its checkboxes. A single radio button has no tooltip.
+
+A click on the icon doesn't go to the field or change it. The Tab key stops at the icon, and screen readers read the text there. It doesn't change the name of the field.
+
 ## Errors in forms
 
 All form elements show their errors below them, in the same way in every browser. An error shows up when people leave the element or try to send the form, and goes away when the value is right. After a failed submit, the focus goes to the first one.
@@ -450,7 +480,7 @@ import { dialogService } from '@zovorap/web-elements';
 
 const isSure = await dialogService.confirm({
   title: 'Delete this file?',
-  text: 'You can not undo this.',
+  content: 'You can not undo this.',
   confirmLabel: 'Delete',
   variant: 'danger',
 });
@@ -472,7 +502,7 @@ const answer = await dialogService.show({
 });
 ```
 
-Both take `title`, and `text` or `html`. `html` keeps the same tags as [in a message](#html-in-a-message), and is not for text that a user typed. Without `actions`, `show` has one button that closes the dialog. The `variant` of a button is one of the looks of `zwe-button`. A `primary` one has the focus at the start, so Enter chooses it. `dialogService.close()` closes all dialogs of the service, for example when your app goes to another page.
+Both take a `title` and a `content`. The `content` can have [the same HTML as in a message](#html-in-a-message), so escape text that a user typed. Without `actions`, `show` has one button that closes the dialog. The `variant` of a button is one of the looks of `zwe-button`. A `primary` one has the focus at the start, so Enter chooses it. `dialogService.close()` closes all dialogs of the service, for example when your app goes to another page.
 
 Translate the texts once, when your app starts:
 
@@ -549,7 +579,7 @@ import { toastService } from '@zovorap/web-elements';
 toastService.show({
   type: 'warning',
   title: 'The disk is almost full',
-  text: '2 GB left.',
+  content: '2 GB left.',
   actions: [
     { label: 'Snooze for 1 hour', action: () => snooze(60) },
     { label: 'Copy details', action: copyDetails, shouldKeepOpen: true },
@@ -568,8 +598,7 @@ toastService.close(id);
 | Option     | What it does                                                                                                                              |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`    | The main message, as plain text. The only one you have to set.                                                                            |
-| `text`     | More details below the title, as plain text.                                                                                              |
-| `html`     | The same as `text`, but with simple HTML. Shown instead of `text`. Not for text that a user typed.                                        |
+| `content`  | More details below the title: a text, or simple HTML. Escape text that a user typed.                                                      |
 | `type`     | `info` (default), `success`, `warning` or `error`.                                                                                        |
 | `actions`  | A button for each entry: its `label` and the function to run (`action`). A click also closes the message, unless `shouldKeepOpen` is set. |
 | `duration` | Milliseconds until it closes, or `0` to keep it. By default 5000. Errors and messages with actions stay.                                  |
@@ -603,32 +632,43 @@ You can call it again later. It changes only the settings that you pass. The ser
 For a message that is part of the page and stays there, use `zwe-message`:
 
 ```html
-<zwe-message type="warning" heading="Your trial ends tomorrow" text="Choose a plan to keep your projects."></zwe-message>
+<zwe-message type="warning" heading="Your trial ends tomorrow" content="Choose a plan to keep your projects."></zwe-message>
 ```
 
 ### HTML in a message
 
-Both take a string with HTML in `html`:
+The `content` of a toast and a message is a text, or a string with simple HTML:
 
 ```js
 toastService.show({
   type: 'success',
   title: 'Your report is ready',
-  html: '<a href="/reports/42">Open the <b>report</b></a>',
+  content: '<a href="/reports/42">Open the <b>report</b></a>',
 });
 ```
 
-**Use `text` for anything that a user typed**, such as a comment or a file name. `html` is cleaned and can't run code, but it can still use every class of your app and link to a bad site, for example to show a fake login message. `text` shows everything as written.
+**Escape anything that a user typed**, such as a comment or a file name, before you put it in `content`:
 
-Only this stays in `html`:
+```js
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
-- **Tags:** `h1` to `h6`, `div`, `section`, `p`, `br`, `hr`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `a`, `b`, `strong`, `i`, `em`, `u`, `code` and `span`. Of most other tags the text stays. Scripts, style sheets, SVG, frames and form fields go completely.
-- **Attributes:** `class` and `style`, and `href`, `target` and `title` of links. An address has to be relative or start with `https:`, `http:` or `mailto:`.
+toastService.show({
+  title: 'Your file is saved',
+  content: `<b>${escape(file.name)}</b> is in your documents.`,
+});
+```
+
+Without that, a part of the text can disappear: of `a <b and c`, only `a` is left. `content` is cleaned and can't run code, but it can still use every class of your app and link to a bad site, for example to show a fake login message. The `title` of a toast and the `heading` of a message show everything as written.
+
+Only this stays in `content`:
+
+- **Tags:** `h1` to `h6`, `div`, `section`, `p`, `br`, `hr`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `a`, `b`, `strong`, `i`, `em`, `u`, `code`, `span` and `zwe-icon`. Of most other tags the text stays. Scripts, style sheets, SVG, frames and form fields go completely.
+- **Attributes:** `class` and `style`, `href`, `target` and `title` of links, and `name` and `label` of a `zwe-icon`. An address has to be relative or start with `https:`, `http:` or `mailto:`.
 - **Styles:** colors, fonts, text, lists, margins, padding, borders, sizes, `display` and flexbox. Values with functions, such as `calc()`, stay only for colors, and negative values and `!important` go. There is no `position`, `transform` or `background-image`.
 
 The content is part of your page, so your classes work on it. It has a default look, for example with small headings, which any class or `style` changes. To change it for all messages and tooltips, use the class `zwe-html`, such as `.zwe-html h1`. Nothing in it can show outside the message, whatever its classes do.
 
-Put HTML that needs more than this inside `<zwe-message>`, where nothing is left out, but never build that from text you don't trust. If your page requires [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), the browser refuses `html`; `text` still works.
+Put HTML that needs more than this inside `<zwe-message>`, where nothing is left out, but never build that from text you don't trust. If your page requires [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), the browser refuses a `content` with a `<` or an `&`. Plain text still works.
 
 ## Toggle
 
@@ -642,23 +682,18 @@ A toggle does the same as a single checkbox and has the same properties and even
 
 ## Tooltip
 
-A short explanation that shows when people hover something or reach it with the keyboard. Put it on an icon next to what it explains, such as the label of a field:
+A short explanation that shows when people hover something or reach it with the keyboard. Put it on an icon next to what it explains. Give the icon a `font-size` of `1.25em`, so that it is easy to see. Form elements do that themselves, so for those, [set their `tooltip`](#explanations-in-forms):
 
 ```html
-<zwe-input name="iban">
-  Account number
-  <zwe-tooltip text="You find it at the top of your bank statement">
-    <zwe-icon name="circle-question-mark"></zwe-icon>
-  </zwe-tooltip>
-</zwe-input>
+<zwe-input name="iban" label="Account number" tooltip="You find it at the top of your bank statement"></zwe-input>
 ```
 
 **When to use it:** only for something that needs an explanation or a link to the documentation. Fields, buttons and links that explain themselves need no tooltip at all. If a button does need an explanation, put the icon next to it, because on touch screens few people find a tooltip on the button itself:
 
 ```html
 <button class="zwe-button --primary" type="button">Publish</button>
-<zwe-tooltip text="Everyone with the link can read it then">
-  <zwe-icon name="circle-question-mark"></zwe-icon>
+<zwe-tooltip content="Everyone with the link can read it then">
+  <zwe-icon name="circle-question-mark-solid"></zwe-icon>
 </zwe-tooltip>
 ```
 
@@ -671,12 +706,12 @@ This is also true for a button with only an icon. It needs no tooltip, but it do
 Next to a text, put the tooltip around both, so that people can point at all of it:
 
 ```html
-<zwe-tooltip text="They pay for the help desk and the payment provider">
-  <span>Service costs <zwe-icon name="circle-question-mark"></zwe-icon></span>
+<zwe-tooltip content="They pay for the help desk and the payment provider">
+  <span>Service costs <zwe-icon name="circle-question-mark-solid"></zwe-icon></span>
 </zwe-tooltip>
 ```
 
-**Fields:** the tooltip of a field goes on an icon in its label, as in the first example, and not around the field itself. There, it would be above the label, and on touch screens it can disappear right away.
+**Fields:** use the `tooltip` of the field, as in the first example, and don't put a `zwe-tooltip` around the field itself. There, it would be above the label, and on touch screens it can disappear right away.
 
 The tooltip works around any one element. It doesn't change the layout, so the element stays where it would be without the tooltip.
 
@@ -699,14 +734,14 @@ It moves to another side when there is no room. A scrolling box or a dialog neve
 
 **Icons and texts** can't have the focus themselves, so the tooltip gives them a `tabindex`. The keyboard can reach them then, and screen readers read the text as the name of the icon, or after its `label`. Inside a button or a link, they don't get one, so put the tooltip around the button instead. In a label, a click on them doesn't go to the field. An icon of another library that is a custom element needs its own `tabindex="0"`.
 
-**HTML:** set `html` instead of `text` for simple HTML, such as links, bold words and lists:
+**HTML:** `content` can also have simple HTML, such as links, bold words and lists:
 
 ```js
-tooltip.html =
+tooltip.content =
   '<b>Strong password</b><ul><li>At least 12 characters</li></ul><a href="/help">Read more</a>';
 ```
 
-It is cleaned [as in a message](#html-in-a-message), and your classes work in it. The tooltip stays while people move the mouse to a link, or tap it. With the keyboard, Tab goes from the element to the link, and Escape goes back. Screen readers get all of it as plain text, and the links too when people get to them. Use `text` for anything that a user typed.
+It is cleaned [as in a message](#html-in-a-message), and your classes work in it. The tooltip stays while people move the mouse to a link, or tap it. With the keyboard, Tab goes from the element to the link, and Escape goes back. Screen readers get all of it as plain text, and the links too when people get to them. Escape anything that a user typed.
 
 **Touch screens** have no hover. A tap on an icon or a text shows the tooltip, and a tap somewhere else hides it. Fields that people type in show it while they have the focus. A tap on a button only does what the button does. To see the tooltip, people touch and hold the button, and that doesn't run its action. Links never show it there, because phones open their own menu for them. So never put something in it that people can't do without.
 
@@ -754,7 +789,7 @@ Set the largest width with `--zwe-popover-width`. It never gets wider than the s
 <zwe-icon name="search"></zwe-icon>
 ```
 
-An icon takes its color and size from the text around it. Change them with `color` and `font-size`, and the line thickness with `stroke-width`. Screen readers skip it unless you give it a `label`.
+An icon takes its color and size from the text around it. Change them with `color` and `font-size`, and the line thickness with `stroke-width`. Icons with a closed shape also have a solid version, with `-solid` at the end of the name, such as `circle-question-mark-solid`. Its sign is cut out, so the background shows through. Screen readers skip an icon unless you give it a `label`.
 
 The drawings come from [Lucide](https://lucide.dev), under the licenses in `THIRD_PARTY_LICENSES.md`.
 
@@ -824,7 +859,7 @@ Every form element shows its errors with `FormErrors`, and finds them with the f
 
 Form elements have no property of their own for the tab order. With `delegatesFocus`, the standard `tabindex` attribute on the tag works. Add a test for it to every new one.
 
-To add an icon, add its name and path to `src/constants/icon.const.ts`. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
+To add an icon, add its name and path to `src/constants/icon.const.ts`. The comment there also explains the parts of a solid one. Inside other elements, use `<zwe-icon>` instead of an inline SVG.
 
 To add an element, create it in `src/components`, with its child components nested in the same folder. A component that also works without the other, such as a checkbox, gets its own folder. Then add a file for it in `demo/elements` and list that file in `demo/elements/index.js`. The demo's options and reference tables come from the comments in the element's source.
 

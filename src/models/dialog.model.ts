@@ -43,15 +43,14 @@ export type DialogButton = {
 export type DialogContent = {
   /** The heading. Shown as plain text, never as HTML. */
   title: string;
-  /** More details below the title. Shown as plain text, never as HTML. */
-  text?: string;
   /**
-   * The same as `text`, but with simple HTML, such as links, lists and headings. Shown instead of `text`.
-   * Classes of the page work in it. Tags, attributes and styles that are not safe are left out.
+   * More details below the title: a text, or simple HTML such as links, lists and headings. Classes of the page work in
+   * it. Tags, attributes and styles that are not safe are left out.
    *
-   * Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
+   * Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it
+   * could use your classes or link to a bad site.
    */
-  html?: string;
+  content?: string;
 };
 
 /** What `dialogService.show` takes. */

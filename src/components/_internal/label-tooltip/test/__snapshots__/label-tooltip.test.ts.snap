@@ -1,0 +1,516 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`zwe-checkbox > matches the snapshot 1`] = `
+<zwe-checkbox label="Name" tooltip="Help" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice --with-help">
+      <span class="control">
+        <input part="box" class="box" type="checkbox" aria-label="Name" aria-describedby="errors">
+        <zwe-icon part="mark" class="mark hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </span>
+      <span id="label" part="label" class="label">
+        <slot>
+          Name
+        </slot>
+      </span>
+      <zwe-tooltip class="help hydrated">
+        <mock:shadow-root>
+          <slot class="--made-reachable">
+            <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <g mask="url(#sign)">
+                    <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                  </g>
+                  <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                    <rect width="24" height="24" fill="white" stroke="none"></rect>
+                    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                  </mask>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </slot>
+          <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
+          </div>
+        </mock:shadow-root>
+        <div class="zwe-html" slot="html">
+          Help
+        </div>
+      </zwe-tooltip>
+    </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+  </mock:shadow-root>
+</zwe-checkbox>
+`;
+
+exports[`zwe-checkbox-group > matches the snapshot 1`] = `
+<zwe-checkbox-group label="Name" tooltip="Help" variant="default" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="group" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
+      <div class="label-line">
+        <span id="label" part="label" class="label">
+          Name
+        </span>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="options" class="options --column">
+        <slot></slot>
+      </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+    </div>
+  </mock:shadow-root>
+  <zwe-checkbox value="1" label="One" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <label class="choice">
+        <span class="control">
+          <input part="box" class="box" type="checkbox" aria-label="One">
+          <zwe-icon part="mark" class="mark hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            One
+          </slot>
+        </span>
+      </label>
+    </mock:shadow-root>
+  </zwe-checkbox>
+</zwe-checkbox-group>
+`;
+
+exports[`zwe-datepicker > matches the snapshot 1`] = `
+<zwe-datepicker label="Name" tooltip="Help" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <div class="label-line">
+        <label part="label" for="control" class="label">
+          <slot>
+            Name
+          </slot>
+        </label>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" type="text" role="combobox" aria-haspopup="dialog" aria-expanded="false" aria-controls="popup" inputmode="numeric" autocomplete="off" aria-label="Name" aria-describedby="errors" placeholder="mm/dd/yyyy">
+        </form>
+        <button part="toggle" class="toggle" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Choose a date">
+                <path d="M8 2v3M16 2v3M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM3 9h18"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="popup" part="popup" class="popup" role="dialog" aria-label="Choose a date" popover="manual" tabindex="-1"></div>
+  </mock:shadow-root>
+</zwe-datepicker>
+`;
+
+exports[`zwe-input > matches the snapshot 1`] = `
+<zwe-input label="Name" tooltip="Help" type="text" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <div class="label-line">
+        <label part="label" for="control" class="label">
+          <slot>
+            Name
+          </slot>
+        </label>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="box" class="box">
+        <form class="form" novalidate>
+          <input id="control" part="control" class="control" aria-label="Name" aria-describedby="errors" type="text">
+        </form>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-input>
+`;
+
+exports[`zwe-multiselect > matches the snapshot 1`] = `
+<zwe-multiselect label="Name" tooltip="Help" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <div class="label-line">
+        <label part="label" id="label" class="label">
+          <slot name="label">
+            Name
+          </slot>
+        </label>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-label="Name" aria-haspopup="listbox" aria-expanded="false" aria-describedby="errors">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="1">
+    One
+  </option>
+</zwe-multiselect>
+`;
+
+exports[`zwe-radio-group > matches the snapshot 1`] = `
+<zwe-radio-group label="Name" tooltip="Help" variant="default" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="group" role="radiogroup" tabindex="-1" aria-labelledby="label" aria-describedby="errors">
+      <div class="label-line">
+        <span id="label" part="label" class="label">
+          Name
+        </span>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="options" class="options --column">
+        <slot></slot>
+      </div>
+      <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+    </div>
+  </mock:shadow-root>
+  <zwe-radio-button value="1" label="One" class="hydrated">
+    <mock:shadow-root shadowrootdelegatesfocus>
+      <span class="choice" role="radio" aria-checked="false" aria-label="One" tabindex="0">
+        <span class="control">
+          <span part="box" class="box"></span>
+          <span part="mark" class="mark"></span>
+        </span>
+        <span part="label" class="label">
+          <slot>
+            One
+          </slot>
+        </span>
+      </span>
+    </mock:shadow-root>
+  </zwe-radio-button>
+</zwe-radio-group>
+`;
+
+exports[`zwe-select > matches the snapshot 1`] = `
+<zwe-select label="Name" tooltip="Help" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <div class="label-line">
+        <label part="label" id="label" class="label">
+          <slot name="label">
+            Name
+          </slot>
+        </label>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="box" class="box">
+        <div id="control" part="control" class="control --empty" role="combobox" tabindex="0" aria-label="Name" aria-haspopup="listbox" aria-expanded="false" aria-describedby="errors">
+          Select
+        </div>
+        <zwe-icon part="arrow" class="arrow hydrated">
+          <mock:shadow-root>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </mock:shadow-root>
+        </zwe-icon>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="menu" part="menu" class="menu" popover="manual">
+      <div class="empty" role="status"></div>
+    </div>
+  </mock:shadow-root>
+  <option value="1">
+    One
+  </option>
+</zwe-select>
+`;
+
+exports[`zwe-textarea > matches the snapshot 1`] = `
+<zwe-textarea label="Name" tooltip="Help" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="field">
+      <div class="label-line">
+        <label part="label" for="control" class="label">
+          <slot>
+            Name
+          </slot>
+        </label>
+        <zwe-tooltip class="help hydrated">
+          <mock:shadow-root>
+            <slot class="--made-reachable">
+              <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+                <mock:shadow-root>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <g mask="url(#sign)">
+                      <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                    </g>
+                    <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                      <rect width="24" height="24" fill="white" stroke="none"></rect>
+                      <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                    </mask>
+                  </svg>
+                </mock:shadow-root>
+              </zwe-icon>
+            </slot>
+            <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+              <div class="html">
+                <slot name="html"></slot>
+              </div>
+            </div>
+          </mock:shadow-root>
+          <div class="zwe-html" slot="html">
+            Help
+          </div>
+        </zwe-tooltip>
+      </div>
+      <div part="box" class="box">
+        <div class="sizer">
+          <textarea id="control" part="control" class="control" aria-label="Name" aria-describedby="errors" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+      </div>
+    </div>
+  </mock:shadow-root>
+</zwe-textarea>
+`;
+
+exports[`zwe-toggle > matches the snapshot 1`] = `
+<zwe-toggle label="Name" tooltip="Help" label-position="end" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice --with-help">
+      <span class="control">
+        <input part="track" class="track" type="checkbox" role="switch" aria-label="Name" aria-describedby="errors">
+        <span part="thumb" class="thumb"></span>
+      </span>
+      <span id="label" part="label" class="label">
+        <slot>
+          Name
+        </slot>
+      </span>
+      <zwe-tooltip class="help hydrated">
+        <mock:shadow-root>
+          <slot class="--made-reachable">
+            <zwe-icon class="hydrated" tabindex="0" role="img" aria-label="Help">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <g mask="url(#sign)">
+                    <path class="shape" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"></path>
+                  </g>
+                  <mask id="sign" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                    <rect width="24" height="24" fill="white" stroke="none"></rect>
+                    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01" fill="none" stroke="black"></path>
+                  </mask>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </slot>
+          <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+            <div class="html">
+              <slot name="html"></slot>
+            </div>
+          </div>
+        </mock:shadow-root>
+        <div class="zwe-html" slot="html">
+          Help
+        </div>
+      </zwe-tooltip>
+    </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+  </mock:shadow-root>
+</zwe-toggle>
+`;

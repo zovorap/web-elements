@@ -6,6 +6,17 @@ const names = docs.components
   .props.find(prop => prop.name === 'name')
   .values.map(({ value }) => value);
 
+const outlined = names.filter(name => !name.endsWith('-solid'));
+const solid = names.filter(name => name.endsWith('-solid'));
+
+const list = icons =>
+  `<ul class="gallery">${icons
+    .map(
+      name =>
+        `<li><zwe-icon name="${name}"></zwe-icon><code>${name}</code></li>`,
+    )
+    .join('')}</ul>`;
+
 export default {
   id: 'icon',
   title: 'Icon',
@@ -18,12 +29,12 @@ export default {
 
   gallery: {
     title: `All ${names.length} icons`,
-    html: `<ul class="gallery">${names
-      .map(
-        name =>
-          `<li><zwe-icon name="${name}"></zwe-icon><code>${name}</code></li>`,
-      )
-      .join('')}</ul>`,
+    html: `
+<h3>Outlined</h3>
+${list(outlined)}
+<h3>Solid</h3>
+<p>Icons with a closed shape also have a solid version. Its sign is cut out, so the background shows through.</p>
+${list(solid)}`,
   },
 
   examples: [

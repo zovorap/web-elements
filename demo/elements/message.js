@@ -8,7 +8,7 @@ export default {
   tags: ['zwe-message'],
 
   playground: `
-<zwe-message type="warning" heading="Your trial ends tomorrow" text="Choose a plan to keep your projects."></zwe-message>`,
+<zwe-message type="warning" heading="Your trial ends tomorrow" content="Choose a plan to keep your projects."></zwe-message>`,
 
   examples: [
     {
@@ -31,15 +31,15 @@ export default {
       title: 'Only text',
       text: 'Leave out the heading for a short note.',
       html: `
-<zwe-message text="Changes can take a few minutes to show up."></zwe-message>`,
+<zwe-message content="Changes can take a few minutes to show up."></zwe-message>`,
     },
     {
       title: 'HTML from a string',
-      text: 'Set the `html` property when your code has the text as a string, for example from a translation file. It keeps the same safe tags as a [toast](#toast) and leaves out everything else. Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.',
+      text: 'Set the `content` property when your code has the text as a string, for example from a translation file. It keeps the same safe tags as a [toast](#toast) and leaves out everything else. Escape anything that a user typed, at least each `&` and `<`: without that, a part of it can disappear, and it could use your classes or link to a bad site.',
       html: `
-<zwe-message type="error" heading="The upload is not complete" html="<ul><li><code>report.pdf</code> is too large</li><li><code>photo.png</code> is <b>damaged</b></li></ul><p>Read <a href='#message'>how to fix them</a>.</p>"></zwe-message>`,
+<zwe-message type="error" heading="The upload is not complete" content="<ul><li><code>report.pdf</code> is too large</li><li><code>photo.png</code> is <b>damaged</b></li></ul><p>Read <a href='#message'>how to fix them</a>.</p>"></zwe-message>`,
       code: `
-message.html = \`
+message.content = \`
   <ul>
     <li><code>report.pdf</code> is too large</li>
     <li><code>photo.png</code> is <b>damaged</b></li>

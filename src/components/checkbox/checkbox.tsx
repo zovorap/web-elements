@@ -18,9 +18,15 @@ import type {
   FormErrorType,
   LabelPosition,
 } from '@models/form.model';
+import type { LabelTooltipOptions } from '@models/tooltip.model';
 import { validationService } from '@services/validation.service';
 import { updateCheckedForm } from '@utils/form';
 import { FormErrors } from '@components/_internal/form-errors/form-errors';
+import {
+  LabelTooltip,
+  hasTooltip,
+  updateTooltipIcon,
+} from '@components/_internal/label-tooltip/label-tooltip';
 import { hasErrors, onInvalid, onLeave } from '@utils/form-errors';
 import type { CheckboxChangeDetail } from '@models/checkbox.model';
 
@@ -49,6 +55,13 @@ export class ZweCheckbox {
 
   /** Label text. */
   @Prop() label = '';
+
+  /**
+   * Explains the checkbox on a question mark icon next to the label. Only use it for something that needs an explanation.
+   * It is a text or simple HTML, or from code an object with that as `content` and your own `icon`. It has no
+   * effect on the buttons of a group.
+   */
+  @Prop() tooltip?: string | LabelTooltipOptions;
 
   /**
    * Whether the label is before (`start`) or after (`end`) the box.
@@ -171,8 +184,14 @@ export class ZweCheckbox {
     onLeave(this, event);
   }
 
+  componentWillRender() {
+    updateTooltipIcon(this);
+  }
+
   render() {
     const isOff = this.isOff();
+    // A tooltip in a button would be hard to find and to tap.
+    const hasHelp = !this.buttonShape && hasTooltip(this);
 
     return (
       <Host>
@@ -182,6 +201,7 @@ export class ZweCheckbox {
             '--disabled': isOff,
             '--error': !this.isInGroup && hasErrors(this),
             '--label-start': !this.isInGroup && this.labelPosition === 'start',
+            '--with-help': hasHelp,
             '--button': !!this.buttonShape,
             [`--${this.buttonShape}`]: !!this.buttonShape,
             '--small': !!this.buttonShape && this.isSmallButton,
@@ -197,6 +217,8 @@ export class ZweCheckbox {
               type="checkbox"
               // Keeps the name when a page hides the label with ::part(label).
               aria-label={this.label || undefined}
+              // Only the text, without the icon next to it.
+              aria-labelledby={hasHelp && !this.label ? 'label' : undefined}
               disabled={isOff}
               required={this.isRequired}
               aria-invalid={
@@ -213,9 +235,11 @@ export class ZweCheckbox {
             )}
           </span>
 
-          <span part="label" class="label">
+          <span id={hasHelp ? 'label' : undefined} part="label" class="label">
             <slot>{this.label}</slot>
           </span>
+
+          {hasHelp && <LabelTooltip field={this}></LabelTooltip>}
         </label>
 
         {/* The group shows one error for all its options. */}

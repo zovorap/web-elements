@@ -53,7 +53,7 @@ let lastId = 0;
  * @part toast - The box of a message.
  * @part icon - The icon of its type.
  * @part title - The title.
- * @part text - The text below the title, from `text` or `html`.
+ * @part text - The text below the title, from `content`.
  * @part action - A button from `actions`.
  * @part close - The close button.
  * @part progress - The bar that shows how much time is left.
@@ -88,7 +88,7 @@ export class ZweToast {
   private focusOrigin: HTMLElement | null = null;
   private readonly countdowns = new Map<string, Animation>();
   private readonly closing = new Set<string>();
-  /** What the `html` of a message became, by the id of the message. */
+  /** What the `content` of a message became, by the id of the message. */
   private readonly contents = new Map<string, HTMLElement>();
 
   connectedCallback() {
@@ -130,11 +130,11 @@ export class ZweToast {
     const shouldStay = type === 'error' || !!actions?.length;
     const duration = options.duration ?? (shouldStay ? 0 : DURATION);
 
-    if (options.html) {
-      const content = createHtml(options.html, id);
-      this.contents.set(id, content);
+    if (options.content) {
+      const element = createHtml(options.content, id);
+      this.contents.set(id, element);
       addHtmlStyles(this.el);
-      this.el.append(content);
+      this.el.append(element);
     }
 
     // Stays the same when the property changes, because moving a message would start its time bar again.
@@ -212,7 +212,11 @@ export class ZweToast {
             {toast.title}
           </div>
 
-          {this.renderText(toast)}
+          {toast.content && (
+            <div part="text" class="text">
+              <slot name={toast.id}></slot>
+            </div>
+          )}
 
           {!!toast.actions?.length && (
             <div class="actions">
@@ -244,24 +248,6 @@ export class ZweToast {
           <div part="progress" class="progress" aria-hidden="true"></div>
         )}
       </div>
-    );
-  }
-
-  private renderText({ id, text, html }: Toast) {
-    if (html) {
-      return (
-        <div part="text" class="text --html">
-          <slot name={id}></slot>
-        </div>
-      );
-    }
-
-    return (
-      text && (
-        <div part="text" class="text">
-          {text}
-        </div>
-      )
     );
   }
 

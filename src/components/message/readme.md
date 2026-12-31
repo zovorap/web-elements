@@ -12,20 +12,19 @@ and doesn't close.
 
 ## Properties
 
-| Property  | Attribute | Description                                                                                                                                                                                                                                                                                                      | Type                                          | Default  |
-| --------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------- |
-| `heading` | `heading` | The main message, in bold.                                                                                                                                                                                                                                                                                       | `string`                                      | `''`     |
-| `html`    | `html`    | The same as `text`, but with simple HTML, such as links, lists and headings. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site. | `string`                                      | `''`     |
-| `text`    | `text`    | More details below the heading.                                                                                                                                                                                                                                                                                  | `string`                                      | `''`     |
-| `type`    | `type`    | Sets the icon and the color.                                                                                                                                                                                                                                                                                     | `"error" \| "info" \| "success" \| "warning"` | `'info'` |
+| Property  | Attribute | Description                                                                                                                                                                                                                                                                                                                                               | Type                                          | Default  |
+| --------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------- |
+| `content` | `content` | More details below the heading: a text, or simple HTML such as links, lists and headings. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Escape anything that a user typed, at least each `&` and `<`. Without that, a part of the text can disappear, and it could use your classes or link to a bad site. | `string`                                      | `''`     |
+| `heading` | `heading` | The main message, in bold.                                                                                                                                                                                                                                                                                                                                | `string`                                      | `''`     |
+| `type`    | `type`    | Sets the icon and the color.                                                                                                                                                                                                                                                                                                                              | `"error" \| "info" \| "success" \| "warning"` | `'info'` |
 
 
 ## Slots
 
-| Slot     | Description                                                     |
-| -------- | --------------------------------------------------------------- |
-|          | Your own elements, such as buttons. Replaces `text` and `html`. |
-| `"html"` |                                                                 |
+| Slot     | Description                                             |
+| -------- | ------------------------------------------------------- |
+|          | Your own elements, such as buttons. Replaces `content`. |
+| `"html"` |                                                         |
 
 
 ## Shadow Parts

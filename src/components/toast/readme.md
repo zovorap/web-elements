@@ -55,9 +55,9 @@ Shows a message. Returns its id, for the `close` method.
 
 #### Parameters
 
-| Name      | Type                                                                                                                                                                                                                       | Description |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `options` | `{ title: string; text?: string \| undefined; html?: string \| undefined; type?: MessageType \| undefined; actions?: ToastAction[] \| undefined; duration?: number \| undefined; position?: ToastPosition \| undefined; }` |             |
+| Name      | Type                                                                                                                                                                                              | Description |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `options` | `{ title: string; content?: string \| undefined; type?: MessageType \| undefined; actions?: ToastAction[] \| undefined; duration?: number \| undefined; position?: ToastPosition \| undefined; }` |             |
 
 #### Returns
 
@@ -68,15 +68,15 @@ Type: `Promise<string>`
 
 ## Shadow Parts
 
-| Part         | Description                                      |
-| ------------ | ------------------------------------------------ |
-| `"action"`   | A button from `actions`.                         |
-| `"close"`    | The close button.                                |
-| `"icon"`     | The icon of its type.                            |
-| `"progress"` | The bar that shows how much time is left.        |
-| `"text"`     | The text below the title, from `text` or `html`. |
-| `"title"`    | The title.                                       |
-| `"toast"`    | The box of a message.                            |
+| Part         | Description                               |
+| ------------ | ----------------------------------------- |
+| `"action"`   | A button from `actions`.                  |
+| `"close"`    | The close button.                         |
+| `"icon"`     | The icon of its type.                     |
+| `"progress"` | The bar that shows how much time is left. |
+| `"text"`     | The text below the title, from `content`. |
+| `"title"`    | The title.                                |
+| `"toast"`    | The box of a message.                     |
 
 
 ## CSS Custom Properties

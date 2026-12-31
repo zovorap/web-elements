@@ -1,6 +1,7 @@
 // What checkboxes, radio buttons, their groups and toggles have in common. Only mixins, so it adds no CSS by itself.
 // $name is the element's name in its own variables, such as `checkbox` in --zwe-checkbox-active-color.
 
+@use "@components/_internal/label-tooltip/label-tooltip";
 @use "@theme/tokens";
 
 // Between a box and its label.
@@ -153,6 +154,31 @@ $button-radius: var(--zwe-radius, 0.25rem);
 
     .label {
       padding-inline: 0 $label-space;
+    }
+  }
+}
+
+// The icon with the tooltip, always right after the label. Goes after `label-start`, because it changes that.
+@mixin help {
+  @include label-tooltip.help;
+
+  .choice.--with-help {
+    grid-template-columns: auto minmax(0, auto) 1fr;
+
+    &.--label-start {
+      grid-template-columns: minmax(0, auto) 1fr auto;
+
+      .control {
+        order: 2;
+      }
+
+      .label {
+        padding-inline-end: 0;
+      }
+
+      .help {
+        order: 1;
+      }
     }
   }
 }
@@ -311,6 +337,8 @@ $button-radius: var(--zwe-radius, 0.25rem);
       opacity: 0.5;
     }
   }
+
+  @include label-tooltip.label-line;
 
   .options {
     display: flex;

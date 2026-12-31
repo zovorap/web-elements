@@ -81,7 +81,7 @@ $page: var(--zwe-color-background, Canvas);
   font-size: 0.9375em;
 }
 
-// Around what the html property shows. Classes and styles in there can't move or paint anything outside this box.
+// Around what the content property shows. Classes and styles in there can't move or paint anything outside this box.
 @mixin html {
   contain: layout paint;
   // Leaves room for the focus ring of a link.

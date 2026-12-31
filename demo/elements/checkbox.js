@@ -41,6 +41,12 @@ export default {
 </zwe-checkbox>`,
     },
     {
+      title: 'Explanation next to the label',
+      text: 'With `tooltip`, there is an icon next to the label. A click on the icon leaves the box as it is.',
+      html: `
+<zwe-checkbox label="Remember this device" tooltip="We do not ask for a code here for 30 days"></zwe-checkbox>`,
+    },
+    {
       title: 'In a form',
       text: 'While the box is checked, the form sends its `value` under its `name`. With `is-required`, the form can only be sent when it is checked.',
       html: `
