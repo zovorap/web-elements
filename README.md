@@ -19,6 +19,7 @@ Try them on the [demo page](https://webelements.web.app).
 | Input          | `zwe-input`                           |
 | Message        | `zwe-message`                         |
 | Multiselect    | `zwe-multiselect`                     |
+| Popover        | `zwe-popover`                         |
 | Select         | `zwe-select`                          |
 | Tabs           | `zwe-tabs`, `zwe-tab`                 |
 | Textarea       | `zwe-textarea`                        |
@@ -674,6 +675,42 @@ It is cleaned [as in a message](#html-in-a-message), and your classes work in it
 
 **Disabled buttons** show it with the mouse, but the keyboard can't reach them. If people have to know why a button is off, put the reason in the page. It doesn't show on links with the class `--disabled`, because they ignore the mouse.
 
+## Popover
+
+A box with any content that opens next to a button when people click it. For a short text on hover, use a [tooltip](#tooltip), and for a task that needs all attention a [dialog](#dialog). The element with `slot="trigger"` opens the popover, and everything else is the content:
+
+```html
+<zwe-popover heading="Filters">
+  <button slot="trigger" class="zwe-button --secondary" type="button">Filters</button>
+  <form method="dialog">
+    <zwe-checkbox name="stock" label="Only what is in stock"></zwe-checkbox>
+    <button class="zwe-button --primary">Apply</button>
+  </form>
+</zwe-popover>
+```
+
+It doesn't change the layout, so the button stays where it would be without the popover. An icon or a text can also be the trigger: it gets the role of a button, and the keyboard can reach it. For a tooltip on the trigger, put `<zwe-tooltip slot="trigger">` around the button. In a `<p>`, the browser allows no blocks such as another `<p>` or a form, so put a popover with those in a `<div>`.
+
+**Closing:** a click on the trigger always closes it. `closed-by` says how else people can do that:
+
+| `closed-by`     | Close button and Escape | Click outside, or Tab to the page |
+| --------------- | ----------------------- | --------------------------------- |
+| `any` (default) | Yes                     | Yes                               |
+| `button`        | Yes                     | No                                |
+| `none`          | No                      | No                                |
+
+A form with `method="dialog"` also closes it, [as in a dialog](#dialog). From code, set `isOpen`. If another button on your page does that, use `closed-by="button"`, because a click on that button is also a click outside.
+
+`zweOpen` fires after it opens, for example to load the content then. `zweBeforeClose` fires before a person closes it, and `preventDefault()` keeps it open. `zweClose` fires after every close. The `reason` of the last two is `trigger`, `button`, `escape` or `outside`, and `zweClose` also has `submit` and `code`. The events don't bubble.
+
+**Position:** `placement` has the same values as [in a tooltip](#tooltip), and is `bottom` by default. `distance` works the same too: 6 pixels by default, and a negative one only counts on the side of `placement`. A scrolling box or a dialog never cuts the popover off. When there is no room for all of its content, the content scrolls.
+
+**Focus:** when people open it, the focus goes to the element with `autofocus`, or else to the content. After closing, it goes back to the trigger, unless people clicked on something else. When code opens it, the focus only moves if something has `autofocus`.
+
+**With other elements:** menus of selects, tooltips, dialogs and other popovers work inside it. Escape closes only the one on top. A click on a `zwe-toast` or in a dialog that it opened doesn't close it. A toast in the same place is behind the popover.
+
+Set the largest width with `--zwe-popover-width`. It never gets wider than the screen.
+
 ## Icons
 
 ```html
@@ -739,7 +776,7 @@ While a dialog is open, the browser blocks everything outside it. `dialogLayerSe
 
 Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
 
-Something that shows next to an element, such as a menu or a tooltip, keeps its place with `src/utils/follow-element.ts`.
+Something that shows next to an element, such as a menu or a tooltip, keeps its place with `src/utils/follow-element.ts`. Tooltips and popovers find that place with `src/utils/place-beside.ts`. `src/services/popover.service.ts` knows which popovers are open, and closes them. It is only for the elements, so the package doesn't export it.
 
 An element that needs a menu, such as an autocomplete, renders `DropdownMenu`, includes the mixin in `dropdown.scss`, and opens and closes the menu with `src/services/dropdown.service.ts`. For a button instead of a field, set its `role` to `menu`.
 

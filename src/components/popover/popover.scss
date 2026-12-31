@@ -1,0 +1,154 @@
+/**
+ * @prop --zwe-popover-color: Text color.
+ * @prop --zwe-popover-background: Background of the box.
+ * @prop --zwe-popover-border-color: Color of the edge of the box, and of the line above content that scrolls.
+ * @prop --zwe-popover-width: Largest width of the box, `24rem` by default. It never gets wider than the screen.
+ * @prop --zwe-popover-padding: Space between the edge of the box and what is in it.
+ */
+
+@use "@styles/button/button";
+@use "@theme/tokens";
+
+$padding: var(--zwe-popover-padding, #{tokens.space(4)});
+$line: 1px solid var(--zwe-popover-border-color, tokens.$color-border);
+
+// The host has no box of its own, so the trigger keeps its place in the layout of the page.
+:host {
+  display: contents;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.--made-reachable::slotted(*) {
+  cursor: pointer;
+}
+
+// The same ring as in `app.css`, for something that the page never expects to have the focus.
+.--made-reachable::slotted(:focus-visible) {
+  outline: 2px solid tokens.$color-accent;
+  outline-offset: 2px;
+}
+
+// A popover, which the browser hides until `popoverService` opens it. The service also sets the position, and the
+// height if there is not enough room.
+.box {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--zwe-popover-width, 24rem), 100vw - 1rem);
+  max-block-size: calc(100vh - 1rem);
+  margin: 0;
+  padding: 0;
+  border: $line;
+  border-radius: var(--zwe-radius, 0.25rem);
+  background: var(
+    --zwe-popover-background,
+    var(--zwe-color-background, Canvas)
+  );
+  color: var(--zwe-popover-color, var(--zwe-color-text, CanvasText));
+  box-shadow: tokens.$shadow-raised;
+  overflow: hidden;
+  // The text around the trigger can look like anything, such as a heading.
+  font-family: tokens.$font-family;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  cursor: auto;
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+    animation: appear tokens.$duration ease-out;
+  }
+
+  // The close button is next to the content then, and not on a line of its own.
+  &.--without-heading {
+    flex-direction: row-reverse;
+    // Without a close button, the content still fills a box that the page made wider.
+    justify-content: flex-end;
+  }
+}
+
+.header {
+  flex: none;
+  display: flex;
+  align-items: start;
+  gap: tokens.space(3);
+  padding: $padding $padding tokens.space(2);
+
+  .--without-heading > & {
+    padding: $padding $padding 0 0;
+  }
+}
+
+.heading {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 1.125em;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+// Lines up the icon with the heading and with the edge of the content.
+.close {
+  flex: none;
+  margin-block: calc(#{tokens.space(1)} * -1);
+  margin-inline-end: calc(#{tokens.space(2)} * -1);
+}
+
+.content {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  outline: none;
+
+  .--without-heading > & {
+    flex-grow: 1;
+  }
+
+  &.--scrollable:focus-visible {
+    outline: 2px solid tokens.$color-accent;
+    outline-offset: -2px;
+  }
+
+  .header + &.--scrollable {
+    border-block-start: $line;
+  }
+
+  .--without-heading > .header + &.--scrollable {
+    border-block-start: 0;
+  }
+}
+
+.inner {
+  padding: $padding;
+  overflow-wrap: anywhere;
+
+  .box:not(.--without-heading) > .content:not(.--scrollable) > & {
+    padding-block-start: tokens.space(1);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box:popover-open {
+    animation: none;
+  }
+}

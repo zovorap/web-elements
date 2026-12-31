@@ -18,6 +18,7 @@ import type {
   DialogClosedBy,
 } from '@models/dialog.model';
 import { dialogLayerService } from '@services/dialog.service';
+import { findAutofocus, onDialogSubmit } from '@utils/layer';
 import { dialogDragService } from './dialog-drag.service';
 
 const ACTIONS_SLOT = 'actions';
@@ -170,24 +171,7 @@ export class ZweDialog {
 
   @Listen('submit')
   onSubmit(event: SubmitEvent) {
-    const form = event.target as HTMLFormElement;
-    const method =
-      event.submitter?.getAttribute('formmethod') ??
-      form.getAttribute('method');
-
-    // A form of a dialog inside this one.
-    const isOwn = form.closest(this.el.localName) === this.el;
-
-    if (!isOwn || method?.toLowerCase() !== 'dialog') {
-      return;
-    }
-
-    // The browser only does this for its own `dialog` tag. A framework can still stop the event after this listener.
-    setTimeout(() => {
-      if (!event.defaultPrevented) {
-        this.close('submit');
-      }
-    });
+    onDialogSubmit(event, this.el, () => this.close('submit'));
   }
 
   render() {
@@ -313,16 +297,12 @@ export class ZweDialog {
 
   /** Moves the focus from the content to what should have it at the start, if there is something. */
   private focusStart() {
-    const wanted = [
-      ...this.el.querySelectorAll<HTMLElement>('[autofocus]'),
-    ].find(each => each.closest(this.el.localName) === this.el);
-
     // Only finds the ones from `buttons`.
     const primary = this.dialog?.querySelector<HTMLElement>(
       '.actions .--primary',
     );
 
-    (wanted ?? primary)?.focus();
+    (findAutofocus(this.el) ?? primary)?.focus();
   }
 
   private close(reason: DialogCloseReason) {

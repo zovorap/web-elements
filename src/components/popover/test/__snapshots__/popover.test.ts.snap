@@ -1,0 +1,140 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: closed 1`] = `
+<zwe-popover heading="Title" class="hydrated">
+  <mock:shadow-root>
+    <slot name="trigger" class></slot>
+    <div part="popover" class="box" role="dialog" aria-labelledby="heading" popover="manual">
+      <div part="header" class="header">
+        <h2 id="heading" part="heading" class="heading">
+          Title
+        </h2>
+        <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div part="content" class="content" tabindex="-1">
+        <div class="inner">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <button slot="trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+    Filters
+  </button>
+  Hello
+</zwe-popover>
+`;
+
+exports[`markup > matches the snapshot: nothing above the content 1`] = `
+<zwe-popover is-open closed-by="none" class="hydrated">
+  <mock:shadow-root>
+    <slot name="trigger" class></slot>
+    <div part="popover" class="box --without-heading" role="dialog" popover="manual" aria-label="Filters" style>
+      <div part="content" class="content" tabindex="-1">
+        <div class="inner">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <button slot="trigger" type="button" aria-haspopup="dialog" aria-expanded="true">
+    Filters
+  </button>
+  Hello
+</zwe-popover>
+`;
+
+exports[`markup > matches the snapshot: only closed by the trigger 1`] = `
+<zwe-popover heading="Title" is-open closed-by="none" class="hydrated">
+  <mock:shadow-root>
+    <slot name="trigger" class></slot>
+    <div part="popover" class="box" role="dialog" aria-labelledby="heading" popover="manual" style>
+      <div part="header" class="header">
+        <h2 id="heading" part="heading" class="heading">
+          Title
+        </h2>
+      </div>
+      <div part="content" class="content" tabindex="-1">
+        <div class="inner">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <button slot="trigger" type="button" aria-haspopup="dialog" aria-expanded="true">
+    Filters
+  </button>
+  Hello
+</zwe-popover>
+`;
+
+exports[`markup > matches the snapshot: open 1`] = `
+<zwe-popover heading="Title" is-open close-label="Hide" class="hydrated">
+  <mock:shadow-root>
+    <slot name="trigger" class></slot>
+    <div part="popover" class="box" role="dialog" aria-labelledby="heading" popover="manual" style>
+      <div part="header" class="header">
+        <h2 id="heading" part="heading" class="heading">
+          Title
+        </h2>
+        <button part="close" class="zwe-button --text --small close" type="button" aria-label="Hide">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div part="content" class="content" tabindex="-1">
+        <div class="inner">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <button slot="trigger" type="button" aria-haspopup="dialog" aria-expanded="true">
+    Filters
+  </button>
+  Hello
+</zwe-popover>
+`;
+
+exports[`markup > matches the snapshot: without a heading 1`] = `
+<zwe-popover is-open class="hydrated">
+  <mock:shadow-root>
+    <slot name="trigger" class></slot>
+    <div part="popover" class="box --without-heading" role="dialog" popover="manual" aria-label="Filters" style>
+      <div part="header" class="header">
+        <button part="close" class="zwe-button --text --small close" type="button" aria-label="Close">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+      </div>
+      <div part="content" class="content" tabindex="-1">
+        <div class="inner">
+          <slot></slot>
+        </div>
+      </div>
+    </div>
+  </mock:shadow-root>
+  <button slot="trigger" type="button" aria-haspopup="dialog" aria-expanded="true">
+    Filters
+  </button>
+  Hello
+</zwe-popover>
+`;

@@ -29,6 +29,13 @@ export type {
   InputIconPosition,
   InputType,
 } from './models/input.model';
+export type {
+  PopoverBeforeCloseDetail,
+  PopoverCloseDetail,
+  PopoverCloseReason,
+  PopoverClosedBy,
+  PopoverPlacement,
+} from './models/popover.model';
 export type { RadioGroupChangeDetail } from './models/radio-group.model';
 export type {
   MultiselectChangeDetail,
