@@ -50,6 +50,7 @@ export type {
   ToggleChangeDetail,
   ToggleLabelPosition,
 } from './models/toggle.model';
+export type { TooltipPlacement } from './models/tooltip.model';
 export type { ChoiceVariant } from './models/button-group.model';
 export type {
   FormError,

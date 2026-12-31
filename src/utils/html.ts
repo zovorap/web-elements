@@ -45,7 +45,11 @@ const PROPERTIES = new RegExp(
 /** Functions such as `url()` and `var()`, escaped characters, and numbers below zero, which move text over other text. */
 const UNSAFE_VALUE = /[(\\]|(^|\s)-[\d.]/;
 
-/** The page can use it to change the look of all messages with HTML. */
+/** Text before and after these is not one word, although there is no space between them. */
+const SEPARATE_TAGS =
+  'h1, h2, h3, h4, h5, h6, div, section, p, br, hr, ul, ol, li, dl, dt, dd';
+
+/** The page can use it to change the look of everything with HTML from a string. */
 const CLASS = 'zwe-html';
 
 let sheet: CSSStyleSheet | undefined;
@@ -73,6 +77,18 @@ export function createHtml(html: string, slot: string) {
   element.append(sanitizeHtml(html));
 
   return element;
+}
+
+/** The text of an element in one line, for a place that can't have HTML, such as an attribute. */
+export function textOf(element: Element): string {
+  const copy = element.cloneNode(true) as Element;
+
+  for (const each of copy.querySelectorAll(SEPARATE_TAGS)) {
+    each.before(' ');
+    each.after(' ');
+  }
+
+  return copy.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 }
 
 /** Adds the default look of `createHtml` to the page or the shadow DOM that an element is in, once. */

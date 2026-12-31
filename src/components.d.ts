@@ -22,6 +22,7 @@ import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 import { ToggleChangeDetail } from "./models/toggle.model";
+import { TooltipPlacement } from "./models/tooltip.model";
 export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
 export { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
@@ -39,6 +40,7 @@ export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
 export { ToggleChangeDetail } from "./models/toggle.model";
+export { TooltipPlacement } from "./models/tooltip.model";
 export namespace Components {
     /**
      * Groups accordion items, so that opening one closes the others and arrow keys move between them.
@@ -902,6 +904,39 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
+     * On something without an action of its own, such as an icon, it also shows on a tap.
+     * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
+     * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
+     */
+    interface ZweTooltip {
+        /**
+          * How many milliseconds the pointer has to stay on the element before the tooltip shows.
+          * @default 500
+         */
+        "delay": number;
+        /**
+          * How many pixels there are between the element and the tooltip. With a negative number, the tooltip overlaps the element, but only on the side of `placement`. If it moves to another side, the default distance is used instead.
+          * @default 6
+         */
+        "distance": number;
+        /**
+          * The same as `text`, but with simple HTML, such as links, bold words and lists. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
+          * @default ''
+         */
+        "html": string;
+        /**
+          * Where it shows: `top`, `bottom`, `start` or `end`, in the middle of that side. To line up the edges instead, add the edge: `top-start`, `top-end`, `bottom-start`, `bottom-end`, `start-top`, `start-bottom`, `end-top` or `end-bottom`. It moves to another side when there is no room.
+          * @default 'top'
+         */
+        "placement": TooltipPlacement;
+        /**
+          * The text to show, as plain text. Without it, there is no tooltip.
+          * @default ''
+         */
+        "text": string;
+    }
 }
 export interface ZweAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1284,6 +1319,18 @@ declare global {
         prototype: HTMLZweToggleElement;
         new (): HTMLZweToggleElement;
     };
+    /**
+     * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
+     * On something without an action of its own, such as an icon, it also shows on a tap.
+     * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
+     * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
+     */
+    interface HTMLZweTooltipElement extends Components.ZweTooltip, HTMLStencilElement {
+    }
+    var HTMLZweTooltipElement: {
+        prototype: HTMLZweTooltipElement;
+        new (): HTMLZweTooltipElement;
+    };
     interface HTMLElementTagNameMap {
         "zwe-accordion": HTMLZweAccordionElement;
         "zwe-accordion-item": HTMLZweAccordionItemElement;
@@ -1303,6 +1350,7 @@ declare global {
         "zwe-textarea": HTMLZweTextareaElement;
         "zwe-toast": HTMLZweToastElement;
         "zwe-toggle": HTMLZweToggleElement;
+        "zwe-tooltip": HTMLZweTooltipElement;
     }
 }
 declare namespace LocalJSX {
@@ -2291,6 +2339,39 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    /**
+     * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
+     * On something without an action of its own, such as an icon, it also shows on a tap.
+     * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
+     * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
+     */
+    interface ZweTooltip {
+        /**
+          * How many milliseconds the pointer has to stay on the element before the tooltip shows.
+          * @default 500
+         */
+        "delay"?: number;
+        /**
+          * How many pixels there are between the element and the tooltip. With a negative number, the tooltip overlaps the element, but only on the side of `placement`. If it moves to another side, the default distance is used instead.
+          * @default 6
+         */
+        "distance"?: number;
+        /**
+          * The same as `text`, but with simple HTML, such as links, bold words and lists. Shown instead of `text`. Classes of the page work in it. Tags, attributes and styles that are not safe are left out.  Use `text` for anything that a user typed: in `html`, it could still use your classes and link to a bad site.
+          * @default ''
+         */
+        "html"?: string;
+        /**
+          * Where it shows: `top`, `bottom`, `start` or `end`, in the middle of that side. To line up the edges instead, add the edge: `top-start`, `top-end`, `bottom-start`, `bottom-end`, `start-top`, `start-bottom`, `end-top` or `end-bottom`. It moves to another side when there is no room.
+          * @default 'top'
+         */
+        "placement"?: TooltipPlacement;
+        /**
+          * The text to show, as plain text. Without it, there is no tooltip.
+          * @default ''
+         */
+        "text"?: string;
+    }
 
     interface ZweAccordionAttributes {
         "isMultiple": boolean;
@@ -2477,6 +2558,13 @@ declare namespace LocalJSX {
         "isRequired": boolean;
         "errors": string | FormError[];
     }
+    interface ZweTooltipAttributes {
+        "text": string;
+        "html": string;
+        "placement": TooltipPlacement;
+        "distance": number;
+        "delay": number;
+    }
 
     interface IntrinsicElements {
         "zwe-accordion": Omit<ZweAccordion, keyof ZweAccordionAttributes> & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes]?: ZweAccordion[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `attr:${K}`]?: ZweAccordionAttributes[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `prop:${K}`]?: ZweAccordion[K] };
@@ -2497,6 +2585,7 @@ declare namespace LocalJSX {
         "zwe-textarea": Omit<ZweTextarea, keyof ZweTextareaAttributes> & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes]?: ZweTextarea[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `attr:${K}`]?: ZweTextareaAttributes[K] } & { [K in keyof ZweTextarea & keyof ZweTextareaAttributes as `prop:${K}`]?: ZweTextarea[K] };
         "zwe-toast": Omit<ZweToast, keyof ZweToastAttributes> & { [K in keyof ZweToast & keyof ZweToastAttributes]?: ZweToast[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `attr:${K}`]?: ZweToastAttributes[K] } & { [K in keyof ZweToast & keyof ZweToastAttributes as `prop:${K}`]?: ZweToast[K] };
         "zwe-toggle": Omit<ZweToggle, keyof ZweToggleAttributes> & { [K in keyof ZweToggle & keyof ZweToggleAttributes]?: ZweToggle[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `attr:${K}`]?: ZweToggleAttributes[K] } & { [K in keyof ZweToggle & keyof ZweToggleAttributes as `prop:${K}`]?: ZweToggle[K] };
+        "zwe-tooltip": Omit<ZweTooltip, keyof ZweTooltipAttributes> & { [K in keyof ZweTooltip & keyof ZweTooltipAttributes]?: ZweTooltip[K] } & { [K in keyof ZweTooltip & keyof ZweTooltipAttributes as `attr:${K}`]?: ZweTooltipAttributes[K] } & { [K in keyof ZweTooltip & keyof ZweTooltipAttributes as `prop:${K}`]?: ZweTooltip[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -2594,6 +2683,13 @@ declare module "@stencil/core" {
              * Use it for a single setting, usually one that takes effect right away.
              */
             "zwe-toggle": LocalJSX.IntrinsicElements["zwe-toggle"] & JSXBase.HTMLAttributes<HTMLZweToggleElement>;
+            /**
+             * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
+             * On something without an action of its own, such as an icon, it also shows on a tap.
+             * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
+             * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
+             */
+            "zwe-tooltip": LocalJSX.IntrinsicElements["zwe-tooltip"] & JSXBase.HTMLAttributes<HTMLZweTooltipElement>;
         }
     }
 }
