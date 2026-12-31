@@ -22,6 +22,15 @@
   outline-offset: 2px;
 }
 
+// Otherwise, touch and hold also selects the text of the button.
+@media (hover: none) {
+  ::slotted(:is(button, [role="button"])) {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
 // A popover, which the browser hides until `tooltipLayerService` opens it. The service also sets the position.
 .tooltip {
   position: fixed;

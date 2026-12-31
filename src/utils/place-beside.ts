@@ -1,4 +1,5 @@
 import type { Placement } from '@models/placement.model';
+import { fixedRectOf } from './fixed-rect';
 
 /** Between the box and the edge of the window, in pixels. */
 const EDGE = 8;
@@ -53,7 +54,7 @@ export function placeBeside(
     box.style.maxBlockSize = '';
   }
 
-  const target = anchor.getBoundingClientRect();
+  const target = fixedRectOf(anchor, box);
   const { width, height: wantedHeight } = box.getBoundingClientRect();
   const { clientWidth, clientHeight } = document.documentElement;
   let height = wantedHeight;

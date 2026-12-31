@@ -2,7 +2,6 @@ import '@zovorap/web-elements/components/zwe-checkbox.js';
 import '@zovorap/web-elements/components/zwe-input.js';
 import '@zovorap/web-elements/components/zwe-popover.js';
 import '@zovorap/web-elements/components/zwe-select.js';
-import '@zovorap/web-elements/components/zwe-tooltip.js';
 
 const SIDES = [
   ['top-start', 'top', 'top-end'],
@@ -54,13 +53,12 @@ export default {
 
   examples: [
     {
-      title: 'Explanation at an icon',
-      text: 'The element with `slot="trigger"` opens it, and everything else is the content. An icon or a text works too: it gets the role of a button, and the keyboard can reach it. Give an icon a `label`, because that is its name for screen readers.',
+      title: 'Explanation at a text',
+      text: 'The element with `slot="trigger"` opens it, and everything else is the content. An icon or a text works too: it gets the role of a button, and the keyboard can reach it. Give an icon without a text a `label`, because that is its name for screen readers.',
       html: `
 <div>
-  Your score is 720
   <zwe-popover heading="How we calculate it">
-    <zwe-icon slot="trigger" name="circle-question-mark" label="How we calculate it"></zwe-icon>
+    <span slot="trigger">Your score is 720 <zwe-icon name="circle-question-mark"></zwe-icon></span>
     We look at your payments of the last two years. <a href="#popover">Read more</a>
   </zwe-popover>
 </div>`,
@@ -91,14 +89,12 @@ export default {
 </div>`,
     },
     {
-      title: 'With a tooltip',
-      text: 'Put the [tooltip](#tooltip) in the slot, around the button. It goes away while the popover is open.',
+      title: 'On a button with only an icon',
+      text: 'Give the button an `aria-label`, so that it has a name for screen readers.',
       html: `
 <div class="row">
   <zwe-popover heading="Share" placement="bottom-start">
-    <zwe-tooltip slot="trigger" text="Share">
-      <button class="zwe-button --text" type="button"><zwe-icon name="external-link"></zwe-icon></button>
-    </zwe-tooltip>
+    <button slot="trigger" class="zwe-button --text" type="button" aria-label="Share"><zwe-icon name="external-link"></zwe-icon></button>
     <zwe-input label="Link" value="https://example.com/list/7" is-readonly></zwe-input>
   </zwe-popover>
 </div>`,

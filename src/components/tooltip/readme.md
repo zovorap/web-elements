@@ -8,7 +8,11 @@
 ## Overview
 
 A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
-On something without an action of its own, such as an icon, it also shows on a tap.
+On touch screens, it shows on a tap on an icon or a text, and when people touch and hold a button.
+
+Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
+that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
+on a button. The tooltip of a field goes on an icon in its label.
 
 Screen readers get the text as the description of that element, or as its name if it has none, such as a button
 with only an icon. The keyboard can also reach an icon or a text with a tooltip.

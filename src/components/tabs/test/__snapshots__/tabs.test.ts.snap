@@ -116,7 +116,7 @@ exports[`markup > matches the snapshot with an open menu 1`] = `
         <slot name="end"></slot>
       </div>
     </div>
-    <div id="menu" part="menu" class="menu" popover="manual" style="--field-width: 60px; --room: 832px; top: 56px; bottom: auto; left: 200px; min-inline-size: 60px;">
+    <div id="menu" part="menu" class="menu" popover="manual" style="bottom: auto; left: 200px; top: 56px; --field-width: 60px; --room: 832px; min-inline-size: 60px;">
       <div id="list" class="list" role="menu" aria-label="+3 more tabs" tabindex="-1" aria-activedescendant="option-0">
         <div id="option-0" part="option" class="option --active" role="menuitem">
           <span class="option-label">

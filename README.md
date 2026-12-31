@@ -642,15 +642,7 @@ A toggle does the same as a single checkbox and has the same properties and even
 
 ## Tooltip
 
-Put it around one element, such as a button, a field, an icon or a text. The tooltip shows when people hover the element or reach it with the keyboard:
-
-```html
-<zwe-tooltip text="Delete">
-  <button class="zwe-button --text" type="button"><zwe-icon name="trash"></zwe-icon></button>
-</zwe-tooltip>
-```
-
-On a question mark next to a label:
+A short explanation that shows when people hover something or reach it with the keyboard. Put it on an icon next to what it explains, such as the label of a field:
 
 ```html
 <zwe-input name="iban">
@@ -661,7 +653,32 @@ On a question mark next to a label:
 </zwe-input>
 ```
 
-It doesn't change the layout, so the button stays where it would be without the tooltip.
+**When to use it:** only for something that needs an explanation or a link to the documentation. Fields, buttons and links that explain themselves need no tooltip at all. If a button does need an explanation, put the icon next to it, because on touch screens few people find a tooltip on the button itself:
+
+```html
+<button class="zwe-button --primary" type="button">Publish</button>
+<zwe-tooltip text="Everyone with the link can read it then">
+  <zwe-icon name="circle-question-mark"></zwe-icon>
+</zwe-tooltip>
+```
+
+This is also true for a button with only an icon. It needs no tooltip, but it does need a name for screen readers:
+
+```html
+<button class="zwe-button --text" type="button" aria-label="Delete"><zwe-icon name="trash"></zwe-icon></button>
+```
+
+Next to a text, put the tooltip around both, so that people can point at all of it:
+
+```html
+<zwe-tooltip text="They pay for the help desk and the payment provider">
+  <span>Service costs <zwe-icon name="circle-question-mark"></zwe-icon></span>
+</zwe-tooltip>
+```
+
+**Fields:** the tooltip of a field goes on an icon in its label, as in the first example, and not around the field itself. There, it would be above the label, and on touch screens it can disappear right away.
+
+The tooltip works around any one element. It doesn't change the layout, so the element stays where it would be without the tooltip.
 
 `placement` is the side where it shows, and which edges line up:
 
@@ -674,19 +691,11 @@ It doesn't change the layout, so the button stays where it would be without the 
 
 With `top-start`, for example, it is above the element and starts where the element starts. `start` is the left side, or the right side in right-to-left text.
 
-`distance` is the number of pixels between the element and the tooltip, 6 by default. It can be negative, and then the tooltip overlaps the element. That helps with a field, whose label is a part of it: a tooltip above the field is above the label too. This one is next to a short label, right above the box:
-
-```html
-<zwe-tooltip text="You find it on the back of your card" placement="top-end" distance="-24">
-  <zwe-input label="Card code"></zwe-input>
-</zwe-tooltip>
-```
-
-Where the tooltip is over the element, clicks still go to the element. When the tooltip moves to another side, a positive distance still counts, but instead of a negative one it uses the default. So when there is no room above this field, the tooltip shows below it and doesn't cover the box.
+`distance` is the number of pixels between the element and the tooltip, 6 by default. It can be negative, and then the tooltip overlaps the element. Clicks there still go to the element. When the tooltip moves to another side, a positive distance still counts, but instead of a negative one it uses the default.
 
 It moves to another side when there is no room. A scrolling box or a dialog never cuts it off. With the mouse, it waits for `delay` (500 ms) first. It stays while the pointer is on the element or on the text, also when people click. Escape hides it, without closing a dialog around it. It also goes away when the element opens a `zwe-dialog`, or its own menu as a select does, so that it is never in the way.
 
-**Screen readers** read the text after the name of the element. If a button has no name, because there is only an icon in it, the text becomes its name. If the element has its own `aria-describedby` or `aria-description`, screen readers read that instead. Around another custom element, the text goes to what has the focus in it.
+**Screen readers** read the text after the name of the element. If a button has no name, the text becomes its name. If the element has its own `aria-describedby` or `aria-description`, screen readers read that instead. Around another custom element, the text goes to what has the focus in it.
 
 **Icons and texts** can't have the focus themselves, so the tooltip gives them a `tabindex`. The keyboard can reach them then, and screen readers read the text as the name of the icon, or after its `label`. Inside a button or a link, they don't get one, so put the tooltip around the button instead. In a label, a click on them doesn't go to the field. An icon of another library that is a custom element needs its own `tabindex="0"`.
 
@@ -699,9 +708,9 @@ tooltip.html =
 
 It is cleaned [as in a message](#html-in-a-message), and your classes work in it. The tooltip stays while people move the mouse to a link, or tap it. With the keyboard, Tab goes from the element to the link, and Escape goes back. Screen readers get all of it as plain text, and the links too when people get to them. Use `text` for anything that a user typed.
 
-**Touch screens** have no hover. A tap on an icon or a text shows the tooltip, and a tap somewhere else hides it. Fields that people type in show it while they have the focus. Buttons and links never show it there, because a tap already does something. So never put something in it that people can't do without.
+**Touch screens** have no hover. A tap on an icon or a text shows the tooltip, and a tap somewhere else hides it. Fields that people type in show it while they have the focus. A tap on a button only does what the button does. To see the tooltip, people touch and hold the button, and that doesn't run its action. Links never show it there, because phones open their own menu for them. So never put something in it that people can't do without.
 
-**Disabled buttons** show it with the mouse, but the keyboard can't reach them. If people have to know why a button is off, put the reason in the page. It doesn't show on links with the class `--disabled`, because they ignore the mouse.
+**Disabled buttons** show it with the mouse, but the keyboard can't reach them. If people have to know why a button is off, put the reason in the page, or on an icon next to the button. It doesn't show on links with the class `--disabled`, because they ignore the mouse.
 
 ## Popover
 
@@ -753,15 +762,16 @@ The drawings come from [Lucide](https://lucide.dev), under the licenses in `THIR
 
 Needs Node.js 22.12 or later.
 
-| Command              | What it does                                                                                              |
-| -------------------- | --------------------------------------------------------------------------------------------------------- |
-| `npm start`          | Serves the demo page while you work. It rebuilds the elements and reloads the page when you save a change |
-| `npm run demo`       | Builds the elements once and serves the demo page                                                         |
-| `npm test`           | Tests the source files in Chromium, without a build. Run `npx playwright install chromium` once first     |
-| `npm run format`     | Formats the code and adds missing braces                                                                  |
-| `npm run lint`       | Checks formatting and code style. `npm run lint:fix` fixes what it safely can                             |
-| `npm run build`      | Builds the package                                                                                        |
-| `npm run demo:build` | Builds the demo page into `demo-dist`                                                                     |
+| Command                | What it does                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `npm start`            | Serves the demo page while you work. It rebuilds the elements and reloads the page when you save a change         |
+| `npm run demo`         | Builds the elements once and serves the demo page                                                                 |
+| `npm test`             | Tests the source files in Chromium, without a build. Run `npx playwright install chromium` once first             |
+| `npm run format`       | Formats the code and adds missing braces                                                                          |
+| `npm run lint`         | Checks formatting and code style. `npm run lint:fix` fixes what it safely can                                     |
+| `npm run build`        | Builds the package                                                                                                |
+| `npm run demo:build`   | Builds the demo page into `demo-dist`                                                                             |
+| `npm run demo:preview` | Puts the demo at a temporary public address for 7 days, such as for a phone. Run `npx firebase-tools login` first |
 
 Tags, events and CSS properties start with `zwe`, but file and folder names don't: `zwe-accordion` lives in `src/components/accordion`. Styles are written in SCSS. Constants go in `.const.ts` files, and types and interfaces in `.model.ts` files. What is used outside one component, such as the types that the package exports, is in `src/constants` and `src/models`. Services are classes. Each file exports a ready instance, such as `toastService`, and its class only as a type, so that there is never a second one. Only `dialog.service.ts` has two services. What doesn't belong directly to a component goes in a related service. One that apps or several components use is in `src/services`, and one that only one component uses is next to it, such as `toast-layout.service.ts`. Code outside `src/components` doesn't import from it, except for tests, which have to load the element.
 
@@ -804,7 +814,7 @@ While a dialog is open, the browser blocks everything outside it. `dialogLayerSe
 
 Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
 
-Something that shows next to an element, such as a menu or a tooltip, keeps its place with `src/utils/follow-element.ts`. Tooltips and popovers find that place with `src/utils/place-beside.ts`. `src/services/popover.service.ts` knows which popovers are open, and closes them. It is only for the elements, so the package doesn't export it.
+Something that shows next to an element, such as a menu or a tooltip, keeps its place with `src/utils/follow-element.ts`. Tooltips and popovers find that place with `src/utils/place-beside.ts`. All of them measure with `src/utils/fixed-rect.ts`, which is also right on an iPhone while people zoom in. `src/services/popover.service.ts` knows which popovers are open, and closes them. It is only for the elements, so the package doesn't export it.
 
 `src/utils/date.ts` calculates with dates as `yyyy-mm-dd` texts, so time zones and the change of the clock don't matter. It also checks limits, and knows what depends on the language, with `Intl` of the browser. Use it instead of a library.
 

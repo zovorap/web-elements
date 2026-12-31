@@ -515,6 +515,100 @@ describe('on an icon or a text', () => {
   });
 });
 
+describe('touch and hold', () => {
+  const touch = (element: Element, type: string, init: object = {}) =>
+    element.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+        isPrimary: true,
+        pointerType: 'touch',
+        detail: type === 'click' ? 1 : 0,
+        ...init,
+      }),
+    );
+
+  async function mountClickable(content = BUTTON) {
+    const mounted = await mount(content);
+    const onClick = vi.fn((event: Event) => event.preventDefault());
+    mounted.trigger.addEventListener('click', onClick);
+
+    return { ...mounted, onClick };
+  }
+
+  it('shows on a button without running its action', async () => {
+    const { tooltip, trigger, onClick } = await mountClickable();
+    touch(trigger, 'pointerdown');
+    await wait(300);
+    expect(isShown(tooltip)).toBe(false);
+    await wait(300);
+    expect(isShown(tooltip)).toBe(true);
+    expect(touch(trigger, 'contextmenu')).toBe(false);
+    touch(trigger, 'pointerup');
+    touch(trigger, 'click');
+    expect(onClick).not.toHaveBeenCalled();
+    expect(isShown(tooltip)).toBe(true);
+    touch(away, 'pointerdown');
+    expect(isShown(tooltip)).toBe(false);
+  });
+
+  it('lets the next tap, and a click from code, run the action', async () => {
+    const { trigger, onClick } = await mountClickable();
+    touch(trigger, 'pointerdown');
+    await wait(600);
+    touch(trigger, 'pointerup');
+    trigger.click();
+    expect(onClick).toHaveBeenCalledTimes(1);
+    touch(trigger, 'pointerdown');
+    touch(trigger, 'pointerup');
+    touch(trigger, 'click');
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['a short tap', 'pointerup', {}],
+    ['scrolling', 'pointercancel', {}],
+    ['moving away', 'pointermove', { clientX: 30 }],
+  ])('does not show after %s', async (_name, type, init) => {
+    const { tooltip, trigger, onClick } = await mountClickable();
+    touch(trigger, 'pointerdown');
+    touch(trigger, type, init);
+    await wait(600);
+    expect(isShown(tooltip)).toBe(false);
+    touch(trigger, 'click');
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ['a link', '<a href="#x">Link</a>'],
+    ['a button without a text for it', BUTTON],
+  ])('leaves %s alone', async (name, content) => {
+    const { tooltip, trigger, onClick } = await mountClickable(content);
+
+    if (name !== 'a link') {
+      tooltip.text = '';
+      await wait();
+    }
+
+    touch(trigger, 'pointerdown');
+    await wait(600);
+    expect(isShown(tooltip)).toBe(false);
+    touch(trigger, 'pointerup');
+    touch(trigger, 'click');
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('leaves the buttons in a field alone', async () => {
+    const { tooltip, trigger } = await mount(
+      '<zwe-input type="number"></zwe-input>',
+    );
+    touch(trigger.shadowRoot!.querySelector('button')!, 'pointerdown');
+    await wait(600);
+    expect(isShown(tooltip)).toBe(false);
+  });
+});
+
 describe('html', () => {
   const HTML =
     '<b class="mine">Strong</b><ul><li>One</li><li>Two <a href="/a">link</a></li></ul><script>1</script>';

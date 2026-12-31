@@ -448,14 +448,39 @@ describe('opening from the text', () => {
     expect(isShown()).toBe(false);
   });
 
-  it('stays closed with a finger', async () => {
+  it.each(['.control', '.label'])(
+    'stays closed with a finger on %s',
+    async selector => {
+      const { find, input, isShown } = await inForm();
+      const target = find(selector);
+      target.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          composed: true,
+          pointerType: 'touch',
+        }),
+      );
+      input.focus();
+      // Safari on an iPhone calls every click a click of a mouse.
+      target.dispatchEvent(
+        new PointerEvent('click', { bubbles: true, pointerType: 'mouse' }),
+      );
+      await settle();
+      expect(isShown()).toBe(false);
+    },
+  );
+
+  it('opens with a mouse after a finger', async () => {
     const { input, isShown } = await inForm();
-    input.focus();
     input.dispatchEvent(
-      new PointerEvent('click', { bubbles: true, pointerType: 'touch' }),
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        composed: true,
+        pointerType: 'touch',
+      }),
     );
-    await settle();
-    expect(isShown()).toBe(false);
+    await click(input);
+    expect(isShown()).toBe(true);
   });
 
   it('can be turned off', async () => {

@@ -89,6 +89,27 @@ describe('checking', () => {
     expect(input.checked).toBe(false);
   });
 
+  it.each(['', 'is-disabled'])(
+    'is not filled while indeterminate, also on an iPhone: %s',
+    async attributes => {
+      const { checkbox, input } = await inForm(
+        `is-indeterminate ${attributes}`,
+      );
+
+      // Otherwise the background only starts to change here.
+      input.style.transition = 'none';
+
+      // The browser's own style there. Rules in a layer lose from all others, like the ones of the browser.
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(
+        '@layer browser { input:indeterminate { background: rgb(0 0 0 / 80%); } }',
+      );
+
+      checkbox.shadowRoot!.adoptedStyleSheets.unshift(sheet);
+      expect(getComputedStyle(input).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    },
+  );
+
   it('ends the indeterminate state with a click', async () => {
     const { checkbox, input } = await inForm('is-indeterminate');
     expect(input.indeterminate).toBe(true);

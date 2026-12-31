@@ -89,6 +89,7 @@
     "start": "npm run build && node scripts/start.mjs",
     "demo": "npm run build && vite",
     "demo:build": "npm run build && vite build",
+    "demo:preview": "npm run demo:build && npx firebase-tools hosting:channel:deploy iphone --expires 7d --project zovorap-web-elements",
     "demo:single": "npm run demo:build && node scripts/inline-demo.mjs",
     "format": "biome lint --write --only=style/useBlockStatements && biome format --write",
     "lint": "biome check",

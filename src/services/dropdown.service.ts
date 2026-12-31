@@ -1,3 +1,4 @@
+import { fixedRectOf } from '@utils/fixed-rect';
 import { followElement } from '@utils/follow-element';
 
 /** Between the field and the menu, and between the menu and the edge of the window, in pixels. */
@@ -119,7 +120,8 @@ class DropdownService {
 
     const { anchor, menu, canCover } = this.current;
     const { style } = menu;
-    const field = anchor.getBoundingClientRect();
+    style.bottom = 'auto';
+    const field = fixedRectOf(anchor, menu);
     const { clientWidth, clientHeight } = document.documentElement;
 
     style.setProperty('--field-width', `${field.width}px`);
