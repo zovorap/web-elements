@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: button 1`] = `
+<zwe-tooltip text="Help" delay="0" class="hydrated">
+  <mock:shadow-root>
+    <slot class></slot>
+    <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+      Help
+    </div>
+  </mock:shadow-root>
+  <button aria-description="Help">
+    Save
+  </button>
+</zwe-tooltip>
+`;
+
+exports[`markup > matches the snapshot: icon 1`] = `
+<zwe-tooltip text="Help" delay="0" class="hydrated">
+  <mock:shadow-root>
+    <slot class="--made-reachable"></slot>
+    <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+      Help
+    </div>
+  </mock:shadow-root>
+  <zwe-icon name="circle-question-mark" tabindex="0" role="img" aria-label="Help" class="hydrated">
+    <mock:shadow-root>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01"></path>
+      </svg>
+    </mock:shadow-root>
+  </zwe-icon>
+</zwe-tooltip>
+`;
+
+exports[`markup > matches the snapshot: icon button 1`] = `
+<zwe-tooltip text="Help" delay="0" class="hydrated">
+  <mock:shadow-root>
+    <slot class></slot>
+    <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+      Help
+    </div>
+  </mock:shadow-root>
+  <button aria-label="Help">
+    <zwe-icon name="trash" class="hydrated">
+      <mock:shadow-root>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </mock:shadow-root>
+    </zwe-icon>
+  </button>
+</zwe-tooltip>
+`;
+
+exports[`markup > matches the snapshot: text 1`] = `
+<zwe-tooltip text="Help" delay="0" class="hydrated">
+  <mock:shadow-root>
+    <slot class="--made-reachable"></slot>
+    <div part="tooltip" class="tooltip" role="tooltip" popover="manual">
+      Help
+    </div>
+  </mock:shadow-root>
+  <span tabindex="0" aria-description="Help">
+    Text
+  </span>
+</zwe-tooltip>
+`;

@@ -1,3 +1,5 @@
+import { followElement } from '@utils/follow-element';
+
 /** Between the field and the menu, and between the menu and the edge of the window, in pixels. */
 const GAP = 4;
 const EDGE = 8;
@@ -19,11 +21,15 @@ class DropdownService {
   private current?: OpenDropdown;
   private text = '';
   private timer?: ReturnType<typeof setTimeout>;
-  private frame = 0;
-  /** Where the field was when the menu got its place. */
-  private position = '';
-  private readonly onFrame = () => this.follow();
+  /** Stops keeping the menu at its field. */
+  private unfollow?: () => void;
+  private readonly listeners = new Set<() => void>();
   private readonly onPress = (event: Event) => this.closeOutside(event);
+
+  /** The field or button of the open menu. */
+  get anchor(): HTMLElement | undefined {
+    return this.current?.anchor;
+  }
 
   /** `onClose` is called when something else closes the menu: a click next to it, or another menu that opens. */
   open(anchor: HTMLElement, menu: HTMLElement, onClose: () => void): void {
@@ -38,8 +44,17 @@ class DropdownService {
 
     const options = { capture: true, passive: true };
     window.addEventListener('pointerdown', this.onPress, options);
-    cancelAnimationFrame(this.frame);
-    this.frame = requestAnimationFrame(this.onFrame);
+    this.unfollow?.();
+    this.unfollow = followElement(anchor, () => this.place());
+
+    for (const listener of this.listeners) {
+      listener();
+    }
+  }
+
+  /** Calls the function each time that a menu opens. */
+  subscribe(listener: () => void): void {
+    this.listeners.add(listener);
   }
 
   /** Does nothing if the menu is not open. */
@@ -51,7 +66,7 @@ class DropdownService {
     this.current = undefined;
     this.text = '';
 
-    cancelAnimationFrame(this.frame);
+    this.unfollow?.();
     window.removeEventListener('pointerdown', this.onPress, true);
 
     // The browser already hides a menu that is taken off the page.
@@ -74,29 +89,6 @@ class DropdownService {
     return this.text;
   }
 
-  /**
-   * Keeps the menu at its field. Checks every frame, because no event tells about everything that moves a field, such as
-   * an error that appears above it, or scrolling in a shadow DOM.
-   */
-  private follow() {
-    if (!this.current) {
-      return;
-    }
-
-    if (this.position !== this.readPosition(this.current.anchor)) {
-      this.place();
-    }
-
-    this.frame = requestAnimationFrame(this.onFrame);
-  }
-
-  private readPosition(anchor: HTMLElement) {
-    const { x, y, width, height } = anchor.getBoundingClientRect();
-    const { clientWidth, clientHeight } = document.documentElement;
-
-    return [x, y, width, height, clientWidth, clientHeight].join();
-  }
-
   private closeOutside(event: Event) {
     const { current } = this;
     const path = event.composedPath();
@@ -117,7 +109,6 @@ class DropdownService {
     }
 
     const { anchor, menu } = this.current;
-    this.position = this.readPosition(anchor);
     const { style } = menu;
     const field = anchor.getBoundingClientRect();
     const { clientWidth, clientHeight } = document.documentElement;

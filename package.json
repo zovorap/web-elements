@@ -33,6 +33,7 @@
     "dialog",
     "modal",
     "popup",
+    "tooltip",
     "spinner",
     "icons",
     "accessible",

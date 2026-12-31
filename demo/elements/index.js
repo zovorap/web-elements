@@ -14,6 +14,7 @@ import tabs from './tabs.js';
 import textarea from './textarea.js';
 import toast from './toast.js';
 import toggle from './toggle.js';
+import tooltip from './tooltip.js';
 
 // To add an element to the demo: write a file like accordion.js and list it here.
 // Its options, events, slots, parts and CSS properties come from the comments in its source.
@@ -35,4 +36,5 @@ export default [
   textarea,
   toast,
   toggle,
+  tooltip,
 ];

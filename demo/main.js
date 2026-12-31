@@ -261,6 +261,17 @@ function currentMarkup(live) {
     }
   }
 
+  // Only for screen readers, from the text of the tooltip.
+  for (const node of copy.querySelectorAll('zwe-tooltip > *')) {
+    node.removeAttribute('aria-label');
+    node.removeAttribute('aria-description');
+  }
+
+  // What an element made of its `html`.
+  for (const node of copy.querySelectorAll('.zwe-html')) {
+    node.remove();
+  }
+
   return copy.innerHTML.trim().replace(/=""/g, '');
 }
 
@@ -325,15 +336,16 @@ function setUpPlayground(el) {
       return textField(id, prop.attr);
     }
 
-    // Only limits can be negative. With a `min` below 0, phones show keys with a minus.
     const isLimit = ['min', 'max'].includes(prop.name);
+    // With a `min` below 0, phones show keys with a minus.
+    const canBeNegative = isLimit || prop.name === 'distance';
     // More decimals than anyone needs, because these can be any number.
     const decimals = isLimit || prop.name === 'step' ? 10 : 0;
 
     return textField(
       id,
       prop.attr,
-      `type="number" ${isLimit ? 'min="-1000000000"' : ''} max-fraction-digits="${decimals}"`,
+      `type="number" ${canBeNegative ? 'min="-1000000000"' : ''} max-fraction-digits="${decimals}"`,
     );
   };
 

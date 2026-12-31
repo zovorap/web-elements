@@ -1,0 +1,77 @@
+/**
+ * @prop --zwe-tooltip-color: Text color. The background of the theme by default.
+ * @prop --zwe-tooltip-background: Background of the box. The text color of the theme by default.
+ * @prop --zwe-tooltip-width: Largest width of the box, `20rem` by default. It never gets wider than the screen.
+ */
+
+@use "@styles/message/message";
+@use "@theme/tokens";
+
+// The host has no box of its own, so the element inside keeps its place in the layout of the page.
+:host {
+  display: contents;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+// The same ring as in `app.css`, for something that the page never expects to have the focus.
+.--made-reachable::slotted(:focus-visible) {
+  outline: 2px solid tokens.$color-accent;
+  outline-offset: 2px;
+}
+
+// A popover, which the browser hides until `tooltipLayerService` opens it. The service also sets the position.
+.tooltip {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--zwe-tooltip-width, 20rem), 100vw - 1rem);
+  max-block-size: calc(100vh - 1rem);
+  margin: 0;
+  padding: tokens.space(1.5) tokens.space(2.5);
+  // Only visible in high contrast mode, where backgrounds disappear.
+  border: 1px solid transparent;
+  border-radius: var(--zwe-radius, 0.25rem);
+  background: var(--zwe-tooltip-background, var(--zwe-color-text, CanvasText));
+  color: var(--zwe-tooltip-color, var(--zwe-color-background, Canvas));
+  box-shadow: tokens.$shadow-raised;
+  overflow: hidden auto;
+  // The text around the element can look like anything, such as a heading.
+  font-family: tokens.$font-family;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: auto;
+
+  &:popover-open {
+    animation: appear tokens.$duration ease-out;
+  }
+}
+
+.html {
+  @include message.html;
+
+  // Links have the color of the text, also when the tooltip is inside a message, which has its own.
+  --tone: currentColor;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip:popover-open {
+    animation: none;
+  }
+}

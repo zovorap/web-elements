@@ -24,6 +24,7 @@ Try them on the [demo page](https://webelements.web.app).
 | Textarea       | `zwe-textarea`                        |
 | Toast          | `zwe-toast`                           |
 | Toggle         | `zwe-toggle`                          |
+| Tooltip        | `zwe-tooltip`                         |
 
 ## Use
 
@@ -596,7 +597,7 @@ Only this stays in `html`:
 - **Attributes:** `class` and `style`, and `href`, `target` and `title` of links. An address has to be relative or start with `https:`, `http:` or `mailto:`.
 - **Styles:** colors, fonts, text, lists, margins, padding, borders, sizes, `display` and flexbox. Values with functions, such as `calc()`, stay only for colors, and negative values and `!important` go. There is no `position`, `transform` or `background-image`.
 
-The content is part of your page, so your classes work on it. It has a default look, for example with small headings, which any class or `style` changes. To change it for all messages, use the class `zwe-html`, such as `.zwe-html h1`. Nothing in it can show outside the message, whatever its classes do.
+The content is part of your page, so your classes work on it. It has a default look, for example with small headings, which any class or `style` changes. To change it for all messages and tooltips, use the class `zwe-html`, such as `.zwe-html h1`. Nothing in it can show outside the message, whatever its classes do.
 
 Put HTML that needs more than this inside `<zwe-message>`, where nothing is left out, but never build that from text you don't trust. If your page requires [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API), the browser refuses `html`; `text` still works.
 
@@ -609,6 +610,69 @@ A toggle does the same as a single checkbox and has the same properties and even
 ```
 
 `label-position="start"` puts the label before the switch. There is no `is-indeterminate`, because a switch is either on or off.
+
+## Tooltip
+
+Put it around one element, such as a button, a field, an icon or a text. The tooltip shows when people hover the element or reach it with the keyboard:
+
+```html
+<zwe-tooltip text="Delete">
+  <button class="zwe-button --text" type="button"><zwe-icon name="trash"></zwe-icon></button>
+</zwe-tooltip>
+```
+
+On a question mark next to a label:
+
+```html
+<zwe-input name="iban">
+  Account number
+  <zwe-tooltip text="You find it at the top of your bank statement">
+    <zwe-icon name="circle-question-mark"></zwe-icon>
+  </zwe-tooltip>
+</zwe-input>
+```
+
+It doesn't change the layout, so the button stays where it would be without the tooltip.
+
+`placement` is the side where it shows, and which edges line up:
+
+| Side   | In the middle   | Edges line up                |
+| ------ | --------------- | ---------------------------- |
+| Above  | `top` (default) | `top-start`, `top-end`       |
+| Below  | `bottom`        | `bottom-start`, `bottom-end` |
+| Before | `start`         | `start-top`, `start-bottom`  |
+| After  | `end`           | `end-top`, `end-bottom`      |
+
+With `top-start`, for example, it is above the element and starts where the element starts. `start` is the left side, or the right side in right-to-left text.
+
+`distance` is the number of pixels between the element and the tooltip, 6 by default. It can be negative, and then the tooltip overlaps the element. That helps with a field, whose label is a part of it: a tooltip above the field is above the label too. This one is next to a short label, right above the box:
+
+```html
+<zwe-tooltip text="You find it on the back of your card" placement="top-end" distance="-24">
+  <zwe-input label="Card code"></zwe-input>
+</zwe-tooltip>
+```
+
+Where the tooltip is over the element, clicks still go to the element. When the tooltip moves to another side, a positive distance still counts, but instead of a negative one it uses the default. So when there is no room above this field, the tooltip shows below it and doesn't cover the box.
+
+It moves to another side when there is no room. A scrolling box or a dialog never cuts it off. With the mouse, it waits for `delay` (500 ms) first. It stays while the pointer is on the element or on the text, also when people click. Escape hides it, without closing a dialog around it. It also goes away when the element opens a `zwe-dialog`, or its own menu as a select does, so that it is never in the way.
+
+**Screen readers** read the text after the name of the element. If a button has no name, because there is only an icon in it, the text becomes its name. If the element has its own `aria-describedby` or `aria-description`, screen readers read that instead. Around another custom element, the text goes to what has the focus in it.
+
+**Icons and texts** can't have the focus themselves, so the tooltip gives them a `tabindex`. The keyboard can reach them then, and screen readers read the text as the name of the icon, or after its `label`. Inside a button or a link, they don't get one, so put the tooltip around the button instead. In a label, a click on them doesn't go to the field. An icon of another library that is a custom element needs its own `tabindex="0"`.
+
+**HTML:** set `html` instead of `text` for simple HTML, such as links, bold words and lists:
+
+```js
+tooltip.html =
+  '<b>Strong password</b><ul><li>At least 12 characters</li></ul><a href="/help">Read more</a>';
+```
+
+It is cleaned [as in a message](#html-in-a-message), and your classes work in it. The tooltip stays while people move the mouse to a link, or tap it. With the keyboard, Tab goes from the element to the link, and Escape goes back. Screen readers get all of it as plain text, and the links too when people get to them. Use `text` for anything that a user typed.
+
+**Touch screens** have no hover. A tap on an icon or a text shows the tooltip, and a tap somewhere else hides it. Fields that people type in show it while they have the focus. Buttons and links never show it there, because a tap already does something. So never put something in it that people can't do without.
+
+**Disabled buttons** show it with the mouse, but the keyboard can't reach them. If people have to know why a button is off, put the reason in the page. It doesn't show on links with the class `--disabled`, because they ignore the mouse.
 
 ## Icons
 
@@ -674,6 +738,8 @@ Fields read their default look from `formService`, with `variant` on top. A new 
 While a dialog is open, the browser blocks everything outside it. `dialogLayerService` knows which dialog is on top, so that `toastService` can move its element in there. It also keeps the page behind it still. It is in the same file as `dialogService`, but only for the elements and services, so the package doesn't export it.
 
 Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
+
+Something that shows next to an element, such as a menu or a tooltip, keeps its place with `src/utils/follow-element.ts`.
 
 An element that needs a menu, such as an autocomplete, renders `DropdownMenu`, includes the mixin in `dropdown.scss`, and opens and closes the menu with `src/services/dropdown.service.ts`. For a button instead of a field, set its `role` to `menu`.
 

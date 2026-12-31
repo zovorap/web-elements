@@ -1,4 +1,4 @@
-// What the html property of toasts and messages shows. It is part of the page, so that classes of the page work on it.
+// What the html property of toasts, messages and tooltips shows. It is part of the page, so that classes of the page work on it.
 // src/utils/html.ts adds this stylesheet to the page.
 //
 // The part outside :where() is always one tag. So this wins over what a page sets for all headings or lists, which is too
@@ -58,6 +58,11 @@ $html: ":where(.zwe-html)";
 
 #{$html} a:where([href]) {
   color: var(--tone);
+}
+
+// The mouse goes through a tooltip where it is over its element, but not through its links.
+:where(zwe-tooltip > .zwe-html) a:where([href]) {
+  pointer-events: auto;
 }
 
 #{$html} a:where(:focus-visible) {
