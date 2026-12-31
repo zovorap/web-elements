@@ -17,6 +17,7 @@ import { InputChangeDetail, InputIconPosition, InputType } from "./models/input.
 import { FieldVariant } from "./models/field.model";
 import { MessageType } from "./models/message.model";
 import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
+import { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
 import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
@@ -35,6 +36,7 @@ export { InputChangeDetail, InputIconPosition, InputType } from "./models/input.
 export { FieldVariant } from "./models/field.model";
 export { MessageType } from "./models/message.model";
 export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
+export { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
 export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
@@ -534,6 +536,43 @@ export namespace Components {
         "variant"?: FieldVariant;
     }
     /**
+     * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
+     * that. The rest of the page still works while it is open. For a short text on hover, use `zwe-tooltip`.
+     * Long content scrolls, while the heading stays visible.
+     */
+    interface ZwePopover {
+        /**
+          * What screen readers call the close button.
+          * @default 'Close'
+         */
+        "closeLabel": string;
+        /**
+          * How people can close it: with the close button, Escape, or a click or the Tab key that goes somewhere else on the page (`any`), with only the first two (`button`), or with none of them (`none`). A click on the trigger always closes it.
+          * @default 'any'
+         */
+        "closedBy": PopoverClosedBy;
+        /**
+          * How many pixels there are between the trigger and the popover. With a negative number, the popover overlaps the trigger, but only on the side of `placement`. If it moves to another side, the default distance is used instead.
+          * @default 6
+         */
+        "distance": number;
+        /**
+          * Heading text. Screen readers announce it when the popover opens. Without it, they use the text of the trigger.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Whether the popover is open. A click on the element in the `trigger` slot changes it.
+          * @default false
+         */
+        "isOpen": boolean;
+        /**
+          * Where it shows: `top`, `bottom`, `start` or `end`, in the middle of that side. To line up the edges instead, add the edge: `top-start`, `top-end`, `bottom-start`, `bottom-end`, `start-top`, `start-bottom`, `end-top` or `end-bottom`. It moves to another side when there is no room.
+          * @default 'bottom'
+         */
+        "placement": PopoverPlacement;
+    }
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -962,6 +1001,10 @@ export interface ZweMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweMultiselectElement;
 }
+export interface ZwePopoverCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZwePopoverElement;
+}
 export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweRadioGroupElement;
@@ -1160,6 +1203,30 @@ declare global {
         prototype: HTMLZweMultiselectElement;
         new (): HTMLZweMultiselectElement;
     };
+    interface HTMLZwePopoverElementEventMap {
+        "zweOpen": void;
+        "zweBeforeClose": PopoverBeforeCloseDetail;
+        "zweClose": PopoverCloseDetail;
+    }
+    /**
+     * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
+     * that. The rest of the page still works while it is open. For a short text on hover, use `zwe-tooltip`.
+     * Long content scrolls, while the heading stays visible.
+     */
+    interface HTMLZwePopoverElement extends Components.ZwePopover, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZwePopoverElementEventMap>(type: K, listener: (this: HTMLZwePopoverElement, ev: ZwePopoverCustomEvent<HTMLZwePopoverElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZwePopoverElementEventMap>(type: K, listener: (this: HTMLZwePopoverElement, ev: ZwePopoverCustomEvent<HTMLZwePopoverElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZwePopoverElement: {
+        prototype: HTMLZwePopoverElement;
+        new (): HTMLZwePopoverElement;
+    };
     /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
@@ -1342,6 +1409,7 @@ declare global {
         "zwe-input": HTMLZweInputElement;
         "zwe-message": HTMLZweMessageElement;
         "zwe-multiselect": HTMLZweMultiselectElement;
+        "zwe-popover": HTMLZwePopoverElement;
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
         "zwe-select": HTMLZweSelectElement;
@@ -1916,6 +1984,55 @@ declare namespace LocalJSX {
         "variant"?: FieldVariant;
     }
     /**
+     * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
+     * that. The rest of the page still works while it is open. For a short text on hover, use `zwe-tooltip`.
+     * Long content scrolls, while the heading stays visible.
+     */
+    interface ZwePopover {
+        /**
+          * What screen readers call the close button.
+          * @default 'Close'
+         */
+        "closeLabel"?: string;
+        /**
+          * How people can close it: with the close button, Escape, or a click or the Tab key that goes somewhere else on the page (`any`), with only the first two (`button`), or with none of them (`none`). A click on the trigger always closes it.
+          * @default 'any'
+         */
+        "closedBy"?: PopoverClosedBy;
+        /**
+          * How many pixels there are between the trigger and the popover. With a negative number, the popover overlaps the trigger, but only on the side of `placement`. If it moves to another side, the default distance is used instead.
+          * @default 6
+         */
+        "distance"?: number;
+        /**
+          * Heading text. Screen readers announce it when the popover opens. Without it, they use the text of the trigger.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Whether the popover is open. A click on the element in the `trigger` slot changes it.
+          * @default false
+         */
+        "isOpen"?: boolean;
+        /**
+          * Fires before a person closes the popover with the trigger, the close button, Escape, or a click or the Tab key that goes outside it. Call `preventDefault()` to keep it open. It doesn't bubble.
+         */
+        "onZweBeforeClose"?: (event: ZwePopoverCustomEvent<PopoverBeforeCloseDetail>) => void;
+        /**
+          * Fires after the popover closes, with the reason. It doesn't bubble.
+         */
+        "onZweClose"?: (event: ZwePopoverCustomEvent<PopoverCloseDetail>) => void;
+        /**
+          * Fires after the popover opens. It doesn't bubble.
+         */
+        "onZweOpen"?: (event: ZwePopoverCustomEvent<void>) => void;
+        /**
+          * Where it shows: `top`, `bottom`, `start` or `end`, in the middle of that side. To line up the edges instead, add the edge: `top-start`, `top-end`, `bottom-start`, `bottom-end`, `start-top`, `start-bottom`, `end-top` or `end-bottom`. It moves to another side when there is no room.
+          * @default 'bottom'
+         */
+        "placement"?: PopoverPlacement;
+    }
+    /**
      * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
      * so a radio button does nothing without one.
      */
@@ -2478,6 +2595,14 @@ declare namespace LocalJSX {
         "isRequired": boolean;
         "errors": string | FormError[];
     }
+    interface ZwePopoverAttributes {
+        "isOpen": boolean;
+        "heading": string;
+        "closedBy": PopoverClosedBy;
+        "closeLabel": string;
+        "placement": PopoverPlacement;
+        "distance": number;
+    }
     interface ZweRadioButtonAttributes {
         "label": string;
         "value": string;
@@ -2577,6 +2702,7 @@ declare namespace LocalJSX {
         "zwe-input": Omit<ZweInput, keyof ZweInputAttributes> & { [K in keyof ZweInput & keyof ZweInputAttributes]?: ZweInput[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `attr:${K}`]?: ZweInputAttributes[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `prop:${K}`]?: ZweInput[K] };
         "zwe-message": Omit<ZweMessage, keyof ZweMessageAttributes> & { [K in keyof ZweMessage & keyof ZweMessageAttributes]?: ZweMessage[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `attr:${K}`]?: ZweMessageAttributes[K] } & { [K in keyof ZweMessage & keyof ZweMessageAttributes as `prop:${K}`]?: ZweMessage[K] };
         "zwe-multiselect": Omit<ZweMultiselect, keyof ZweMultiselectAttributes> & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes]?: ZweMultiselect[K] } & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes as `attr:${K}`]?: ZweMultiselectAttributes[K] } & { [K in keyof ZweMultiselect & keyof ZweMultiselectAttributes as `prop:${K}`]?: ZweMultiselect[K] };
+        "zwe-popover": Omit<ZwePopover, keyof ZwePopoverAttributes> & { [K in keyof ZwePopover & keyof ZwePopoverAttributes]?: ZwePopover[K] } & { [K in keyof ZwePopover & keyof ZwePopoverAttributes as `attr:${K}`]?: ZwePopoverAttributes[K] } & { [K in keyof ZwePopover & keyof ZwePopoverAttributes as `prop:${K}`]?: ZwePopover[K] };
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
         "zwe-select": Omit<ZweSelect, keyof ZweSelectAttributes> & { [K in keyof ZweSelect & keyof ZweSelectAttributes]?: ZweSelect[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `attr:${K}`]?: ZweSelectAttributes[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `prop:${K}`]?: ZweSelect[K] };
@@ -2642,6 +2768,12 @@ declare module "@stencil/core" {
              * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
              */
             "zwe-multiselect": LocalJSX.IntrinsicElements["zwe-multiselect"] & JSXBase.HTMLAttributes<HTMLZweMultiselectElement>;
+            /**
+             * A box with any content, such as a few fields or a longer explanation. It opens next to a button when people click
+             * that. The rest of the page still works while it is open. For a short text on hover, use `zwe-tooltip`.
+             * Long content scrolls, while the heading stays visible.
+             */
+            "zwe-popover": LocalJSX.IntrinsicElements["zwe-popover"] & JSXBase.HTMLAttributes<HTMLZwePopoverElement>;
             /**
              * One of the options of a `zwe-radio-group`. The group handles clicks, keys and the form,
              * so a radio button does nothing without one.

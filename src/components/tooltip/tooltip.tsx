@@ -9,8 +9,8 @@ import {
   h,
 } from '@stencil/core';
 import type { TooltipPlacement } from '@models/tooltip.model';
+import { focusService, isOtherElement } from '@services/focus.service';
 import { addHtmlStyles, createHtml, textOf } from '@utils/html';
-import { isOtherElement, tooltipFocusService } from './tooltip-focus.service';
 import { tooltipLayerService } from './tooltip-layer.service';
 import { tooltipTextService } from './tooltip-text.service';
 
@@ -336,14 +336,14 @@ export class ZweTooltip {
 
     if (trigger) {
       if (!plainText) {
-        tooltipFocusService.remove(trigger);
+        focusService.remove(trigger);
       }
 
-      this.isMadeReachable = !!plainText && tooltipFocusService.add(trigger);
+      this.isMadeReachable = !!plainText && focusService.add(trigger);
       tooltipTextService.setOnTrigger(
         trigger,
         plainText,
-        tooltipFocusService.isPlain(trigger),
+        focusService.isPlain(trigger),
       );
     }
 
@@ -354,7 +354,7 @@ export class ZweTooltip {
 
   private clearTexts() {
     if (this.trigger) {
-      tooltipFocusService.remove(this.trigger);
+      focusService.remove(this.trigger);
     }
 
     for (const element of [this.trigger, this.focused]) {

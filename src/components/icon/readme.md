@@ -28,6 +28,7 @@ and the line thickness with `stroke-width`.
  - [zwe-dialog](../dialog)
  - [zwe-input](../input)
  - [zwe-message](../message)
+ - [zwe-popover](../popover)
  - [zwe-tabs](../tabs)
  - [zwe-toast](../toast)
 
@@ -40,6 +41,7 @@ graph TD;
   zwe-dialog --> zwe-icon
   zwe-input --> zwe-icon
   zwe-message --> zwe-icon
+  zwe-popover --> zwe-icon
   zwe-tabs --> zwe-icon
   zwe-toast --> zwe-icon
   style zwe-icon fill:#f9f,stroke:#333,stroke-width:4px

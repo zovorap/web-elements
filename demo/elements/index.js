@@ -8,6 +8,7 @@ import icon from './icon.js';
 import input from './input.js';
 import message from './message.js';
 import multiselect from './multiselect.js';
+import popover from './popover.js';
 import radioGroup from './radio-group.js';
 import select from './select.js';
 import tabs from './tabs.js';
@@ -30,6 +31,7 @@ export default [
   input,
   message,
   multiselect,
+  popover,
   radioGroup,
   select,
   tabs,

@@ -267,6 +267,12 @@ function currentMarkup(live) {
     node.removeAttribute('aria-description');
   }
 
+  // Only for screen readers, from the popover that it opens.
+  for (const node of copy.querySelectorAll('[slot="trigger"]')) {
+    node.removeAttribute('aria-haspopup');
+    node.removeAttribute('aria-expanded');
+  }
+
   // What an element made of its `html`.
   for (const node of copy.querySelectorAll('.zwe-html')) {
     node.remove();
@@ -598,7 +604,9 @@ function setUpPlayground(el) {
       const line = document.createElement('li');
       const position =
         [...live.querySelectorAll(e.target.localName)].indexOf(e.target) + 1;
-      line.textContent = `${event}, item ${position}: ${JSON.stringify(e.detail)}`;
+      // Some events have nothing more to tell.
+      const detail = e.detail === null ? '' : `: ${JSON.stringify(e.detail)}`;
+      line.textContent = `${event}, item ${position}${detail}`;
       log.prepend(line);
 
       while (log.children.length > 3) {

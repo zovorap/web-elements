@@ -1,4 +1,4 @@
-import { isOtherElement } from './tooltip-focus.service';
+import { isOtherElement } from '@services/focus.service';
 
 /** The id of the text that is added to the shadow DOM of one of our elements. */
 const NOTE_ID = 'zwe-tooltip-text';

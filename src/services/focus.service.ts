@@ -10,8 +10,11 @@ const ACTION =
 export const isOtherElement = ({ localName }: Element) =>
   localName.includes('-') && localName !== 'zwe-icon';
 
-/** Lets people reach a tooltip on something that can't have the focus itself, such as an icon or a text. */
-class TooltipFocusService {
+/**
+ * Lets people reach something that can't have the focus itself, such as an icon or a text, because it has a tooltip or
+ * opens a popover. Only for the elements, not for apps.
+ */
+class FocusService {
   /** The elements that got their `tabindex` from here. */
   private readonly added = new WeakSet<Element>();
 
@@ -51,7 +54,10 @@ class TooltipFocusService {
 
   /** Looks through slots, because one of our own elements can put its content in a button. */
   private isInAction(trigger: Element) {
-    let node: Node | null = trigger;
+    // One that is reachable from here can have got the role of a button after that.
+    let node: Node | null = this.added.has(trigger)
+      ? trigger.parentNode
+      : trigger;
 
     while (node) {
       if (node instanceof Element && node.matches(ACTION)) {
@@ -69,5 +75,5 @@ class TooltipFocusService {
 }
 
 /** The only instance. The class itself is exported as a type, so nobody can make a second one. */
-export const tooltipFocusService = new TooltipFocusService();
-export type { TooltipFocusService };
+export const focusService = new FocusService();
+export type { FocusService };
