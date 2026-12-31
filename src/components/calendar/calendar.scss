@@ -1,0 +1,215 @@
+/**
+ * @prop --zwe-calendar-active-color: Color of the chosen days, of the edge of today and of the focus.
+ * @prop --zwe-calendar-mark-color: Text color of the chosen days.
+ * @prop --zwe-calendar-day-size: Width and height of a day, `2.5rem` by default. In the `small` variant `2rem`, but not on touch screens.
+ */
+
+@use "@components/_internal/field/field";
+@use "@styles/button/button";
+@use "@styles/choice/choice";
+@use "@theme/tokens";
+
+$size: var(--zwe-calendar-day-size, var(--day-size));
+$active: choice.active-color(calendar);
+
+:host {
+  display: inline-block;
+  max-inline-size: 100%;
+  font-family: tokens.$font-family;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.calendar {
+  --day-size: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: tokens.space(1);
+  box-sizing: border-box;
+  inline-size: calc(#{$size} * 7);
+  max-inline-size: 100%;
+  outline: none;
+
+  &.--small {
+    font-size: 0.875em;
+
+    // A finger needs the normal size.
+    @media not (pointer: coarse) {
+      --day-size: 2rem;
+    }
+  }
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.names {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.name {
+  gap: tokens.space(2);
+  color: inherit;
+
+  // The text around it is small already.
+  .--small & {
+    padding-inline: tokens.space(1.5);
+    font-size: 1em;
+  }
+
+  zwe-icon {
+    font-size: 1em;
+    transition: rotate tokens.$duration;
+  }
+
+  &.--open zwe-icon {
+    rotate: 180deg;
+  }
+}
+
+.arrow {
+  flex: none;
+
+  &:dir(rtl) zwe-icon {
+    scale: -1 1;
+  }
+
+  &.--off {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+// Only for screen readers, which announce it when it changes.
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// As high as the days and their heading in every view, so that nothing around it moves.
+.grid {
+  table-layout: fixed;
+  inline-size: 100%;
+  block-size: calc(#{$size} * 7);
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+th {
+  padding: 0;
+  color: field.$color-quiet;
+  font-size: 0.8125em;
+  font-weight: 400;
+  overflow: hidden;
+}
+
+.cell {
+  padding: 1px 0;
+  outline: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  // Quick taps would zoom in.
+  touch-action: manipulation;
+
+  &.--outside {
+    color: field.$color-quiet;
+  }
+
+  &.--between,
+  &.--start,
+  &.--end {
+    background-color: color-mix(in srgb, #{$active} 14%, transparent);
+    // The space between two weeks stays empty.
+    background-clip: content-box;
+  }
+
+  &.--start {
+    border-start-start-radius: choice.$button-radius;
+    border-end-start-radius: choice.$button-radius;
+  }
+
+  &.--end {
+    border-start-end-radius: choice.$button-radius;
+    border-end-end-radius: choice.$button-radius;
+  }
+
+  &.--disabled {
+    cursor: not-allowed;
+  }
+}
+
+.text {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  min-block-size: 1.75rem;
+  border: 1px solid transparent;
+  border-radius: choice.$button-radius;
+
+  .--today > & {
+    border-color: $active;
+    font-weight: 600;
+  }
+
+  // Touch screens keep the last tapped day hovered.
+  @media (hover: hover) {
+    .cell:hover:not(.--disabled, .--selected) > & {
+      background-color: tokens.$color-hover;
+    }
+  }
+
+  .--selected > & {
+    background-color: $active;
+    color: choice.mark-color(calendar);
+    font-weight: 600;
+  }
+
+  .--disabled > & {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+
+  .cell:focus-visible > & {
+    outline: 2px solid $active;
+    outline-offset: 1px;
+  }
+
+  // High contrast mode removes the backgrounds.
+  @media (forced-colors: active) {
+    .--selected > & {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .--between > & {
+      border-block-color: Highlight;
+    }
+  }
+}
+
+.today {
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name zwe-icon {
+    transition: none;
+  }
+}

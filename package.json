@@ -35,6 +35,8 @@
     "popup",
     "tooltip",
     "popover",
+    "calendar",
+    "datepicker",
     "spinner",
     "icons",
     "accessible",

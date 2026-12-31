@@ -8,7 +8,11 @@ const BUTTONS =
   'button, [role="button"], input:is([type="submit"], [type="button"], [type="image"])';
 
 /** The buttons inside these don't send anything, such as the one that empties an input. */
-const FIELDS = 'zwe-input, zwe-select, zwe-multiselect';
+const FIELDS =
+  'zwe-input, zwe-select, zwe-multiselect, zwe-datepicker, zwe-calendar';
+
+/** Our fields that people type a single line in. */
+const TEXT_FIELDS = 'zwe-input, zwe-datepicker';
 
 /** Knows when people send a form, and takes them to the first error. Only for form elements, not for apps. */
 class ValidationService {
@@ -84,7 +88,7 @@ class ValidationService {
 
     const fields = elements.filter(
       element =>
-        element.localName === 'zwe-input' ||
+        element.matches(TEXT_FIELDS) ||
         (element instanceof HTMLInputElement &&
           !OTHER_INPUTS.has(element.type)),
     );

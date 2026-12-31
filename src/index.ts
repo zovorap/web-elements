@@ -8,6 +8,12 @@ export type {
   BusyPlacement,
   BusyType,
 } from './models/busy-indicator.model';
+export type {
+  CalendarChangeDetail,
+  CalendarVariant,
+  DisabledDates,
+} from './models/calendar.model';
+export type { DatepickerChangeDetail } from './models/datepicker.model';
 export type { CheckboxGroupChangeDetail } from './models/checkbox-group.model';
 export type { CheckboxChangeDetail } from './models/checkbox.model';
 export type {

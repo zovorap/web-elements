@@ -1,0 +1,1540 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot: a day 1`] = `
+<zwe-calendar value="2026-12-31" locale="en-US" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="calendar" role="group" aria-label="Calendar">
+      <div part="header" class="header">
+        <button part="previous" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Previous">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="names">
+          <button part="month" class="zwe-button --text --small name" type="button" aria-label="December, choose a month" aria-expanded="false">
+            December
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="year" class="zwe-button --text --small name" type="button" aria-label="2026, choose a year" aria-expanded="false">
+            2026
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+        <button part="next" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Next">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="status" role="status">
+          December 2026
+        </div>
+      </div>
+      <table part="grid" class="grid --days" role="grid" aria-label="Calendar">
+        <thead>
+          <tr>
+            <th scope="col" aria-label="Sunday">
+              Sun
+            </th>
+            <th scope="col" aria-label="Monday">
+              Mon
+            </th>
+            <th scope="col" aria-label="Tuesday">
+              Tue
+            </th>
+            <th scope="col" aria-label="Wednesday">
+              Wed
+            </th>
+            <th scope="col" aria-label="Thursday">
+              Thu
+            </th>
+            <th scope="col" aria-label="Friday">
+              Fri
+            </th>
+            <th scope="col" aria-label="Saturday">
+              Sat
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Sunday, November 29, 2026" aria-selected="false">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Monday, November 30, 2026" aria-selected="false">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 1, 2026" aria-selected="false">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 2, 2026" aria-selected="false">
+              <span class="text">
+                2
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 3, 2026" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 4, 2026" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 5, 2026" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 6, 2026" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 7, 2026" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 8, 2026" aria-selected="false">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 9, 2026" aria-selected="false">
+              <span class="text">
+                9
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 10, 2026" aria-selected="false">
+              <span class="text">
+                10
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 11, 2026" aria-selected="false">
+              <span class="text">
+                11
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 12, 2026" aria-selected="false">
+              <span class="text">
+                12
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 13, 2026" aria-selected="false">
+              <span class="text">
+                13
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 14, 2026" aria-selected="false">
+              <span class="text">
+                14
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 15, 2026" aria-selected="false">
+              <span class="text">
+                15
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 16, 2026" aria-selected="false">
+              <span class="text">
+                16
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 17, 2026" aria-selected="false">
+              <span class="text">
+                17
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 18, 2026" aria-selected="false">
+              <span class="text">
+                18
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 19, 2026" aria-selected="false">
+              <span class="text">
+                19
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 20, 2026" aria-selected="false">
+              <span class="text">
+                20
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 21, 2026" aria-selected="false">
+              <span class="text">
+                21
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 22, 2026" aria-selected="false">
+              <span class="text">
+                22
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 23, 2026" aria-selected="false">
+              <span class="text">
+                23
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 24, 2026" aria-selected="false">
+              <span class="text">
+                24
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 25, 2026" aria-selected="false">
+              <span class="text">
+                25
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 26, 2026" aria-selected="false">
+              <span class="text">
+                26
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 27, 2026" aria-selected="false">
+              <span class="text">
+                27
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 28, 2026" aria-selected="false">
+              <span class="text">
+                28
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 29, 2026" aria-selected="false">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --today" role="gridcell" tabindex="-1" aria-label="Wednesday, December 30, 2026" aria-selected="false" aria-current="date">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell --selected" role="gridcell" tabindex="0" aria-label="Thursday, December 31, 2026" aria-selected="true">
+              <span class="text">
+                31
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Friday, January 1, 2027" aria-selected="false">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Saturday, January 2, 2027" aria-selected="false">
+              <span class="text">
+                2
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Sunday, January 3, 2027" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Monday, January 4, 2027" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Tuesday, January 5, 2027" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Wednesday, January 6, 2027" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Thursday, January 7, 2027" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Friday, January 8, 2027" aria-selected="false">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Saturday, January 9, 2027" aria-selected="false">
+              <span class="text">
+                9
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mock:shadow-root>
+</zwe-calendar>
+`;
+
+exports[`markup > matches the snapshot: a range, limits and a button 1`] = `
+<zwe-calendar value="2026-12-08/2026-12-10" is-range min="2026-12-03" max="2026-12-30" disabled-dates="2026-12-15" has-today-button locale="en-US" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="calendar" role="group" aria-label="Calendar">
+      <div part="header" class="header">
+        <button part="previous" class="zwe-button --text --small arrow --off" type="button" aria-disabled="true">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Previous">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="names">
+          <button part="month" class="zwe-button --text --small name" type="button" aria-label="December, choose a month" aria-expanded="false">
+            December
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="year" class="zwe-button --text --small name" type="button" aria-label="2026, choose a year" aria-expanded="false">
+            2026
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+        <button part="next" class="zwe-button --text --small arrow --off" type="button" aria-disabled="true">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Next">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="status" role="status">
+          December 2026
+        </div>
+      </div>
+      <table part="grid" class="grid --days" role="grid" aria-label="Calendar" aria-multiselectable="true">
+        <thead>
+          <tr>
+            <th scope="col" aria-label="Sunday">
+              Sun
+            </th>
+            <th scope="col" aria-label="Monday">
+              Mon
+            </th>
+            <th scope="col" aria-label="Tuesday">
+              Tue
+            </th>
+            <th scope="col" aria-label="Wednesday">
+              Wed
+            </th>
+            <th scope="col" aria-label="Thursday">
+              Thu
+            </th>
+            <th scope="col" aria-label="Friday">
+              Fri
+            </th>
+            <th scope="col" aria-label="Saturday">
+              Sat
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Sunday, November 29, 2026" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Monday, November 30, 2026" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell --disabled" role="gridcell" tabindex="-1" aria-label="Tuesday, December 1, 2026" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell --disabled" role="gridcell" tabindex="-1" aria-label="Wednesday, December 2, 2026" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                2
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 3, 2026" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 4, 2026" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 5, 2026" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 6, 2026" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 7, 2026" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell --selected --start" role="gridcell" tabindex="0" aria-label="Tuesday, December 8, 2026" aria-selected="true">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell --between" role="gridcell" tabindex="-1" aria-label="Wednesday, December 9, 2026" aria-selected="true">
+              <span class="text">
+                9
+              </span>
+            </td>
+            <td part="day" class="cell --selected --end" role="gridcell" tabindex="-1" aria-label="Thursday, December 10, 2026" aria-selected="true">
+              <span class="text">
+                10
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 11, 2026" aria-selected="false">
+              <span class="text">
+                11
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 12, 2026" aria-selected="false">
+              <span class="text">
+                12
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 13, 2026" aria-selected="false">
+              <span class="text">
+                13
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 14, 2026" aria-selected="false">
+              <span class="text">
+                14
+              </span>
+            </td>
+            <td part="day" class="cell --disabled" role="gridcell" tabindex="-1" aria-label="Tuesday, December 15, 2026" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                15
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 16, 2026" aria-selected="false">
+              <span class="text">
+                16
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 17, 2026" aria-selected="false">
+              <span class="text">
+                17
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 18, 2026" aria-selected="false">
+              <span class="text">
+                18
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 19, 2026" aria-selected="false">
+              <span class="text">
+                19
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 20, 2026" aria-selected="false">
+              <span class="text">
+                20
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 21, 2026" aria-selected="false">
+              <span class="text">
+                21
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 22, 2026" aria-selected="false">
+              <span class="text">
+                22
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 23, 2026" aria-selected="false">
+              <span class="text">
+                23
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 24, 2026" aria-selected="false">
+              <span class="text">
+                24
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 25, 2026" aria-selected="false">
+              <span class="text">
+                25
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 26, 2026" aria-selected="false">
+              <span class="text">
+                26
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 27, 2026" aria-selected="false">
+              <span class="text">
+                27
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 28, 2026" aria-selected="false">
+              <span class="text">
+                28
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 29, 2026" aria-selected="false">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --today" role="gridcell" tabindex="-1" aria-label="Wednesday, December 30, 2026" aria-selected="false" aria-current="date">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell --disabled" role="gridcell" tabindex="-1" aria-label="Thursday, December 31, 2026" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                31
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Friday, January 1, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Saturday, January 2, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                2
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Sunday, January 3, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Monday, January 4, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Tuesday, January 5, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                5
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Wednesday, January 6, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Thursday, January 7, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Friday, January 8, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell --outside --disabled" role="gridcell" tabindex="-1" aria-label="Saturday, January 9, 2027" aria-selected="false" aria-disabled="true">
+              <span class="text">
+                9
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button part="today" class="zwe-button --text --small today" type="button">
+        Today
+      </button>
+    </div>
+  </mock:shadow-root>
+</zwe-calendar>
+`;
+
+exports[`markup > matches the snapshot: another language 1`] = `
+<zwe-calendar locale="nl" value="2024-02-29" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="calendar" role="group" aria-label="Calendar">
+      <div part="header" class="header">
+        <button part="previous" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Previous">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="names">
+          <button part="month" class="zwe-button --text --small name" type="button" aria-label="februari, choose a month" aria-expanded="false">
+            februari
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="year" class="zwe-button --text --small name" type="button" aria-label="2024, choose a year" aria-expanded="false">
+            2024
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+        <button part="next" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Next">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="status" role="status">
+          februari 2024
+        </div>
+      </div>
+      <table part="grid" class="grid --days" role="grid" aria-label="Calendar">
+        <thead>
+          <tr>
+            <th scope="col" aria-label="maandag">
+              ma
+            </th>
+            <th scope="col" aria-label="dinsdag">
+              di
+            </th>
+            <th scope="col" aria-label="woensdag">
+              wo
+            </th>
+            <th scope="col" aria-label="donderdag">
+              do
+            </th>
+            <th scope="col" aria-label="vrijdag">
+              vr
+            </th>
+            <th scope="col" aria-label="zaterdag">
+              za
+            </th>
+            <th scope="col" aria-label="zondag">
+              zo
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="maandag 29 januari 2024" aria-selected="false">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="dinsdag 30 januari 2024" aria-selected="false">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="woensdag 31 januari 2024" aria-selected="false">
+              <span class="text">
+                31
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="donderdag 1 februari 2024" aria-selected="false">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="vrijdag 2 februari 2024" aria-selected="false">
+              <span class="text">
+                2
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zaterdag 3 februari 2024" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zondag 4 februari 2024" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="maandag 5 februari 2024" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="dinsdag 6 februari 2024" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="woensdag 7 februari 2024" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="donderdag 8 februari 2024" aria-selected="false">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="vrijdag 9 februari 2024" aria-selected="false">
+              <span class="text">
+                9
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zaterdag 10 februari 2024" aria-selected="false">
+              <span class="text">
+                10
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zondag 11 februari 2024" aria-selected="false">
+              <span class="text">
+                11
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="maandag 12 februari 2024" aria-selected="false">
+              <span class="text">
+                12
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="dinsdag 13 februari 2024" aria-selected="false">
+              <span class="text">
+                13
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="woensdag 14 februari 2024" aria-selected="false">
+              <span class="text">
+                14
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="donderdag 15 februari 2024" aria-selected="false">
+              <span class="text">
+                15
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="vrijdag 16 februari 2024" aria-selected="false">
+              <span class="text">
+                16
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zaterdag 17 februari 2024" aria-selected="false">
+              <span class="text">
+                17
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zondag 18 februari 2024" aria-selected="false">
+              <span class="text">
+                18
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="maandag 19 februari 2024" aria-selected="false">
+              <span class="text">
+                19
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="dinsdag 20 februari 2024" aria-selected="false">
+              <span class="text">
+                20
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="woensdag 21 februari 2024" aria-selected="false">
+              <span class="text">
+                21
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="donderdag 22 februari 2024" aria-selected="false">
+              <span class="text">
+                22
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="vrijdag 23 februari 2024" aria-selected="false">
+              <span class="text">
+                23
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zaterdag 24 februari 2024" aria-selected="false">
+              <span class="text">
+                24
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="zondag 25 februari 2024" aria-selected="false">
+              <span class="text">
+                25
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="maandag 26 februari 2024" aria-selected="false">
+              <span class="text">
+                26
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="dinsdag 27 februari 2024" aria-selected="false">
+              <span class="text">
+                27
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="woensdag 28 februari 2024" aria-selected="false">
+              <span class="text">
+                28
+              </span>
+            </td>
+            <td part="day" class="cell --selected" role="gridcell" tabindex="0" aria-label="donderdag 29 februari 2024" aria-selected="true">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="vrijdag 1 maart 2024" aria-selected="false">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="zaterdag 2 maart 2024" aria-selected="false">
+              <span class="text">
+                2
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="zondag 3 maart 2024" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="maandag 4 maart 2024" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="dinsdag 5 maart 2024" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="woensdag 6 maart 2024" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="donderdag 7 maart 2024" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="vrijdag 8 maart 2024" aria-selected="false">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="zaterdag 9 maart 2024" aria-selected="false">
+              <span class="text">
+                9
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="zondag 10 maart 2024" aria-selected="false">
+              <span class="text">
+                10
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mock:shadow-root>
+</zwe-calendar>
+`;
+
+exports[`markup > matches the snapshot: every month 1`] = `
+<zwe-calendar value="2026-12-31" locale="en-US" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="calendar" role="group" aria-label="Calendar">
+      <div part="header" class="header">
+        <button part="previous" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Previous">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="names">
+          <button part="month" class="zwe-button --text --small name --open" type="button" aria-label="December, choose a month" aria-expanded="true">
+            December
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="year" class="zwe-button --text --small name" type="button" aria-label="2026, choose a year" aria-expanded="false">
+            2026
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+        <button part="next" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Next">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="status" role="status">
+          2026
+        </div>
+      </div>
+      <table part="grid" class="grid --months" role="grid" aria-label="Calendar">
+        <tbody>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="January 2026" aria-selected="false">
+              <span class="text">
+                Jan
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="February 2026" aria-selected="false">
+              <span class="text">
+                Feb
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="March 2026" aria-selected="false">
+              <span class="text">
+                Mar
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="April 2026" aria-selected="false">
+              <span class="text">
+                Apr
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="May 2026" aria-selected="false">
+              <span class="text">
+                May
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="June 2026" aria-selected="false">
+              <span class="text">
+                Jun
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="July 2026" aria-selected="false">
+              <span class="text">
+                Jul
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="August 2026" aria-selected="false">
+              <span class="text">
+                Aug
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="September 2026" aria-selected="false">
+              <span class="text">
+                Sep
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="October 2026" aria-selected="false">
+              <span class="text">
+                Oct
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="November 2026" aria-selected="false">
+              <span class="text">
+                Nov
+              </span>
+            </td>
+            <td part="day" class="cell --today --selected" role="gridcell" tabindex="0" aria-label="December 2026" aria-selected="true" aria-current="date">
+              <span class="text">
+                Dec
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mock:shadow-root>
+</zwe-calendar>
+`;
+
+exports[`markup > matches the snapshot: every year 1`] = `
+<zwe-calendar value="2026-12-31" locale="en-US" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="calendar" role="group" aria-label="Calendar">
+      <div part="header" class="header">
+        <button part="previous" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Previous">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="names">
+          <button part="month" class="zwe-button --text --small name" type="button" aria-label="December, choose a month" aria-expanded="false">
+            December
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="year" class="zwe-button --text --small name --open" type="button" aria-label="2026, choose a year" aria-expanded="true">
+            2026
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+        <button part="next" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Next">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="status" role="status">
+          2016 – 2039
+        </div>
+      </div>
+      <table part="grid" class="grid --years" role="grid" aria-label="Calendar">
+        <tbody>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2016" aria-selected="false">
+              <span class="text">
+                2016
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2017" aria-selected="false">
+              <span class="text">
+                2017
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2018" aria-selected="false">
+              <span class="text">
+                2018
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2019" aria-selected="false">
+              <span class="text">
+                2019
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2020" aria-selected="false">
+              <span class="text">
+                2020
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2021" aria-selected="false">
+              <span class="text">
+                2021
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2022" aria-selected="false">
+              <span class="text">
+                2022
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2023" aria-selected="false">
+              <span class="text">
+                2023
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2024" aria-selected="false">
+              <span class="text">
+                2024
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2025" aria-selected="false">
+              <span class="text">
+                2025
+              </span>
+            </td>
+            <td part="day" class="cell --today --selected" role="gridcell" tabindex="0" aria-label="2026" aria-selected="true" aria-current="date">
+              <span class="text">
+                2026
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2027" aria-selected="false">
+              <span class="text">
+                2027
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2028" aria-selected="false">
+              <span class="text">
+                2028
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2029" aria-selected="false">
+              <span class="text">
+                2029
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2030" aria-selected="false">
+              <span class="text">
+                2030
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2031" aria-selected="false">
+              <span class="text">
+                2031
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2032" aria-selected="false">
+              <span class="text">
+                2032
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2033" aria-selected="false">
+              <span class="text">
+                2033
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2034" aria-selected="false">
+              <span class="text">
+                2034
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2035" aria-selected="false">
+              <span class="text">
+                2035
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2036" aria-selected="false">
+              <span class="text">
+                2036
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2037" aria-selected="false">
+              <span class="text">
+                2037
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2038" aria-selected="false">
+              <span class="text">
+                2038
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="2039" aria-selected="false">
+              <span class="text">
+                2039
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mock:shadow-root>
+</zwe-calendar>
+`;
+
+exports[`markup > matches the snapshot: small 1`] = `
+<zwe-calendar variant="small" value="2026-12-31" locale="en-US" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <div class="calendar --small" role="group" aria-label="Calendar">
+      <div part="header" class="header">
+        <button part="previous" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Previous">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="names">
+          <button part="month" class="zwe-button --text --small name" type="button" aria-label="December, choose a month" aria-expanded="false">
+            December
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+          <button part="year" class="zwe-button --text --small name" type="button" aria-label="2026, choose a year" aria-expanded="false">
+            2026
+            <zwe-icon class="hydrated">
+              <mock:shadow-root>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </mock:shadow-root>
+            </zwe-icon>
+          </button>
+        </div>
+        <button part="next" class="zwe-button --text --small arrow" type="button">
+          <zwe-icon class="hydrated">
+            <mock:shadow-root>
+              <svg viewBox="0 0 24 24" role="img" aria-label="Next">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </mock:shadow-root>
+          </zwe-icon>
+        </button>
+        <div class="status" role="status">
+          December 2026
+        </div>
+      </div>
+      <table part="grid" class="grid --days" role="grid" aria-label="Calendar">
+        <thead>
+          <tr>
+            <th scope="col" aria-label="Sunday">
+              Sun
+            </th>
+            <th scope="col" aria-label="Monday">
+              Mon
+            </th>
+            <th scope="col" aria-label="Tuesday">
+              Tue
+            </th>
+            <th scope="col" aria-label="Wednesday">
+              Wed
+            </th>
+            <th scope="col" aria-label="Thursday">
+              Thu
+            </th>
+            <th scope="col" aria-label="Friday">
+              Fri
+            </th>
+            <th scope="col" aria-label="Saturday">
+              Sat
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Sunday, November 29, 2026" aria-selected="false">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Monday, November 30, 2026" aria-selected="false">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 1, 2026" aria-selected="false">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 2, 2026" aria-selected="false">
+              <span class="text">
+                2
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 3, 2026" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 4, 2026" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 5, 2026" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 6, 2026" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 7, 2026" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 8, 2026" aria-selected="false">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 9, 2026" aria-selected="false">
+              <span class="text">
+                9
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 10, 2026" aria-selected="false">
+              <span class="text">
+                10
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 11, 2026" aria-selected="false">
+              <span class="text">
+                11
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 12, 2026" aria-selected="false">
+              <span class="text">
+                12
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 13, 2026" aria-selected="false">
+              <span class="text">
+                13
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 14, 2026" aria-selected="false">
+              <span class="text">
+                14
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 15, 2026" aria-selected="false">
+              <span class="text">
+                15
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 16, 2026" aria-selected="false">
+              <span class="text">
+                16
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 17, 2026" aria-selected="false">
+              <span class="text">
+                17
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 18, 2026" aria-selected="false">
+              <span class="text">
+                18
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 19, 2026" aria-selected="false">
+              <span class="text">
+                19
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 20, 2026" aria-selected="false">
+              <span class="text">
+                20
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 21, 2026" aria-selected="false">
+              <span class="text">
+                21
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 22, 2026" aria-selected="false">
+              <span class="text">
+                22
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Wednesday, December 23, 2026" aria-selected="false">
+              <span class="text">
+                23
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Thursday, December 24, 2026" aria-selected="false">
+              <span class="text">
+                24
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Friday, December 25, 2026" aria-selected="false">
+              <span class="text">
+                25
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Saturday, December 26, 2026" aria-selected="false">
+              <span class="text">
+                26
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Sunday, December 27, 2026" aria-selected="false">
+              <span class="text">
+                27
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Monday, December 28, 2026" aria-selected="false">
+              <span class="text">
+                28
+              </span>
+            </td>
+            <td part="day" class="cell" role="gridcell" tabindex="-1" aria-label="Tuesday, December 29, 2026" aria-selected="false">
+              <span class="text">
+                29
+              </span>
+            </td>
+            <td part="day" class="cell --today" role="gridcell" tabindex="-1" aria-label="Wednesday, December 30, 2026" aria-selected="false" aria-current="date">
+              <span class="text">
+                30
+              </span>
+            </td>
+            <td part="day" class="cell --selected" role="gridcell" tabindex="0" aria-label="Thursday, December 31, 2026" aria-selected="true">
+              <span class="text">
+                31
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Friday, January 1, 2027" aria-selected="false">
+              <span class="text">
+                1
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Saturday, January 2, 2027" aria-selected="false">
+              <span class="text">
+                2
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Sunday, January 3, 2027" aria-selected="false">
+              <span class="text">
+                3
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Monday, January 4, 2027" aria-selected="false">
+              <span class="text">
+                4
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Tuesday, January 5, 2027" aria-selected="false">
+              <span class="text">
+                5
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Wednesday, January 6, 2027" aria-selected="false">
+              <span class="text">
+                6
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Thursday, January 7, 2027" aria-selected="false">
+              <span class="text">
+                7
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Friday, January 8, 2027" aria-selected="false">
+              <span class="text">
+                8
+              </span>
+            </td>
+            <td part="day" class="cell --outside" role="gridcell" tabindex="-1" aria-label="Saturday, January 9, 2027" aria-selected="false">
+              <span class="text">
+                9
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mock:shadow-root>
+</zwe-calendar>
+`;

@@ -7,14 +7,16 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 import { BusyPlacement, BusyType } from "./models/busy-indicator.model";
+import { CalendarChangeDetail, CalendarVariant, DisabledDates } from "./models/calendar.model";
 import { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
 import { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 import { CheckboxChangeDetail } from "./models/checkbox.model";
 import { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
+import { FieldVariant } from "./models/field.model";
+import { DatepickerChangeDetail } from "./models/datepicker.model";
 import { DialogBeforeCloseDetail, DialogButton, DialogClosedBy, DialogCloseDetail } from "./models/dialog.model";
 import { IconName } from "./models/icon.model";
 import { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
-import { FieldVariant } from "./models/field.model";
 import { MessageType } from "./models/message.model";
 import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
 import { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
@@ -26,14 +28,16 @@ import { ToggleChangeDetail } from "./models/toggle.model";
 import { TooltipPlacement } from "./models/tooltip.model";
 export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
+export { CalendarChangeDetail, CalendarVariant, DisabledDates } from "./models/calendar.model";
 export { FormError, FormErrorMessages, LabelPosition, Orientation } from "./models/form.model";
 export { ButtonShape, ChoiceVariant } from "./models/button-group.model";
 export { CheckboxChangeDetail } from "./models/checkbox.model";
 export { CheckboxGroupChangeDetail } from "./models/checkbox-group.model";
+export { FieldVariant } from "./models/field.model";
+export { DatepickerChangeDetail } from "./models/datepicker.model";
 export { DialogBeforeCloseDetail, DialogButton, DialogClosedBy, DialogCloseDetail } from "./models/dialog.model";
 export { IconName } from "./models/icon.model";
 export { InputChangeDetail, InputIconPosition, InputType } from "./models/input.model";
-export { FieldVariant } from "./models/field.model";
 export { MessageType } from "./models/message.model";
 export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOptionGroup } from "./models/select.model";
 export { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
@@ -119,6 +123,83 @@ export namespace Components {
           * @default 'spinner'
          */
         "type": BusyType;
+    }
+    /**
+     * A month where people choose a day, or a first and a last day. For a field in a form, use `zwe-datepicker`, which
+     * opens this calendar.
+     * A click on the month or the year shows all months or years to choose from.
+     */
+    interface ZweCalendar {
+        /**
+          * Days that people can't choose, as `yyyy-mm-dd` with spaces in between. From code, it can also be a list, or a function that gets a day and returns whether it is disabled. A range can go over them, but not start or end there.
+         */
+        "disabledDates"?: DisabledDates;
+        /**
+          * The day that weeks start with, from 1 for Monday to 7 for Sunday. By default what is usual in the region.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Shows a button that chooses today.
+          * @default false
+         */
+        "hasTodayButton": boolean;
+        /**
+          * Lets people choose a first and a last day instead of a single one.
+          * @default false
+         */
+        "isRange": boolean;
+        /**
+          * What screen readers call the calendar.
+          * @default 'Calendar'
+         */
+        "label": string;
+        /**
+          * The language of the names, such as `nl` or `en-CA`. By default the `lang` of the page. If that has no region, the region comes from the browser.
+         */
+        "locale"?: string;
+        /**
+          * The last day that people can choose, as `yyyy-mm-dd`.
+         */
+        "max"?: string;
+        /**
+          * The first day that people can choose, as `yyyy-mm-dd`.
+         */
+        "min"?: string;
+        /**
+          * What screen readers announce after the month, which is a button.
+          * @default 'choose a month'
+         */
+        "monthLabel": string;
+        /**
+          * What screen readers announce for the arrow forward.
+          * @default 'Next'
+         */
+        "nextLabel": string;
+        /**
+          * What screen readers announce for the arrow back.
+          * @default 'Previous'
+         */
+        "previousLabel": string;
+        /**
+          * The text of the button that chooses today.
+          * @default 'Today'
+         */
+        "todayLabel": string;
+        /**
+          * The chosen day as `yyyy-mm-dd`, such as `2026-12-31`, in every language. With `is-range`, two days with a slash in between: `2026-12-24/2026-12-31`. Empty if nothing is chosen.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * With `small`, the text and the days are smaller. On touch screens, the days keep their size, to tap them easily.
+          * @default 'default'
+         */
+        "variant": CalendarVariant;
+        /**
+          * What screen readers announce after the year, which is a button.
+          * @default 'choose a year'
+         */
+        "yearLabel": string;
     }
     /**
      * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
@@ -232,6 +313,132 @@ export namespace Components {
           * @default 'default'
          */
         "variant": ChoiceVariant;
+    }
+    /**
+     * A field for a date, or for a first and a last day. People type it in the order of their language, or choose it from
+     * a calendar. It takes part in a surrounding form like the browser's own fields.
+     */
+    interface ZweDatepicker {
+        /**
+          * What screen readers announce for the button that opens the calendar, and for the calendar.
+          * @default 'Choose a date'
+         */
+        "calendarLabel": string;
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel": string;
+        /**
+          * Dates that people can't choose, as `yyyy-mm-dd` with spaces in between. From code, it can also be a list, or a function that gets a date and returns whether it is disabled. A range can go over them, but not start or end there.
+         */
+        "disabledDates"?: DisabledDates;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The day that weeks start with, from 1 for Monday to 7 for Sunday. By default what is usual in the region.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Shows a button that empties the field while there is something in it.
+          * @default false
+         */
+        "hasClearButton": boolean;
+        /**
+          * Shows a button in the calendar that chooses today.
+          * @default false
+         */
+        "hasTodayButton": boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled": boolean;
+        /**
+          * Asks for a first and a last day instead of a single date.
+          * @default false
+         */
+        "isRange": boolean;
+        /**
+          * Stops people from changing it, but they can still select the text, and the form sends it.
+          * @default false
+         */
+        "isReadonly": boolean;
+        /**
+          * Whether the form can only be sent when there is a date in the field.
+          * @default false
+         */
+        "isRequired": boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The language that decides the order of the day, the month and the year, and the names in the calendar, such as `nl` or `en-CA`. By default the `lang` of the page. If that has no region, the region comes from the browser.
+         */
+        "locale"?: string;
+        /**
+          * The last date that people can choose, as `yyyy-mm-dd`.
+         */
+        "max"?: string;
+        /**
+          * The first date that people can choose, as `yyyy-mm-dd`.
+         */
+        "min"?: string;
+        /**
+          * What screen readers announce after the month in the calendar, which is a button.
+          * @default 'choose a month'
+         */
+        "monthLabel": string;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * What screen readers announce for the arrow forward in the calendar.
+          * @default 'Next'
+         */
+        "nextLabel": string;
+        /**
+          * The hint in the empty field. By default the order to type in, such as `mm/dd/yyyy`.
+         */
+        "placeholder"?: string;
+        /**
+          * What screen readers announce for the arrow back in the calendar.
+          * @default 'Previous'
+         */
+        "previousLabel": string;
+        /**
+          * Keeps the calendar closed when people click in the field or go there with the Tab key. The button with the calendar and the arrow down key still open it. On touch screens only the button does, because the keyboard also opens there.
+          * @default false
+         */
+        "shouldStayClosedOnFocus": boolean;
+        /**
+          * The text of the button that chooses today.
+          * @default 'Today'
+         */
+        "todayLabel": string;
+        /**
+          * The date as `yyyy-mm-dd`, such as `2026-12-31`, in every language. With `is-range`, two dates with a slash in between: `2026-12-24/2026-12-31`. Empty while there is no date, or one that doesn't exist.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
+        /**
+          * What screen readers announce after the year in the calendar, which is a button.
+          * @default 'choose a year'
+         */
+        "yearLabel": string;
     }
     /**
      * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
@@ -981,6 +1188,10 @@ export interface ZweAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweAccordionItemElement;
 }
+export interface ZweCalendarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweCalendarElement;
+}
 export interface ZweCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweCheckboxElement;
@@ -988,6 +1199,10 @@ export interface ZweCheckboxCustomEvent<T> extends CustomEvent<T> {
 export interface ZweCheckboxGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweCheckboxGroupElement;
+}
+export interface ZweDatepickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweDatepickerElement;
 }
 export interface ZweDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1073,6 +1288,29 @@ declare global {
         prototype: HTMLZweBusyIndicatorElement;
         new (): HTMLZweBusyIndicatorElement;
     };
+    interface HTMLZweCalendarElementEventMap {
+        "zweChange": CalendarChangeDetail;
+        "zweChoose": CalendarChangeDetail;
+    }
+    /**
+     * A month where people choose a day, or a first and a last day. For a field in a form, use `zwe-datepicker`, which
+     * opens this calendar.
+     * A click on the month or the year shows all months or years to choose from.
+     */
+    interface HTMLZweCalendarElement extends Components.ZweCalendar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweCalendarElementEventMap>(type: K, listener: (this: HTMLZweCalendarElement, ev: ZweCalendarCustomEvent<HTMLZweCalendarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweCalendarElementEventMap>(type: K, listener: (this: HTMLZweCalendarElement, ev: ZweCalendarCustomEvent<HTMLZweCalendarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweCalendarElement: {
+        prototype: HTMLZweCalendarElement;
+        new (): HTMLZweCalendarElement;
+    };
     interface HTMLZweCheckboxElementEventMap {
         "zweChange": CheckboxChangeDetail;
     }
@@ -1114,6 +1352,28 @@ declare global {
     var HTMLZweCheckboxGroupElement: {
         prototype: HTMLZweCheckboxGroupElement;
         new (): HTMLZweCheckboxGroupElement;
+    };
+    interface HTMLZweDatepickerElementEventMap {
+        "zweInput": DatepickerChangeDetail;
+        "zweChange": DatepickerChangeDetail;
+    }
+    /**
+     * A field for a date, or for a first and a last day. People type it in the order of their language, or choose it from
+     * a calendar. It takes part in a surrounding form like the browser's own fields.
+     */
+    interface HTMLZweDatepickerElement extends Components.ZweDatepicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweDatepickerElementEventMap>(type: K, listener: (this: HTMLZweDatepickerElement, ev: ZweDatepickerCustomEvent<HTMLZweDatepickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweDatepickerElementEventMap>(type: K, listener: (this: HTMLZweDatepickerElement, ev: ZweDatepickerCustomEvent<HTMLZweDatepickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweDatepickerElement: {
+        prototype: HTMLZweDatepickerElement;
+        new (): HTMLZweDatepickerElement;
     };
     interface HTMLZweDialogElementEventMap {
         "zweBeforeClose": DialogBeforeCloseDetail;
@@ -1402,8 +1662,10 @@ declare global {
         "zwe-accordion": HTMLZweAccordionElement;
         "zwe-accordion-item": HTMLZweAccordionItemElement;
         "zwe-busy-indicator": HTMLZweBusyIndicatorElement;
+        "zwe-calendar": HTMLZweCalendarElement;
         "zwe-checkbox": HTMLZweCheckboxElement;
         "zwe-checkbox-group": HTMLZweCheckboxGroupElement;
+        "zwe-datepicker": HTMLZweDatepickerElement;
         "zwe-dialog": HTMLZweDialogElement;
         "zwe-icon": HTMLZweIconElement;
         "zwe-input": HTMLZweInputElement;
@@ -1503,6 +1765,88 @@ declare namespace LocalJSX {
           * @default 'spinner'
          */
         "type"?: BusyType;
+    }
+    /**
+     * A month where people choose a day, or a first and a last day. For a field in a form, use `zwe-datepicker`, which
+     * opens this calendar.
+     * A click on the month or the year shows all months or years to choose from.
+     */
+    interface ZweCalendar {
+        /**
+          * Days that people can't choose, as `yyyy-mm-dd` with spaces in between. From code, it can also be a list, or a function that gets a day and returns whether it is disabled. A range can go over them, but not start or end there.
+         */
+        "disabledDates"?: DisabledDates;
+        /**
+          * The day that weeks start with, from 1 for Monday to 7 for Sunday. By default what is usual in the region.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Shows a button that chooses today.
+          * @default false
+         */
+        "hasTodayButton"?: boolean;
+        /**
+          * Lets people choose a first and a last day instead of a single one.
+          * @default false
+         */
+        "isRange"?: boolean;
+        /**
+          * What screen readers call the calendar.
+          * @default 'Calendar'
+         */
+        "label"?: string;
+        /**
+          * The language of the names, such as `nl` or `en-CA`. By default the `lang` of the page. If that has no region, the region comes from the browser.
+         */
+        "locale"?: string;
+        /**
+          * The last day that people can choose, as `yyyy-mm-dd`.
+         */
+        "max"?: string;
+        /**
+          * The first day that people can choose, as `yyyy-mm-dd`.
+         */
+        "min"?: string;
+        /**
+          * What screen readers announce after the month, which is a button.
+          * @default 'choose a month'
+         */
+        "monthLabel"?: string;
+        /**
+          * What screen readers announce for the arrow forward.
+          * @default 'Next'
+         */
+        "nextLabel"?: string;
+        /**
+          * Fires after a person chooses another day, or both days of a range. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweCalendarCustomEvent<CalendarChangeDetail>) => void;
+        "onZweChoose"?: (event: ZweCalendarCustomEvent<CalendarChangeDetail>) => void;
+        /**
+          * What screen readers announce for the arrow back.
+          * @default 'Previous'
+         */
+        "previousLabel"?: string;
+        /**
+          * The text of the button that chooses today.
+          * @default 'Today'
+         */
+        "todayLabel"?: string;
+        /**
+          * The chosen day as `yyyy-mm-dd`, such as `2026-12-31`, in every language. With `is-range`, two days with a slash in between: `2026-12-24/2026-12-31`. Empty if nothing is chosen.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * With `small`, the text and the days are smaller. On touch screens, the days keep their size, to tap them easily.
+          * @default 'default'
+         */
+        "variant"?: CalendarVariant;
+        /**
+          * What screen readers announce after the year, which is a button.
+          * @default 'choose a year'
+         */
+        "yearLabel"?: string;
     }
     /**
      * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
@@ -1640,6 +1984,148 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: ChoiceVariant;
+    }
+    /**
+     * A field for a date, or for a first and a last day. People type it in the order of their language, or choose it from
+     * a calendar. It takes part in a surrounding form like the browser's own fields.
+     */
+    interface ZweDatepicker {
+        /**
+          * What screen readers announce for the button that opens the calendar, and for the calendar.
+          * @default 'Choose a date'
+         */
+        "calendarLabel"?: string;
+        /**
+          * What screen readers announce for the clear button.
+          * @default 'Clear'
+         */
+        "clearLabel"?: string;
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * Dates that people can't choose, as `yyyy-mm-dd` with spaces in between. From code, it can also be a list, or a function that gets a date and returns whether it is disabled. A range can go over them, but not start or end there.
+         */
+        "disabledDates"?: DisabledDates;
+        /**
+          * Your own texts for errors, by type, such as `required`.
+         */
+        "errorMessages"?: FormErrorMessages;
+        /**
+          * Errors to show below the field, for example from a server: a text, or a list from code.
+         */
+        "errors"?: string | FormError[];
+        /**
+          * The day that weeks start with, from 1 for Monday to 7 for Sunday. By default what is usual in the region.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Shows a button that empties the field while there is something in it.
+          * @default false
+         */
+        "hasClearButton"?: boolean;
+        /**
+          * Shows a button in the calendar that chooses today.
+          * @default false
+         */
+        "hasTodayButton"?: boolean;
+        /**
+          * Stops people from changing it, and leaves it out of the form.
+          * @default false
+         */
+        "isDisabled"?: boolean;
+        /**
+          * Asks for a first and a last day instead of a single date.
+          * @default false
+         */
+        "isRange"?: boolean;
+        /**
+          * Stops people from changing it, but they can still select the text, and the form sends it.
+          * @default false
+         */
+        "isReadonly"?: boolean;
+        /**
+          * Whether the form can only be sent when there is a date in the field.
+          * @default false
+         */
+        "isRequired"?: boolean;
+        /**
+          * Label text.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The language that decides the order of the day, the month and the year, and the names in the calendar, such as `nl` or `en-CA`. By default the `lang` of the page. If that has no region, the region comes from the browser.
+         */
+        "locale"?: string;
+        /**
+          * The last date that people can choose, as `yyyy-mm-dd`.
+         */
+        "max"?: string;
+        /**
+          * The first date that people can choose, as `yyyy-mm-dd`.
+         */
+        "min"?: string;
+        /**
+          * What screen readers announce after the month in the calendar, which is a button.
+          * @default 'choose a month'
+         */
+        "monthLabel"?: string;
+        /**
+          * Name of the field in the form.
+         */
+        "name"?: string;
+        /**
+          * What screen readers announce for the arrow forward in the calendar.
+          * @default 'Next'
+         */
+        "nextLabel"?: string;
+        /**
+          * Fires when a person has changed the date and then leaves the field or presses Enter, chooses one in the calendar, or clears the field. It doesn't bubble.
+         */
+        "onZweChange"?: (event: ZweDatepickerCustomEvent<DatepickerChangeDetail>) => void;
+        /**
+          * Fires after every change that a person makes to the value, not after a change from code. It doesn't bubble.
+         */
+        "onZweInput"?: (event: ZweDatepickerCustomEvent<DatepickerChangeDetail>) => void;
+        /**
+          * The hint in the empty field. By default the order to type in, such as `mm/dd/yyyy`.
+         */
+        "placeholder"?: string;
+        /**
+          * What screen readers announce for the arrow back in the calendar.
+          * @default 'Previous'
+         */
+        "previousLabel"?: string;
+        /**
+          * Keeps the calendar closed when people click in the field or go there with the Tab key. The button with the calendar and the arrow down key still open it. On touch screens only the button does, because the keyboard also opens there.
+          * @default false
+         */
+        "shouldStayClosedOnFocus"?: boolean;
+        /**
+          * The text of the button that chooses today.
+          * @default 'Today'
+         */
+        "todayLabel"?: string;
+        /**
+          * The date as `yyyy-mm-dd`, such as `2026-12-31`, in every language. With `is-range`, two dates with a slash in between: `2026-12-24/2026-12-31`. Empty while there is no date, or one that doesn't exist.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The look of the field: a border on all sides, only a line below it, or a light background without a border. By default `outlined`, or what the app chose with `formService`.
+         */
+        "variant"?: FieldVariant;
+        /**
+          * What screen readers announce after the year in the calendar, which is a button.
+          * @default 'choose a year'
+         */
+        "yearLabel"?: string;
     }
     /**
      * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
@@ -2508,6 +2994,23 @@ declare namespace LocalJSX {
         "delay": number;
         "minDuration": number;
     }
+    interface ZweCalendarAttributes {
+        "value": string;
+        "isRange": boolean;
+        "min": string;
+        "max": string;
+        "disabledDates": DisabledDates;
+        "locale": string;
+        "firstDayOfWeek": number;
+        "variant": CalendarVariant;
+        "label": string;
+        "hasTodayButton": boolean;
+        "todayLabel": string;
+        "previousLabel": string;
+        "nextLabel": string;
+        "monthLabel": string;
+        "yearLabel": string;
+    }
     interface ZweCheckboxAttributes {
         "label": string;
         "labelPosition": LabelPosition;
@@ -2529,6 +3032,33 @@ declare namespace LocalJSX {
         "variant": ChoiceVariant;
         "orientation": Orientation;
         "isDisabled": boolean;
+        "isRequired": boolean;
+        "errors": string | FormError[];
+    }
+    interface ZweDatepickerAttributes {
+        "label": string;
+        "name": string;
+        "value": string;
+        "isRange": boolean;
+        "min": string;
+        "max": string;
+        "disabledDates": DisabledDates;
+        "locale": string;
+        "firstDayOfWeek": number;
+        "placeholder": string;
+        "variant": FieldVariant;
+        "hasClearButton": boolean;
+        "clearLabel": string;
+        "calendarLabel": string;
+        "shouldStayClosedOnFocus": boolean;
+        "hasTodayButton": boolean;
+        "todayLabel": string;
+        "previousLabel": string;
+        "nextLabel": string;
+        "monthLabel": string;
+        "yearLabel": string;
+        "isDisabled": boolean;
+        "isReadonly": boolean;
         "isRequired": boolean;
         "errors": string | FormError[];
     }
@@ -2695,8 +3225,10 @@ declare namespace LocalJSX {
         "zwe-accordion": Omit<ZweAccordion, keyof ZweAccordionAttributes> & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes]?: ZweAccordion[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `attr:${K}`]?: ZweAccordionAttributes[K] } & { [K in keyof ZweAccordion & keyof ZweAccordionAttributes as `prop:${K}`]?: ZweAccordion[K] };
         "zwe-accordion-item": Omit<ZweAccordionItem, keyof ZweAccordionItemAttributes> & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes]?: ZweAccordionItem[K] } & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes as `attr:${K}`]?: ZweAccordionItemAttributes[K] } & { [K in keyof ZweAccordionItem & keyof ZweAccordionItemAttributes as `prop:${K}`]?: ZweAccordionItem[K] };
         "zwe-busy-indicator": Omit<ZweBusyIndicator, keyof ZweBusyIndicatorAttributes> & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes]?: ZweBusyIndicator[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `attr:${K}`]?: ZweBusyIndicatorAttributes[K] } & { [K in keyof ZweBusyIndicator & keyof ZweBusyIndicatorAttributes as `prop:${K}`]?: ZweBusyIndicator[K] };
+        "zwe-calendar": Omit<ZweCalendar, keyof ZweCalendarAttributes> & { [K in keyof ZweCalendar & keyof ZweCalendarAttributes]?: ZweCalendar[K] } & { [K in keyof ZweCalendar & keyof ZweCalendarAttributes as `attr:${K}`]?: ZweCalendarAttributes[K] } & { [K in keyof ZweCalendar & keyof ZweCalendarAttributes as `prop:${K}`]?: ZweCalendar[K] };
         "zwe-checkbox": Omit<ZweCheckbox, keyof ZweCheckboxAttributes> & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes]?: ZweCheckbox[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `attr:${K}`]?: ZweCheckboxAttributes[K] } & { [K in keyof ZweCheckbox & keyof ZweCheckboxAttributes as `prop:${K}`]?: ZweCheckbox[K] };
         "zwe-checkbox-group": Omit<ZweCheckboxGroup, keyof ZweCheckboxGroupAttributes> & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes]?: ZweCheckboxGroup[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `attr:${K}`]?: ZweCheckboxGroupAttributes[K] } & { [K in keyof ZweCheckboxGroup & keyof ZweCheckboxGroupAttributes as `prop:${K}`]?: ZweCheckboxGroup[K] };
+        "zwe-datepicker": Omit<ZweDatepicker, keyof ZweDatepickerAttributes> & { [K in keyof ZweDatepicker & keyof ZweDatepickerAttributes]?: ZweDatepicker[K] } & { [K in keyof ZweDatepicker & keyof ZweDatepickerAttributes as `attr:${K}`]?: ZweDatepickerAttributes[K] } & { [K in keyof ZweDatepicker & keyof ZweDatepickerAttributes as `prop:${K}`]?: ZweDatepicker[K] };
         "zwe-dialog": Omit<ZweDialog, keyof ZweDialogAttributes> & { [K in keyof ZweDialog & keyof ZweDialogAttributes]?: ZweDialog[K] } & { [K in keyof ZweDialog & keyof ZweDialogAttributes as `attr:${K}`]?: ZweDialogAttributes[K] } & { [K in keyof ZweDialog & keyof ZweDialogAttributes as `prop:${K}`]?: ZweDialog[K] };
         "zwe-icon": Omit<ZweIcon, keyof ZweIconAttributes> & { [K in keyof ZweIcon & keyof ZweIconAttributes]?: ZweIcon[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `attr:${K}`]?: ZweIconAttributes[K] } & { [K in keyof ZweIcon & keyof ZweIconAttributes as `prop:${K}`]?: ZweIcon[K] } & OneOf<"name", ZweIcon["name"], ZweIconAttributes["name"]>;
         "zwe-input": Omit<ZweInput, keyof ZweInputAttributes> & { [K in keyof ZweInput & keyof ZweInputAttributes]?: ZweInput[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `attr:${K}`]?: ZweInputAttributes[K] } & { [K in keyof ZweInput & keyof ZweInputAttributes as `prop:${K}`]?: ZweInput[K] };
@@ -2732,6 +3264,12 @@ declare module "@stencil/core" {
              */
             "zwe-busy-indicator": LocalJSX.IntrinsicElements["zwe-busy-indicator"] & JSXBase.HTMLAttributes<HTMLZweBusyIndicatorElement>;
             /**
+             * A month where people choose a day, or a first and a last day. For a field in a form, use `zwe-datepicker`, which
+             * opens this calendar.
+             * A click on the month or the year shows all months or years to choose from.
+             */
+            "zwe-calendar": LocalJSX.IntrinsicElements["zwe-calendar"] & JSXBase.HTMLAttributes<HTMLZweCalendarElement>;
+            /**
              * A box that people check or uncheck. Use it on its own, or inside `zwe-checkbox-group`.
              * It takes part in a surrounding form like the browser's own checkbox.
              */
@@ -2741,6 +3279,11 @@ declare module "@stencil/core" {
              * It takes part in a surrounding form, which gets one entry for every checked box.
              */
             "zwe-checkbox-group": LocalJSX.IntrinsicElements["zwe-checkbox-group"] & JSXBase.HTMLAttributes<HTMLZweCheckboxGroupElement>;
+            /**
+             * A field for a date, or for a first and a last day. People type it in the order of their language, or choose it from
+             * a calendar. It takes part in a surrounding form like the browser's own fields.
+             */
+            "zwe-datepicker": LocalJSX.IntrinsicElements["zwe-datepicker"] & JSXBase.HTMLAttributes<HTMLZweDatepickerElement>;
             /**
              * A window on top of the page, for a question or a short task. The page behind it can't be used while it is open.
              * To ask something from code, use `dialogService`, which needs no tag in the page.
