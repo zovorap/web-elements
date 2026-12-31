@@ -22,11 +22,20 @@ const HIDE_DELAY = 150;
 const HIDE_DELAY_WITH_LINKS = 300;
 const HIDE_DELAY_PER_PIXEL = 5;
 
+/** How long a finger has to stay on a button before the tooltip shows, in milliseconds. */
+const HOLD_DELAY = 500;
+/** How many pixels a finger can move meanwhile. It never stays completely still. */
+const HOLD_TOLERANCE = 10;
+
 const HTML_SLOT = 'html';
 
 /**
  * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
- * On something without an action of its own, such as an icon, it also shows on a tap.
+ * On touch screens, it shows on a tap on an icon or a text, and when people touch and hold a button.
+ *
+ * Only use it for something that needs an explanation or a link to the documentation, and put it on an icon next to
+ * that. Buttons, links and fields that explain themselves need no tooltip, and on touch screens few people find one
+ * on a button. The tooltip of a field goes on an icon in its label.
  *
  * Screen readers get the text as the description of that element, or as its name if it has none, such as a button
  * with only an icon. The keyboard can also reach an icon or a text with a tooltip.
@@ -86,6 +95,11 @@ export class ZweTooltip {
   private isTouched = false;
   /** Whether it shows because of a tap. */
   private isTapped = false;
+  private holdTimer?: ReturnType<typeof setTimeout>;
+  /** Where the finger went down that can become a hold. */
+  private holdStart?: { x: number; y: number };
+  /** Whether the last touch was a hold. The click after it must not run the action of the button. */
+  private wasHeld = false;
   /** What the tooltip says, without HTML. Empty if there is nothing to show. */
   private plainText = '';
   private readonly onTapElsewhere = (event: Event) => {
@@ -103,6 +117,7 @@ export class ZweTooltip {
   disconnectedCallback() {
     this.isHovered = false;
     this.hasKeyboardFocus = false;
+    this.endHold();
     this.hide();
     this.clearTexts();
     this.trigger = undefined;
@@ -187,6 +202,14 @@ export class ZweTooltip {
 
   @Listen('pointermove')
   onPointerMove({ clientX, clientY }: PointerEvent) {
+    if (
+      this.holdStart &&
+      Math.hypot(clientX - this.holdStart.x, clientY - this.holdStart.y) >
+        HOLD_TOLERANCE
+    ) {
+      this.endHold();
+    }
+
     if (this.isOverlapping(new DOMRect(clientX, clientY))) {
       this.letThrough(true);
     }
@@ -195,6 +218,8 @@ export class ZweTooltip {
   @Listen('pointerdown')
   onPointerDown(event: PointerEvent) {
     this.isTouched = event.pointerType === 'touch';
+    this.wasHeld = false;
+    this.endHold();
 
     // From now on, the pointer decides, also if the keyboard was used before. But people can still type in a field.
     if (!this.isTextField) {
@@ -209,6 +234,35 @@ export class ZweTooltip {
     if (!this.hasKeyboardFocus && !this.isHovered && !this.isTapped) {
       this.hide();
     }
+
+    if (this.isTouched && event.isPrimary && this.isOnButton(event)) {
+      this.startHold(event);
+    }
+  }
+
+  @Listen('pointerup')
+  @Listen('pointercancel')
+  onPointerEnd() {
+    this.endHold();
+  }
+
+  @Listen('contextmenu')
+  onContextMenu(event: Event) {
+    // Some phones open a menu when people touch and hold, which would cover the tooltip.
+    if (this.holdStart || this.wasHeld) {
+      event.preventDefault();
+    }
+  }
+
+  @Listen('click', { capture: true })
+  onClickCapture(event: MouseEvent) {
+    // A click from the keyboard or from code has no count, and is never the end of a hold.
+    if (this.wasHeld && event.detail > 0) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+
+    this.wasHeld = false;
   }
 
   @Listen('click')
@@ -405,6 +459,40 @@ export class ZweTooltip {
 
       this.letThrough(this.isOverlapping(this.bubble.getBoundingClientRect()));
     }
+  }
+
+  private startHold({ clientX, clientY }: PointerEvent) {
+    this.holdStart = { x: clientX, y: clientY };
+
+    this.holdTimer = setTimeout(() => {
+      this.endHold();
+      this.show();
+
+      // It doesn't show without a text, or behind a dialog. Then the button works as usual.
+      if (this.bubble?.matches(':popover-open')) {
+        this.wasHeld = true;
+        this.keepUntilTapElsewhere();
+      }
+    }, HOLD_DELAY);
+  }
+
+  private endHold() {
+    clearTimeout(this.holdTimer);
+    this.holdStart = undefined;
+  }
+
+  /** Not for a link, because phones have their own menu for it, and not for the buttons that are a part of a field. */
+  private isOnButton(event: Event) {
+    const target = event.target as HTMLElement;
+    const button = target.closest('button, [role="button"]');
+
+    return (
+      !this.isMadeReachable &&
+      !this.isInBubble(event) &&
+      !target.closest('a[href]') &&
+      !!button &&
+      this.el.contains(button)
+    );
   }
 
   private isInBubble(event: Event) {

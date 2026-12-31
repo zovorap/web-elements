@@ -261,8 +261,9 @@ function currentMarkup(live) {
     }
   }
 
-  // Only for screen readers, from the text of the tooltip.
+  // Only for the keyboard and for screen readers, from the tooltip.
   for (const node of copy.querySelectorAll('zwe-tooltip > *')) {
+    node.removeAttribute('tabindex');
     node.removeAttribute('aria-label');
     node.removeAttribute('aria-description');
   }
@@ -707,6 +708,11 @@ function route() {
 
   for (const other of document.querySelectorAll('.view')) {
     other.hidden = other !== view;
+
+    // The examples of different pages use the same class names, and a hidden page still styles the whole document.
+    for (const style of other.querySelectorAll('style')) {
+      style.disabled = other !== view;
+    }
   }
 
   for (const link of document.querySelectorAll('#links a')) {

@@ -86,6 +86,8 @@ $button-radius: var(--zwe-radius, 0.25rem);
   inline-size: size($name);
   block-size: size($name);
   border: 2px solid border-color($name);
+  // Without this, iPhones paint their own black background in an indeterminate checkbox.
+  background-color: transparent;
   transition-property: background-color, border-color;
   transition-duration: tokens.$duration;
 }

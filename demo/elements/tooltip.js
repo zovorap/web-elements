@@ -7,22 +7,22 @@ const SIDES = [
   ['end-top', 'end', 'end-bottom'],
 ];
 
-const placementButton = placement => `
+const placementIcon = placement => `
   <zwe-tooltip text="This text is long enough to show which edges line up" placement="${placement}" style="--zwe-tooltip-width: 11rem">
-    <button class="zwe-button --tertiary --small" type="button">${placement}</button>
+    <span>${placement} <zwe-icon name="circle-question-mark"></zwe-icon></span>
   </zwe-tooltip>`;
 
 export default {
   id: 'tooltip',
   title: 'Tooltip',
   summary:
-    'A short text about anything on the page, such as a button, a field or an icon. It shows on hover and on keyboard focus.',
+    'A short explanation of something on the page, on an icon next to it. It shows on hover, on keyboard focus and on a tap. What explains itself needs no tooltip.',
   tags: ['zwe-tooltip'],
 
   playground: `
 <div style="display: grid; place-items: center; min-height: 200px">
-  <zwe-tooltip text="Only you can see your drafts">
-    <button class="zwe-button --secondary" type="button">Save draft</button>
+  <zwe-tooltip text="They pay for the help desk and the payment provider">
+    <span>Service costs <zwe-icon name="circle-question-mark"></zwe-icon></span>
   </zwe-tooltip>
 </div>`,
 
@@ -33,15 +33,23 @@ export default {
 
   examples: [
     {
-      title: 'Question mark next to a label',
-      text: 'The tooltip works on anything, also on an icon or a text. The keyboard can reach those too then, and on touch screens a tap shows the tooltip. Inside a label, a click on the icon does not go to the field.',
+      title: 'On a field',
+      text: 'The tooltip of a field goes on an icon in its label, and not on the field itself. A click on the icon does not go to the field.',
       html: `
 <zwe-input name="iban">
   Account number
   <zwe-tooltip text="You find it at the top of your bank statement">
     <zwe-icon name="circle-question-mark"></zwe-icon>
   </zwe-tooltip>
-</zwe-input>
+</zwe-input>`,
+    },
+    {
+      title: 'On a text',
+      text: 'Put the tooltip around a text together with its icon, so that people can point at all of it. The keyboard can reach it too then, and on touch screens a tap shows the tooltip. Words in a sentence can also have one without an icon.',
+      html: `
+<zwe-tooltip text="Monday to Friday, except on public holidays">
+  <span>Delivery times <zwe-icon name="circle-question-mark"></zwe-icon></span>
+</zwe-tooltip>
 <p>
   Delivered within
   <zwe-tooltip text="Monday to Friday, except on public holidays"><span style="text-decoration: underline dotted">3 working days</span></zwe-tooltip>.
@@ -53,12 +61,12 @@ export default {
       html: `
 <div class="row">
   <zwe-tooltip html="<b>Strong password</b><ul><li>At least 12 characters</li><li>A digit, such as <code>7</code></li></ul><p><a href='#tooltip'>Read more</a></p>">
-    <zwe-icon name="circle-question-mark"></zwe-icon>
+    <span>What a strong password is <zwe-icon name="circle-question-mark"></zwe-icon></span>
   </zwe-tooltip>
 </div>`,
       code: `
 <zwe-tooltip>
-  <zwe-icon name="circle-question-mark"></zwe-icon>
+  <span>What a strong password is <zwe-icon name="circle-question-mark"></zwe-icon></span>
 </zwe-tooltip>
 
 <script>
@@ -72,38 +80,39 @@ export default {
 </script>`,
     },
     {
-      title: 'Buttons with only an icon',
-      text: 'The text also becomes the name of the button for screen readers, so you do not have to write it twice. When one tooltip is open, the next one shows right away.',
+      title: 'Next to a button',
+      text: 'A button that explains itself needs no tooltip. If one does need an explanation, put an icon with the tooltip next to it, and not the tooltip on the button. The icon also works on touch screens and with the keyboard, even when the button is disabled. A button with only an icon needs an `aria-label`, so that it has a name for screen readers.',
       html: `
 <div class="row">
-  <zwe-tooltip text="Copy">
-    <button class="zwe-button --text" type="button"><zwe-icon name="copy"></zwe-icon></button>
+  <button class="zwe-button --primary" type="button">Publish</button>
+  <zwe-tooltip text="Everyone with the link can read it then. You can undo this for 30 days.">
+    <zwe-icon name="circle-question-mark"></zwe-icon>
   </zwe-tooltip>
-  <zwe-tooltip text="Edit">
-    <button class="zwe-button --text" type="button"><zwe-icon name="pencil"></zwe-icon></button>
-  </zwe-tooltip>
-  <zwe-tooltip text="Delete">
-    <button class="zwe-button --text" type="button"><zwe-icon name="trash"></zwe-icon></button>
+</div>
+<div class="row">
+  <button class="zwe-button --secondary" type="button" disabled>Close account</button>
+  <zwe-tooltip text="You still have an open order. You can close your account after it arrives.">
+    <zwe-icon name="circle-question-mark"></zwe-icon>
   </zwe-tooltip>
 </div>`,
     },
     {
       title: 'Placement',
-      text: 'The first word of `placement` is the side. The second one says which edges line up, and without it the tooltip is in the middle. It moves to another side when there is no room, and follows the button when the page scrolls. `start` and `end` switch sides in right-to-left text.',
+      text: 'The first word of `placement` is the side. The second one says which edges line up, and without it the tooltip is in the middle. It moves to another side when there is no room, and follows its element when the page scrolls. `start` and `end` switch sides in right-to-left text.',
       html: SIDES.map(
-        side => `<div class="row">${side.map(placementButton).join('')}</div>`,
+        side => `<div class="row">${side.map(placementIcon).join('')}</div>`,
       ).join(''),
       code: `
-<zwe-tooltip text="In the middle above the button" placement="top">
-  <button class="zwe-button --tertiary" type="button">top</button>
+<zwe-tooltip text="In the middle above the text and its icon" placement="top">
+  <span>top <zwe-icon name="circle-question-mark"></zwe-icon></span>
 </zwe-tooltip>
 
-<zwe-tooltip text="Starts where the button starts" placement="top-start">
-  <button class="zwe-button --tertiary" type="button">top-start</button>
+<zwe-tooltip text="Starts where the text starts" placement="top-start">
+  <span>top-start <zwe-icon name="circle-question-mark"></zwe-icon></span>
 </zwe-tooltip>
 
-<zwe-tooltip text="After the button, with the tops at the same height" placement="end-top">
-  <button class="zwe-button --tertiary" type="button">end-top</button>
+<zwe-tooltip text="After the icon, with the tops at the same height" placement="end-top">
+  <span>end-top <zwe-icon name="circle-question-mark"></zwe-icon></span>
 </zwe-tooltip>`,
     },
     {
@@ -112,31 +121,13 @@ export default {
       html: `
 <div class="row">
   <zwe-tooltip text="Close to it" distance="0">
-    <button class="zwe-button --tertiary" type="button">0</button>
+    <span>0 <zwe-icon name="circle-question-mark"></zwe-icon></span>
   </zwe-tooltip>
   <zwe-tooltip text="Further away" distance="20">
-    <button class="zwe-button --tertiary" type="button">20</button>
+    <span>20 <zwe-icon name="circle-question-mark"></zwe-icon></span>
   </zwe-tooltip>
   <zwe-tooltip text="Over the edge" distance="-10">
-    <button class="zwe-button --tertiary" type="button">-10</button>
-  </zwe-tooltip>
-</div>`,
-    },
-    {
-      title: 'Fields',
-      text: 'It works on the other elements too. The label belongs to the field, so the tooltip would be above it. Here, `placement="top-end"` and a negative `distance` put it next to the label. In a field that people type in, it stays while the field has the focus, also on touch screens.',
-      html: `
-<zwe-tooltip text="You find it on the back of your card" placement="top-end" distance="-24">
-  <zwe-input label="Card code" max-length="3"></zwe-input>
-</zwe-tooltip>`,
-    },
-    {
-      title: 'Disabled buttons',
-      text: 'The tooltip shows with the mouse, but the keyboard can not reach a disabled button. So say it in the page too if people have to know it.',
-      html: `
-<div class="row">
-  <zwe-tooltip text="There is nothing to send yet">
-    <button class="zwe-button --primary" type="button" disabled>Send</button>
+    <span>-10 <zwe-icon name="circle-question-mark"></zwe-icon></span>
   </zwe-tooltip>
 </div>`,
     },
@@ -155,11 +146,24 @@ export default {
     text-align: center;
   }
 </style>
+<zwe-tooltip class="plum" text="We only use it to send your receipt">
+  <span>Why we ask for your email address <zwe-icon name="circle-question-mark"></zwe-icon></span>
+</zwe-tooltip>`,
+    },
+    {
+      title: 'On a button',
+      text: 'This is not a best practice: put an icon with the tooltip next to the button instead. But if a button has one, it shows on touch screens when people touch and hold the button. That does not run the action of the button, so the number only goes up with a tap.',
+      html: `
 <div class="row">
-  <zwe-tooltip class="plum" text="We only use it to send your receipt">
-    <button class="zwe-button --secondary" type="button">Why do you ask?</button>
+  <zwe-tooltip text="Everyone can see how many likes there are">
+    <button class="zwe-button --secondary" type="button" onclick="this.closest('.row').querySelector('output').value++">Like</button>
   </zwe-tooltip>
+  <span>Likes: <output>0</output></span>
 </div>`,
+      code: `
+<zwe-tooltip text="Everyone can see how many likes there are">
+  <button class="zwe-button --secondary" type="button">Like</button>
+</zwe-tooltip>`,
     },
   ],
 
@@ -170,11 +174,12 @@ export default {
   ],
 
   accessibility: [
-    'Screen readers read the text after the name of the element. If a button has no name, the text becomes its name.',
+    'Only use a tooltip for something that needs an explanation or a link to the documentation, and put it on an icon next to that. Buttons and fields that explain themselves need none. Say what people can not do without in the page itself.',
+    'Screen readers read the text after the name of the element. If a button has no name, the text becomes its name, but better give a button with only an icon an `aria-label` and no tooltip.',
     'If the element has its own `aria-describedby` or `aria-description`, screen readers read that instead.',
     'An icon or a text with a tooltip gets a `tabindex`, so that the keyboard can reach it. Screen readers read the text as the name of an icon, or after its `label`.',
     'An icon inside the label of a field is also a part of what screen readers call the field. Put it next to the element if the text is long.',
-    'Touch screens have no hover. There, a tap on an icon or a text shows the tooltip, and fields that people type in show it while they have the focus. Buttons and links never show it, so do not put something in it that people can not do without.',
+    'Touch screens have no hover. There, a tap on an icon or a text shows the tooltip, and fields that people type in show it while they have the focus. A button shows it when people touch and hold it, and that does not run its action. Links never show it, because phones have their own menu there.',
     'With `html`, screen readers get only the text of it. People can go to its links with the Tab key, and Escape brings them back.',
     'A click does not hide the tooltip, but it goes away when the element opens a dialog or its own menu.',
     'The tooltip stays while the pointer is on it, so people who zoom in can read all of it.',

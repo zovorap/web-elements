@@ -193,6 +193,8 @@ export class ZweDatepicker {
   private opener?: HTMLElement;
   /** Whether the focus goes to the calendar when it opens, or stays in the text so that people can go on typing. */
   private shouldEnter = false;
+  /** What people pressed last: `mouse`, `touch` or `pen`. The click itself doesn't tell in every browser. */
+  private pointerType = '';
   private startValue = '';
   /** The value that `text` belongs to. If `value` is another one, code has changed it. */
   private shownValue = '';
@@ -333,6 +335,11 @@ export class ZweDatepicker {
     onLeave(this, event);
   }
 
+  @Listen('pointerdown')
+  onPointerDown(event: PointerEvent) {
+    this.pointerType = event.pointerType;
+  }
+
   @Listen('keydown')
   onKeyDown(event: KeyboardEvent) {
     // The calendar can have used the key already, to go back from the years to the days.
@@ -381,7 +388,7 @@ export class ZweDatepicker {
               }
               value={this.text}
               onInput={event => this.onInput(event as InputEvent)}
-              onClick={event => this.onInputClick(event)}
+              onClick={() => this.onInputClick()}
               onKeyDown={event => this.onInputKeyDown(event)}
               onKeyUp={event => this.onInputKeyUp(event)}
               onBlur={() => this.onBlur()}
@@ -568,10 +575,11 @@ export class ZweDatepicker {
     return text + dateTextService.nextSeparator(format, text, this.isRange);
   }
 
-  private onInputClick(event: MouseEvent) {
-    // Not every browser tells, and none does for a click on the label.
-    const { pointerType } = event as PointerEvent;
+  private onInputClick() {
+    const { pointerType } = this;
+    this.pointerType = '';
 
+    // There is no pointer when code clicks.
     const isMouse = pointerType
       ? pointerType === 'mouse'
       : matchMedia('(hover: hover)').matches;
