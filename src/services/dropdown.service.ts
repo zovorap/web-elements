@@ -11,6 +11,7 @@ type OpenDropdown = {
   anchor: HTMLElement;
   menu: HTMLElement;
   onClose: () => void;
+  canCover: boolean;
 };
 
 /**
@@ -31,10 +32,18 @@ class DropdownService {
     return this.current?.anchor;
   }
 
-  /** `onClose` is called when something else closes the menu: a click next to it, or another menu that opens. */
-  open(anchor: HTMLElement, menu: HTMLElement, onClose: () => void): void {
+  /**
+   * `onClose` is called when something else closes the menu: a click next to it, or another menu that opens.
+   * With `canCover`, the menu goes over the field if it doesn't fit next to it, instead of getting less high.
+   */
+  open(
+    anchor: HTMLElement,
+    menu: HTMLElement,
+    onClose: () => void,
+    { canCover = false } = {},
+  ): void {
     this.current?.onClose();
-    this.current = { anchor, menu, onClose };
+    this.current = { anchor, menu, onClose, canCover };
     menu.style.minInlineSize = '';
     menu.showPopover();
     this.place();
@@ -108,7 +117,7 @@ class DropdownService {
       return;
     }
 
-    const { anchor, menu } = this.current;
+    const { anchor, menu, canCover } = this.current;
     const { style } = menu;
     const field = anchor.getBoundingClientRect();
     const { clientWidth, clientHeight } = document.documentElement;
@@ -118,12 +127,19 @@ class DropdownService {
 
     const below = clientHeight - field.bottom - GAP - EDGE;
     const above = field.top - GAP - EDGE;
-    const isAbove = menu.offsetHeight > below && above > below;
+    const height = menu.offsetHeight;
+    const isAbove = height > below && above > below;
 
-    style.setProperty('--room', `${Math.max(isAbove ? above : below, 0)}px`);
-    style.top = isAbove ? 'auto' : `${field.bottom + GAP}px`;
-    // From the bottom, so that it stays at the field when it gets shorter.
-    style.bottom = isAbove ? `${clientHeight - field.top + GAP}px` : 'auto';
+    if (canCover && height > Math.max(above, below)) {
+      style.setProperty('--room', `${clientHeight - 2 * EDGE}px`);
+      style.top = `${Math.max(clientHeight - height - EDGE, EDGE)}px`;
+      style.bottom = 'auto';
+    } else {
+      style.setProperty('--room', `${Math.max(isAbove ? above : below, 0)}px`);
+      style.top = isAbove ? 'auto' : `${field.bottom + GAP}px`;
+      // From the bottom, so that it stays at the field when it gets shorter.
+      style.bottom = isAbove ? `${clientHeight - field.top + GAP}px` : 'auto';
+    }
 
     const { width } = menu.getBoundingClientRect();
     const isRightToLeft = getComputedStyle(anchor).direction === 'rtl';

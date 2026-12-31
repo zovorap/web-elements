@@ -1,8 +1,10 @@
 import accordion from './accordion.js';
 import busyIndicator from './busy-indicator.js';
 import button from './button.js';
+import calendar from './calendar.js';
 import checkbox from './checkbox.js';
 import checkboxGroup from './checkbox-group.js';
+import datepicker from './datepicker.js';
 import dialog from './dialog.js';
 import icon from './icon.js';
 import input from './input.js';
@@ -24,8 +26,10 @@ export default [
   accordion,
   busyIndicator,
   button,
+  calendar,
   checkbox,
   checkboxGroup,
+  datepicker,
   dialog,
   icon,
   input,

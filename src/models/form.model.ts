@@ -23,7 +23,16 @@ export type ChoiceElement = HTMLElement & {
 
 /** What the form elements check themselves. */
 export type FormErrorType =
-  'required' | 'email' | 'url' | 'min' | 'max' | 'maxLength';
+  | 'required'
+  | 'email'
+  | 'url'
+  | 'min'
+  | 'max'
+  | 'maxLength'
+  | 'date'
+  | 'minDate'
+  | 'maxDate'
+  | 'disabledDate';
 
 /** Something that is wrong with a field, for example what a server answered. */
 export type FormError = {
@@ -56,9 +65,11 @@ export type FormField = {
   problem?: FormErrorType;
   /** Whether people see the problem. */
   isErrorVisible: boolean;
-  min?: number;
-  max?: number;
+  min?: number | string;
+  max?: number | string;
   maxLength?: number;
+  /** What `{min}` and the like become in the texts for errors, if that is not the property itself. */
+  errorValues?: Record<string, string>;
 };
 
 /** A field with a label and a box, as far as the code that all of them share needs to know it. */
@@ -76,6 +87,8 @@ export type FieldElement = FormField & {
 /** A field that people type in. */
 export type TextFieldElement = FieldElement & {
   value: string;
+  min?: number;
+  max?: number;
   hasCounter: boolean;
   isReadonly: boolean;
 };

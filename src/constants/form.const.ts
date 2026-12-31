@@ -8,6 +8,10 @@ export const ERROR_MESSAGES: Record<FormErrorType, string> = {
   min: 'Enter {min} or more.',
   max: 'Enter {max} or less.',
   maxLength: 'Use at most {maxLength} characters.',
+  date: 'Enter an existing date, as {format}.',
+  minDate: 'Choose {min} or later.',
+  maxDate: 'Choose {max} or earlier.',
+  disabledDate: 'This date is not available.',
 };
 
 /** What the browser calls them. */
@@ -18,4 +22,8 @@ export const VALIDITY_FLAGS: Record<FormErrorType, keyof ValidityStateFlags> = {
   min: 'rangeUnderflow',
   max: 'rangeOverflow',
   maxLength: 'tooLong',
+  date: 'badInput',
+  minDate: 'rangeUnderflow',
+  maxDate: 'rangeOverflow',
+  disabledDate: 'customError',
 };

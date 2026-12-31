@@ -8,8 +8,12 @@ function problemText(field: FormField, problem: FormErrorType) {
   const text =
     field.errorMessages?.[problem] ?? formService.errorMessages[problem] ?? '';
 
-  return text.replace(/\{(min|max|maxLength)\}/g, (_, name) =>
-    String(field[name as 'min' | 'max' | 'maxLength'] ?? ''),
+  return text.replace(/\{(min|max|maxLength|format)\}/g, (_, name) =>
+    String(
+      field.errorValues?.[name] ??
+        field[name as 'min' | 'max' | 'maxLength'] ??
+        '',
+    ),
   );
 }
 

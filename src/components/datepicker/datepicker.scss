@@ -1,0 +1,71 @@
+/**
+ * @prop --zwe-datepicker-border-color: Color of the border. The `filled` variant has none.
+ * @prop --zwe-datepicker-active-border-color: Color of the border while the field is hovered or has the focus. Only with the focus in the `filled` variant.
+ * @prop --zwe-datepicker-background: Background of the field. The `filled` variant has a light one by default.
+ */
+
+@use "@components/_internal/field/field";
+@use "@styles/choice/choice";
+@use "@theme/tokens";
+
+@include field.field(datepicker);
+
+.form {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.clear {
+  @include field.clear;
+}
+
+.toggle {
+  @include field.clear;
+
+  &:focus-visible {
+    outline: 2px solid field.active-border-color(datepicker);
+  }
+
+  &:disabled {
+    background: none;
+    cursor: inherit;
+  }
+}
+
+// A popover, which the browser hides until `dropdownService` opens it. The service also sets the position and --room,
+// the height that is free.
+.popup {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 1rem);
+  max-block-size: var(--room);
+  margin: 0;
+  padding: tokens.space(2);
+  border: 1px solid tokens.$color-border;
+  border-radius: choice.$button-radius;
+  outline: none;
+  background-color: var(--zwe-color-background, Canvas);
+  color: var(--zwe-color-text, CanvasText);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  box-shadow: tokens.$shadow-raised;
+
+  &:popover-open {
+    animation: appear tokens.$duration ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup:popover-open {
+    animation: none;
+  }
+}

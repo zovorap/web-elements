@@ -11,8 +11,10 @@ Try them on the [demo page](https://webelements.web.app).
 | Accordion      | `zwe-accordion`, `zwe-accordion-item` |
 | Busy indicator | `zwe-busy-indicator`                  |
 | Button         | CSS class `zwe-button`                |
+| Calendar       | `zwe-calendar`                        |
 | Checkbox       | `zwe-checkbox`                        |
 | Checkbox group | `zwe-checkbox-group`                  |
+| Datepicker     | `zwe-datepicker`                      |
 | Dialog         | `zwe-dialog`                          |
 | Icon           | `zwe-icon`                            |
 | Radio group    | `zwe-radio-group`, `zwe-radio-button` |
@@ -346,6 +348,32 @@ The `value` of a select is a string, and an empty one means that nothing is sele
 
 Selects follow the same `variant` and `formService.configure({ fieldVariant })` as inputs.
 
+## Dates
+
+```html
+<zwe-datepicker name="arrival" label="Arrival" min="2026-12-01" is-required></zwe-datepicker>
+<zwe-datepicker name="holiday" label="Holiday" is-range></zwe-datepicker>
+```
+
+People type a date, or choose it from a calendar. It opens when people click in the field or go there with the Tab key, and they can go on typing. It doesn't open when code moves the focus. With `should-stay-closed-on-focus`, only the button in the field and the arrow down key open it. On touch screens, only the button does, because the keyboard also opens there. `zwe-calendar` is the same calendar on the page itself, without a field. With `variant="small"`, it takes less room, but on touch screens the days keep their size.
+
+**Value:** always `yyyy-mm-dd`, whatever the language is, and without a time or a time zone. So the 31st of December is `2026-12-31` everywhere. With `is-range`, it is two dates with a slash in between: `2026-12-24/2026-12-31`. It is empty as long as the text is not an existing date. A value with a time, such as `2026-12-31T10:00:00Z`, is not a date, so cut that off yourself, in the time zone that you need.
+
+**Typing:** the separators come by themselves. Other ones, or none, also work, and so does `yyyy-mm-dd`. A year of two digits becomes one between 79 years ago and 20 years from now.
+
+**Language:** the order of the day, the month and the year, the names and the first day of the week come from the `lang` of the page. If that has no region, such as `en`, the region comes from the browser. `locale` and `first-day-of-week` change that.
+
+**Limits:** `min`, `max` and `disabled-dates` turn dates off. From code, `disabledDates` can also be a list or a function:
+
+```js
+const datepicker = document.querySelector('zwe-datepicker');
+
+datepicker.disabledDates = date => [0, 6].includes(new Date(date).getUTCDay());
+datepicker.addEventListener('zweChange', event => save(event.detail.value));
+```
+
+In a range, only the first and the last day have to be possible. `zweInput` and `zweChange` fire as in inputs. A calendar only has `zweChange`. For the look, a datepicker follows the same `variant` and `formService.configure({ fieldVariant })` as inputs.
+
 ## Errors in forms
 
 All form elements show their errors below them, in the same way in every browser. An error shows up when people leave the element or try to send the form, and goes away when the value is right. After a failed submit, the focus goes to the first one.
@@ -363,7 +391,7 @@ formService.configure({
 });
 ```
 
-The names are `required`, `email`, `url`, `min`, `max` and `maxLength`. For one element, set its `errorMessages` property to the same kind of object.
+The names are `required`, `email`, `url`, `min`, `max` and `maxLength`. Datepickers use `date`, `minDate`, `maxDate` and `disabledDate`, where `{format}` is the order to type in. For one element, set its `errorMessages` property to the same kind of object.
 
 To show your own errors, such as the answer of a server, set `errors`: a text, or a list with a `type` and a `message` for each. A text for that type in `errorMessages` wins over the `message`. They stay until you remove them, and don't stop the form from being sent.
 
@@ -766,7 +794,7 @@ Fields read their default look from `formService`, with `variant` on top. A new 
 
 | Folder         | What it is                        | Used by                  |
 | -------------- | --------------------------------- | ------------------------ |
-| `field`        | The label, the box and the errors | The next two             |
+| `field`        | The label, the box and the errors | The next two, datepicker |
 | `text-field`   | A field that people type in       | Inputs and textareas     |
 | `select-field` | The closed field with its menu    | Selects and multiselects |
 | `dropdown`     | A menu at a field or a button     | `select-field` and tabs  |
@@ -777,6 +805,8 @@ While a dialog is open, the browser blocks everything outside it. `dialogLayerSe
 Services, utils and `src/index.ts` don't import from `src/components`. `src/utils` only holds plain functions.
 
 Something that shows next to an element, such as a menu or a tooltip, keeps its place with `src/utils/follow-element.ts`. Tooltips and popovers find that place with `src/utils/place-beside.ts`. `src/services/popover.service.ts` knows which popovers are open, and closes them. It is only for the elements, so the package doesn't export it.
+
+`src/utils/date.ts` calculates with dates as `yyyy-mm-dd` texts, so time zones and the change of the clock don't matter. It also checks limits, and knows what depends on the language, with `Intl` of the browser. Use it instead of a library.
 
 An element that needs a menu, such as an autocomplete, renders `DropdownMenu`, includes the mixin in `dropdown.scss`, and opens and closes the menu with `src/services/dropdown.service.ts`. For a button instead of a field, set its `role` to `menu`.
 
