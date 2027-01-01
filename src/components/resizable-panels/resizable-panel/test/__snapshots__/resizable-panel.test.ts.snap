@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches the snapshot > the last one 1`] = `
+<zwe-resizable-panel class="hydrated" style="box-sizing: content-box; padding-inline-end: 0px; flex: 60 1 0px; min-inline-size: 5rem; max-inline-size: none;">
+  <mock:shadow-root>
+    <div id="content" part="content" class="content">
+      <slot></slot>
+    </div>
+  </mock:shadow-root>
+  Other
+</zwe-resizable-panel>
+`;
+
+exports[`matches the snapshot > with a divider 1`] = `
+<zwe-resizable-panel label="First" size="40%" class="hydrated" style="box-sizing: content-box; padding-inline-end: var(--divider-size); flex: 40 1 0px; min-inline-size: 5rem; max-inline-size: none;">
+  <mock:shadow-root>
+    <div id="content" part="content" class="content">
+      <slot></slot>
+    </div>
+    <div part="divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize First" aria-controls="content" aria-valuenow="40" aria-valuemin="13" aria-valuemax="87">
+      <span part="handle" class="handle"></span>
+    </div>
+  </mock:shadow-root>
+  Text
+</zwe-resizable-panel>
+`;

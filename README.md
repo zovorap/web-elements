@@ -6,29 +6,30 @@ Library of web elements. They are accessible custom elements built with [Stencil
 
 Try them on the [demo page](https://webelements.web.app).
 
-| Element        | Tags                                  |
-| -------------- | ------------------------------------- |
-| Accordion      | `zwe-accordion`, `zwe-accordion-item` |
-| Busy indicator | `zwe-busy-indicator`                  |
-| Button         | CSS class `zwe-button`                |
-| Calendar       | `zwe-calendar`                        |
-| Checkbox       | `zwe-checkbox`                        |
-| Checkbox group | `zwe-checkbox-group`                  |
-| Datepicker     | `zwe-datepicker`                      |
-| Dialog         | `zwe-dialog`                          |
-| Icon           | `zwe-icon`                            |
-| Radio group    | `zwe-radio-group`, `zwe-radio-button` |
-| Input          | `zwe-input`                           |
-| Message        | `zwe-message`                         |
-| Multiselect    | `zwe-multiselect`                     |
-| Pill           | `zwe-pill`                            |
-| Popover        | `zwe-popover`                         |
-| Select         | `zwe-select`                          |
-| Tabs           | `zwe-tabs`, `zwe-tab`                 |
-| Textarea       | `zwe-textarea`                        |
-| Toast          | `zwe-toast`                           |
-| Toggle         | `zwe-toggle`                          |
-| Tooltip        | `zwe-tooltip`                         |
+| Element          | Tags                                          |
+| ---------------- | --------------------------------------------- |
+| Accordion        | `zwe-accordion`, `zwe-accordion-item`         |
+| Busy indicator   | `zwe-busy-indicator`                          |
+| Button           | CSS class `zwe-button`                        |
+| Calendar         | `zwe-calendar`                                |
+| Checkbox         | `zwe-checkbox`                                |
+| Checkbox group   | `zwe-checkbox-group`                          |
+| Datepicker       | `zwe-datepicker`                              |
+| Dialog           | `zwe-dialog`                                  |
+| Icon             | `zwe-icon`                                    |
+| Radio group      | `zwe-radio-group`, `zwe-radio-button`         |
+| Input            | `zwe-input`                                   |
+| Message          | `zwe-message`                                 |
+| Multiselect      | `zwe-multiselect`                             |
+| Pill             | `zwe-pill`                                    |
+| Popover          | `zwe-popover`                                 |
+| Resizable panels | `zwe-resizable-panels`, `zwe-resizable-panel` |
+| Select           | `zwe-select`                                  |
+| Tabs             | `zwe-tabs`, `zwe-tab`                         |
+| Textarea         | `zwe-textarea`                                |
+| Toast            | `zwe-toast`                                   |
+| Toggle           | `zwe-toggle`                                  |
+| Tooltip          | `zwe-tooltip`                                 |
 
 ## Use
 
@@ -800,6 +801,40 @@ A pill only shows something, so people can't click it, select it or remove it. F
 Keep it to one or two words. It stays on one line, and a text that doesn't fit is cut off. It has the same size everywhere, also in a large heading, and is never bold. The size is in `rem`, so it follows the text size that people set in their browser. To change it, use `::part(pill)`. If your headings have their own font, set `--zwe-font-family`, so that a pill in a heading doesn't use it.
 
 Change the colors of a type with `--zwe-pill-success-color` and `--zwe-pill-success-background`, for example. With only a color, the background is a light tint of it.
+
+## Resizable panels
+
+Two or more panels with dividers between them, which people move with a mouse, a finger or the keyboard:
+
+```html
+<zwe-resizable-panels>
+  <zwe-resizable-panel label="Folders" size="240px" min-size="160px" max-size="400px">…</zwe-resizable-panel>
+  <zwe-resizable-panel label="Messages">…</zwe-resizable-panel>
+  <zwe-resizable-panel label="Preview" size="40%" min-size="25%">…</zwe-resizable-panel>
+</zwe-resizable-panels>
+```
+
+The element is as high as what it is in, and each panel scrolls by itself. With `orientation="column"`, the panels are below each other. The element then needs a height, such as one you set in CSS. Make it clearly more than the smallest sizes together, or there is nothing to resize. For both directions at once, put one element inside a panel of another.
+
+**Sizes:** `size` is where a panel starts. A percentage follows the room, and any other CSS size, such as `240px` or `20rem`, stays the same when the window changes. A number without a unit is in pixels. Percentages are shares of what those fixed panels leave. Panels without a `size` share the rest. If all panels are fixed, the last one fills the room anyway. `min-size` (`5rem` by default) and `max-size` are the limits, and their percentages are of the whole element. When a panel can't get any smaller, the divider pushes the one behind it.
+
+**Narrow screens:** when the element is narrower than `stack-below` (480 pixels), or when the smallest sizes don't fit, the panels of a row are stacked at their own height, and can't be resized. What counts is the width of the element, not the one of the screen. `stack-below="0"` only looks at the smallest sizes.
+
+`zweResize` fires after people resize something, and not for changes from code. `size` changes along, so you can save the sizes and set them again later:
+
+```js
+const panels = document.querySelector('zwe-resizable-panels');
+
+panels.addEventListener('zweResize', event => save(event.detail.sizes));
+
+load()?.forEach((size, index) => {
+  panels.children[index].size = size;
+});
+```
+
+A double-click on a divider brings back the sizes that you set. From code, you can add and remove panels at any time, or hide one with the `hidden` attribute, for example with a button. Its divider goes too, and the others take its room.
+
+Give each panel a `label`, because screen readers call the divider after it "Resize Folders", for example. Translate that with `divider-label="Breedte van {label}"`.
 
 ## Icons
 

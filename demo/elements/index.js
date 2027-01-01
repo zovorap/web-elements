@@ -13,6 +13,7 @@ import multiselect from './multiselect.js';
 import pill from './pill.js';
 import popover from './popover.js';
 import radioGroup from './radio-group.js';
+import resizablePanels from './resizable-panels.js';
 import select from './select.js';
 import tabs from './tabs.js';
 import textarea from './textarea.js';
@@ -39,6 +40,7 @@ export default [
   pill,
   popover,
   radioGroup,
+  resizablePanels,
   select,
   tabs,
   textarea,

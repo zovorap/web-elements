@@ -44,6 +44,7 @@ export type {
   PopoverPlacement,
 } from './models/popover.model';
 export type { RadioGroupChangeDetail } from './models/radio-group.model';
+export type { ResizablePanelsResizeDetail } from './models/resizable-panels.model';
 export type {
   MultiselectChangeDetail,
   SelectChangeDetail,

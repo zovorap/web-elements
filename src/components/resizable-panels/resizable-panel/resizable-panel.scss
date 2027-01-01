@@ -1,0 +1,137 @@
+@use "@theme/tokens";
+
+:host {
+  position: relative;
+  display: grid;
+  // So that content that is too large scrolls instead of making the panel larger.
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  font-family: tokens.$font-family;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.content {
+  position: relative;
+  // Read here, so that it can also be set on one panel.
+  padding: var(--zwe-resizable-panels-padding, 0);
+  overflow: auto;
+}
+
+.handle {
+  position: absolute;
+  // Counts from the line, so that it is always in the middle of it.
+  inset-block-start: calc(50% - var(--handle-length) / 2);
+  inset-inline-start: calc(var(--line-start) - var(--handle-edge));
+  inline-size: calc(var(--line-size) + 2 * var(--handle-edge));
+  block-size: var(--handle-length);
+  border-radius: 1rem;
+  background-color: var(--grip);
+  transition: background-color tokens.$duration;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+.divider {
+  // How far people can be next to it and still grab it.
+  --reach: 2px;
+  // The parent sets the sizes, in whole pixels of the screen.
+  --line-start: calc(50% - var(--line-size) / 2);
+  --line: var(--divider-color);
+  --grip: var(--handle-color);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  // Above the next panel.
+  z-index: 1;
+  inline-size: var(--divider-size);
+  outline: none;
+  cursor: col-resize;
+  // Otherwise a finger scrolls the page.
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+
+  // The line.
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--line-start);
+    inline-size: var(--line-size);
+    background-color: var(--line);
+    transition: background-color tokens.$duration;
+  }
+
+  // The area to grab, which is wider than what people see.
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(-1 * var(--reach));
+  }
+
+  &.--column {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: var(--divider-size);
+    cursor: row-resize;
+
+    &::before {
+      inset-block: var(--line-start) auto;
+      inset-inline: 0;
+      inline-size: auto;
+      block-size: var(--line-size);
+    }
+
+    &::after {
+      inset-block: calc(-1 * var(--reach));
+      inset-inline: 0;
+    }
+
+    .handle {
+      inset-block-start: calc(var(--line-start) - var(--handle-edge));
+      inset-inline-start: calc(50% - var(--handle-length) / 2);
+      inline-size: var(--handle-length);
+      block-size: calc(var(--line-size) + 2 * var(--handle-edge));
+    }
+  }
+
+  &.--fixed {
+    cursor: auto;
+    touch-action: auto;
+
+    &::after,
+    .handle {
+      display: none;
+    }
+  }
+
+  &:focus-visible .handle {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+
+  &.--active {
+    --line: var(--active-color);
+    --grip: var(--active-color);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(.--fixed) {
+      --line: var(--active-color);
+      --grip: var(--active-color);
+    }
+  }
+
+  @media (pointer: coarse) {
+    --reach: 12px;
+  }
+}
