@@ -196,6 +196,14 @@ export class ZweResizablePanels {
     );
   }
 
+  /** Otherwise the divider gets the focus, and the next arrow key moves it. */
+  @Listen('mousedown', { passive: false })
+  onMouseDown(event: MouseEvent) {
+    if (this.dividerAt(event).divider) {
+      event.preventDefault();
+    }
+  }
+
   @Listen('dblclick')
   onDoubleClick(event: MouseEvent) {
     if (!this.dividerAt(event).divider) {
