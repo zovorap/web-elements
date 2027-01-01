@@ -68,8 +68,14 @@ $duration-dots: var(--zwe-busy-indicator-duration, 1s);
   }
 }
 
+// The browser rounds the edges of each box to pixels of the screen. So all circles and dots get the same box,
+// and only `scale` and `translate` make them different. Otherwise they would not stay centered or evenly spaced.
 .animation {
   flex: none;
+  display: grid;
+  place-items: center;
+  // Stands in a line of text like an icon. Otherwise the line would align with the bottom of the dots.
+  contain: layout;
   inline-size: 1em;
   block-size: 1em;
   color: var(--zwe-busy-indicator-color, tokens.$color-accent);
@@ -82,13 +88,15 @@ $duration-dots: var(--zwe-busy-indicator-duration, 1s);
   }
 }
 
+.animation > * {
+  grid-area: 1 / 1;
+}
+
 // Two circles that turn in opposite directions. The lines are in the icon's own unit, 1/24 of its size.
 .--spinner {
   // The outer line is a twentieth of the circle's width, and the inner one three quarters of that.
   --outer-line: 0.95;
   --inner-line: 1.26;
-  display: grid;
-  place-items: center;
 
   // At the size of text, such thin lines would be hard to see.
   .--inline & {
@@ -97,13 +105,12 @@ $duration-dots: var(--zwe-busy-indicator-duration, 1s);
   }
 
   > * {
-    grid-area: 1 / 1;
     stroke-width: var(--outer-line);
     animation: spin $duration-spinner linear infinite;
   }
 
   > .inner {
-    font-size: 0.55em;
+    scale: 0.55;
     stroke-width: var(--inner-line);
     opacity: 0.55;
     animation-duration: calc(#{$duration-spinner} * 0.75);
@@ -112,9 +119,12 @@ $duration-dots: var(--zwe-busy-indicator-duration, 1s);
 }
 
 .--dots {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  // From the center of one dot to the next, so that the outer ones touch the edges: (1em - 0.26em) / 2.
+  --step: 0.37em;
+
+  &:dir(rtl) {
+    --step: -0.37em;
+  }
 
   > * {
     inline-size: 0.26em;
@@ -126,11 +136,16 @@ $duration-dots: var(--zwe-busy-indicator-duration, 1s);
     animation: pulse $duration-dots ease-in-out infinite both;
   }
 
+  > :first-child {
+    translate: calc(-1 * var(--step));
+  }
+
   > :nth-child(2) {
     animation-delay: calc(#{$duration-dots} * 0.15);
   }
 
   > :nth-child(3) {
+    translate: var(--step);
     animation-delay: calc(#{$duration-dots} * 0.3);
   }
 }

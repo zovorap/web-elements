@@ -155,6 +155,58 @@ describe('placement', () => {
   });
 });
 
+describe('alignment', () => {
+  // The browser rounds each box to pixels of the screen, so only the same box gives the same center.
+  it.each(['spinner', 'dots'])(
+    'gives all moving parts the same box: %s',
+    async type => {
+      const { find } = await mount(
+        `<zwe-busy-indicator is-busy delay="0" type="${type}"></zwe-busy-indicator>`,
+      );
+      const boxes = [...find('.animation')!.children].map(part => {
+        const { offsetLeft, offsetTop, offsetWidth, offsetHeight } =
+          part as HTMLElement;
+
+        return [offsetLeft, offsetTop, offsetWidth, offsetHeight];
+      });
+
+      expect(boxes.length).toBeGreaterThan(1);
+      expect(new Set(boxes.map(String)).size).toBe(1);
+    },
+  );
+
+  it.each(['spinner', 'dots'])(
+    'is as high in a line of text as an icon: %s',
+    async type => {
+      const { find } = await mount(
+        `<p><zwe-icon name="check"></zwe-icon> Text <zwe-busy-indicator is-busy delay="0" placement="inline" type="${type}"></zwe-busy-indicator></p>`,
+      );
+      const icon = root.querySelector('zwe-icon')!.getBoundingClientRect();
+      const animation = find('.animation')!.getBoundingClientRect();
+
+      expect(animation.top).toBeCloseTo(icon.top, 1);
+      expect(animation.height).toBeCloseTo(icon.height, 1);
+    },
+  );
+
+  it.each([
+    ['ltr', 1],
+    ['rtl', -1],
+  ])('spaces the dots evenly in reading order: %s', async (dir, sign) => {
+    const { find } = await mount(
+      `<div dir="${dir}"><zwe-busy-indicator is-busy delay="0" type="dots" style="--zwe-busy-indicator-size: 100px"></zwe-busy-indicator></div>`,
+    );
+    const centers = [...find('.animation')!.children].map(dot => {
+      const { left, width } = dot.getBoundingClientRect();
+
+      return left + width / 2;
+    });
+
+    expect(centers[1] - centers[0]).toBeCloseTo(37 * sign, 1);
+    expect(centers[2] - centers[1]).toBeCloseTo(37 * sign, 1);
+  });
+});
+
 describe('style', () => {
   it('uses the accent color of the theme', async () => {
     const { find } = await mount(
