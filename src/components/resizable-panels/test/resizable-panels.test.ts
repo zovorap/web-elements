@@ -322,6 +322,56 @@ describe('the keyboard', () => {
   });
 });
 
+describe('the focus', () => {
+  const INPUT_BEFORE = `<zwe-resizable-panel><input></zwe-resizable-panel>${panelsWith('', '')}`;
+
+  it.each(['click', 'dblClick', 'dragAndDrop'] as const)(
+    'stays where it was after: %s',
+    async action => {
+      const { divider, widths, panels } = await mount(INPUT_BEFORE);
+      const input = root.querySelector('input')!;
+      input.focus();
+
+      if (action === 'dragAndDrop') {
+        await userEvent.dragAndDrop(divider(0), panels()[1]);
+      } else {
+        await userEvent[action](divider(0));
+      }
+
+      await settle();
+      expect(document.activeElement).toBe(input);
+      const after = widths();
+      // Only a real drag moves the divider, and then the keyboard must not.
+      expect(after[0] !== 200).toBe(action === 'dragAndDrop');
+      await userEvent.keyboard('{ArrowRight}');
+      await settle();
+      expect(widths()).toEqual(after);
+    },
+  );
+
+  it('does not go to a divider when nothing had it', async () => {
+    const { divider } = await mount();
+    await userEvent.click(divider(0));
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('still goes to the content that people click', async () => {
+    await mount(INPUT_BEFORE);
+    await userEvent.click(root.querySelector('input')!);
+    expect(document.activeElement).toBe(root.querySelector('input'));
+  });
+
+  it('stays on a divider that people reached with the keyboard', async () => {
+    const { divider, widths } = await mount(INPUT_BEFORE);
+    root.querySelector('input')!.focus();
+    await userEvent.keyboard('{Tab}');
+    await userEvent.click(divider(0));
+    await userEvent.keyboard('{ArrowRight}');
+    await settle();
+    expect(widths()).toEqual([216, 184, 200]);
+  });
+});
+
 describe('the handle', () => {
   it.each(['row', 'column'])(
     'is in the middle of the line at every position, in a %s',
