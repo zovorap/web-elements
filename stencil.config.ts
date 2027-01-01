@@ -2,6 +2,7 @@ import type { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
 import { sassImporter } from './scripts/aliases.mjs';
 import { appStyles } from './scripts/app-styles.mjs';
+import { componentFiles } from './scripts/component-files.mjs';
 import { entry } from './scripts/entry.mjs';
 import { inlineStyles } from './scripts/inline-styles.mjs';
 import { singleModules } from './scripts/single-modules.mjs';
@@ -16,7 +17,9 @@ export const config: Config = {
   extras: { addGlobalStyleToComponents: false },
   outputTargets: [
     // Lazy-loaded build: one script tag registers every element. Stencil reads the loader path from dist.
-    { type: 'dist', esmLoaderPath: '../loader' },
+    // Without a collection, which is the source for other Stencil apps to build themselves. Our class fields don't
+    // work that way, and such an app would use it for every import. Now it uses the built elements, like any other app.
+    { type: 'dist', esmLoaderPath: '../loader', collectionDir: null },
     // One importable module per element, for bundlers.
     {
       type: 'dist-custom-elements',
@@ -29,6 +32,8 @@ export const config: Config = {
     appStyles,
     // Makes dist/main.js, which npm users import services such as toastService from.
     entry,
+    // Makes components/, for build tools that don't read `exports` in package.json.
+    componentFiles,
     { type: 'docs-readme', footer: '' },
     // Read by the demo page to build its reference tables and controls.
     { type: 'docs-json', file: 'demo/generated/docs.json' },

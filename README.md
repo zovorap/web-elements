@@ -49,6 +49,8 @@ import '@zovorap/web-elements/components/zwe-accordion-item.js';
 </zwe-accordion>
 ```
 
+In a [Stencil](https://stenciljs.com) app, put the imports in the file that `globalScript` in `stencil.config.ts` points to.
+
 Without a build step, one script tag loads elements when the page uses them:
 
 ```html
