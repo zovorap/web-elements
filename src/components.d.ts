@@ -23,6 +23,7 @@ import { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOption
 import { PillType } from "./models/pill.model";
 import { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
 import { RadioGroupChangeDetail } from "./models/radio-group.model";
+import { ResizablePanelsResizeDetail } from "./models/resizable-panels.model";
 import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
@@ -45,6 +46,7 @@ export { MultiselectChangeDetail, SelectChangeDetail, SelectOption, SelectOption
 export { PillType } from "./models/pill.model";
 export { PopoverBeforeCloseDetail, PopoverClosedBy, PopoverCloseDetail, PopoverPlacement } from "./models/popover.model";
 export { RadioGroupChangeDetail } from "./models/radio-group.model";
+export { ResizablePanelsResizeDetail } from "./models/resizable-panels.model";
 export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
@@ -900,6 +902,82 @@ export namespace Components {
         "variant": ChoiceVariant;
     }
     /**
+     * One panel of `zwe-resizable-panels`. Content that doesn't fit scrolls inside it.
+     */
+    interface ZweResizablePanel {
+        /**
+          * @default ''
+         */
+        "dividerLabel": string;
+        /**
+          * @default 100
+         */
+        "dividerMax": number;
+        /**
+          * @default 0
+         */
+        "dividerMin": number;
+        /**
+          * @default 0
+         */
+        "dividerNow": number;
+        /**
+          * @default '1 1 0px'
+         */
+        "flex": string;
+        /**
+          * @default false
+         */
+        "hasDivider": boolean;
+        /**
+          * @default false
+         */
+        "isStacked": boolean;
+        /**
+          * What the panel is, such as “Orders”. Only for the name of the divider after it, which screen readers announce.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * How large people can make it, such as `400px` or `50%`.
+         */
+        "maxSize"?: string;
+        /**
+          * How small people can make it, such as `200px` or `25%`.
+          * @default '5rem'
+         */
+        "minSize": string;
+        /**
+          * @default 'row'
+         */
+        "orientation": Orientation;
+        /**
+          * The width, or the height in a column. It changes when people resize the panel. A percentage such as `30%` follows the room, and a size such as `300px` or `20rem` stays the same. A number without a unit is in pixels. Panels without a size share what is left.
+         */
+        "size"?: string;
+    }
+    /**
+     * Two or more panels next to each other or below each other, with dividers between them that people can move.
+     * When there is too little room, the panels are below each other at their own height, without resizing.
+     */
+    interface ZweResizablePanels {
+        /**
+          * What screen readers call a divider. `{label}` is the `label` of the panel before it.
+          * @default 'Resize {label}'
+         */
+        "dividerLabel": string;
+        /**
+          * Whether the panels are next to each other (`row`) or below each other (`column`). A column needs a height.
+          * @default 'row'
+         */
+        "orientation": Orientation;
+        /**
+          * Stacks the panels of a row when the element is narrower than this many pixels. With 0, only when their smallest sizes don't fit.
+          * @default 480
+         */
+        "stackBelow": number;
+    }
+    /**
      * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
      * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
      */
@@ -1273,6 +1351,14 @@ export interface ZweRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweRadioGroupElement;
 }
+export interface ZweResizablePanelCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweResizablePanelElement;
+}
+export interface ZweResizablePanelsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLZweResizablePanelsElement;
+}
 export interface ZweSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLZweSelectElement;
@@ -1576,6 +1662,47 @@ declare global {
         prototype: HTMLZweRadioGroupElement;
         new (): HTMLZweRadioGroupElement;
     };
+    interface HTMLZweResizablePanelElementEventMap {
+        "zwePanelUpdate": void;
+    }
+    /**
+     * One panel of `zwe-resizable-panels`. Content that doesn't fit scrolls inside it.
+     */
+    interface HTMLZweResizablePanelElement extends Components.ZweResizablePanel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweResizablePanelElementEventMap>(type: K, listener: (this: HTMLZweResizablePanelElement, ev: ZweResizablePanelCustomEvent<HTMLZweResizablePanelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweResizablePanelElementEventMap>(type: K, listener: (this: HTMLZweResizablePanelElement, ev: ZweResizablePanelCustomEvent<HTMLZweResizablePanelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweResizablePanelElement: {
+        prototype: HTMLZweResizablePanelElement;
+        new (): HTMLZweResizablePanelElement;
+    };
+    interface HTMLZweResizablePanelsElementEventMap {
+        "zweResize": ResizablePanelsResizeDetail;
+    }
+    /**
+     * Two or more panels next to each other or below each other, with dividers between them that people can move.
+     * When there is too little room, the panels are below each other at their own height, without resizing.
+     */
+    interface HTMLZweResizablePanelsElement extends Components.ZweResizablePanels, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLZweResizablePanelsElementEventMap>(type: K, listener: (this: HTMLZweResizablePanelsElement, ev: ZweResizablePanelsCustomEvent<HTMLZweResizablePanelsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLZweResizablePanelsElementEventMap>(type: K, listener: (this: HTMLZweResizablePanelsElement, ev: ZweResizablePanelsCustomEvent<HTMLZweResizablePanelsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLZweResizablePanelsElement: {
+        prototype: HTMLZweResizablePanelsElement;
+        new (): HTMLZweResizablePanelsElement;
+    };
     interface HTMLZweSelectElementEventMap {
         "zweChange": SelectChangeDetail;
     }
@@ -1736,6 +1863,8 @@ declare global {
         "zwe-popover": HTMLZwePopoverElement;
         "zwe-radio-button": HTMLZweRadioButtonElement;
         "zwe-radio-group": HTMLZweRadioGroupElement;
+        "zwe-resizable-panel": HTMLZweResizablePanelElement;
+        "zwe-resizable-panels": HTMLZweResizablePanelsElement;
         "zwe-select": HTMLZweSelectElement;
         "zwe-tab": HTMLZweTabElement;
         "zwe-tabs": HTMLZweTabsElement;
@@ -2711,6 +2840,87 @@ declare namespace LocalJSX {
         "variant"?: ChoiceVariant;
     }
     /**
+     * One panel of `zwe-resizable-panels`. Content that doesn't fit scrolls inside it.
+     */
+    interface ZweResizablePanel {
+        /**
+          * @default ''
+         */
+        "dividerLabel"?: string;
+        /**
+          * @default 100
+         */
+        "dividerMax"?: number;
+        /**
+          * @default 0
+         */
+        "dividerMin"?: number;
+        /**
+          * @default 0
+         */
+        "dividerNow"?: number;
+        /**
+          * @default '1 1 0px'
+         */
+        "flex"?: string;
+        /**
+          * @default false
+         */
+        "hasDivider"?: boolean;
+        /**
+          * @default false
+         */
+        "isStacked"?: boolean;
+        /**
+          * What the panel is, such as “Orders”. Only for the name of the divider after it, which screen readers announce.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * How large people can make it, such as `400px` or `50%`.
+         */
+        "maxSize"?: string;
+        /**
+          * How small people can make it, such as `200px` or `25%`.
+          * @default '5rem'
+         */
+        "minSize"?: string;
+        "onZwePanelUpdate"?: (event: ZweResizablePanelCustomEvent<void>) => void;
+        /**
+          * @default 'row'
+         */
+        "orientation"?: Orientation;
+        /**
+          * The width, or the height in a column. It changes when people resize the panel. A percentage such as `30%` follows the room, and a size such as `300px` or `20rem` stays the same. A number without a unit is in pixels. Panels without a size share what is left.
+         */
+        "size"?: string;
+    }
+    /**
+     * Two or more panels next to each other or below each other, with dividers between them that people can move.
+     * When there is too little room, the panels are below each other at their own height, without resizing.
+     */
+    interface ZweResizablePanels {
+        /**
+          * What screen readers call a divider. `{label}` is the `label` of the panel before it.
+          * @default 'Resize {label}'
+         */
+        "dividerLabel"?: string;
+        /**
+          * Fires after a person resizes panels, not after a change from code. While dragging, it waits until the end. It doesn't bubble.
+         */
+        "onZweResize"?: (event: ZweResizablePanelsCustomEvent<ResizablePanelsResizeDetail>) => void;
+        /**
+          * Whether the panels are next to each other (`row`) or below each other (`column`). A column needs a height.
+          * @default 'row'
+         */
+        "orientation"?: Orientation;
+        /**
+          * Stacks the panels of a row when the element is narrower than this many pixels. With 0, only when their smallest sizes don't fit.
+          * @default 480
+         */
+        "stackBelow"?: number;
+    }
+    /**
      * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
      * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.
      */
@@ -3271,6 +3481,25 @@ declare namespace LocalJSX {
         "isRequired": boolean;
         "errors": string | FormError[];
     }
+    interface ZweResizablePanelAttributes {
+        "size": string;
+        "minSize": string;
+        "maxSize": string;
+        "label": string;
+        "flex": string;
+        "orientation": Orientation;
+        "isStacked": boolean;
+        "hasDivider": boolean;
+        "dividerLabel": string;
+        "dividerNow": number;
+        "dividerMin": number;
+        "dividerMax": number;
+    }
+    interface ZweResizablePanelsAttributes {
+        "orientation": Orientation;
+        "stackBelow": number;
+        "dividerLabel": string;
+    }
     interface ZweSelectAttributes {
         "label": string;
         "tooltip": string | LabelTooltipOptions;
@@ -3359,6 +3588,8 @@ declare namespace LocalJSX {
         "zwe-popover": Omit<ZwePopover, keyof ZwePopoverAttributes> & { [K in keyof ZwePopover & keyof ZwePopoverAttributes]?: ZwePopover[K] } & { [K in keyof ZwePopover & keyof ZwePopoverAttributes as `attr:${K}`]?: ZwePopoverAttributes[K] } & { [K in keyof ZwePopover & keyof ZwePopoverAttributes as `prop:${K}`]?: ZwePopover[K] };
         "zwe-radio-button": Omit<ZweRadioButton, keyof ZweRadioButtonAttributes> & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes]?: ZweRadioButton[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `attr:${K}`]?: ZweRadioButtonAttributes[K] } & { [K in keyof ZweRadioButton & keyof ZweRadioButtonAttributes as `prop:${K}`]?: ZweRadioButton[K] };
         "zwe-radio-group": Omit<ZweRadioGroup, keyof ZweRadioGroupAttributes> & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes]?: ZweRadioGroup[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `attr:${K}`]?: ZweRadioGroupAttributes[K] } & { [K in keyof ZweRadioGroup & keyof ZweRadioGroupAttributes as `prop:${K}`]?: ZweRadioGroup[K] };
+        "zwe-resizable-panel": Omit<ZweResizablePanel, keyof ZweResizablePanelAttributes> & { [K in keyof ZweResizablePanel & keyof ZweResizablePanelAttributes]?: ZweResizablePanel[K] } & { [K in keyof ZweResizablePanel & keyof ZweResizablePanelAttributes as `attr:${K}`]?: ZweResizablePanelAttributes[K] } & { [K in keyof ZweResizablePanel & keyof ZweResizablePanelAttributes as `prop:${K}`]?: ZweResizablePanel[K] };
+        "zwe-resizable-panels": Omit<ZweResizablePanels, keyof ZweResizablePanelsAttributes> & { [K in keyof ZweResizablePanels & keyof ZweResizablePanelsAttributes]?: ZweResizablePanels[K] } & { [K in keyof ZweResizablePanels & keyof ZweResizablePanelsAttributes as `attr:${K}`]?: ZweResizablePanelsAttributes[K] } & { [K in keyof ZweResizablePanels & keyof ZweResizablePanelsAttributes as `prop:${K}`]?: ZweResizablePanels[K] };
         "zwe-select": Omit<ZweSelect, keyof ZweSelectAttributes> & { [K in keyof ZweSelect & keyof ZweSelectAttributes]?: ZweSelect[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `attr:${K}`]?: ZweSelectAttributes[K] } & { [K in keyof ZweSelect & keyof ZweSelectAttributes as `prop:${K}`]?: ZweSelect[K] };
         "zwe-tab": Omit<ZweTab, keyof ZweTabAttributes> & { [K in keyof ZweTab & keyof ZweTabAttributes]?: ZweTab[K] } & { [K in keyof ZweTab & keyof ZweTabAttributes as `attr:${K}`]?: ZweTabAttributes[K] } & { [K in keyof ZweTab & keyof ZweTabAttributes as `prop:${K}`]?: ZweTab[K] };
         "zwe-tabs": Omit<ZweTabs, keyof ZweTabsAttributes> & { [K in keyof ZweTabs & keyof ZweTabsAttributes]?: ZweTabs[K] } & { [K in keyof ZweTabs & keyof ZweTabsAttributes as `attr:${K}`]?: ZweTabsAttributes[K] } & { [K in keyof ZweTabs & keyof ZweTabsAttributes as `prop:${K}`]?: ZweTabs[K] };
@@ -3453,6 +3684,15 @@ declare module "@stencil/core" {
              * It takes part in a surrounding form like the browser's own radio buttons.
              */
             "zwe-radio-group": LocalJSX.IntrinsicElements["zwe-radio-group"] & JSXBase.HTMLAttributes<HTMLZweRadioGroupElement>;
+            /**
+             * One panel of `zwe-resizable-panels`. Content that doesn't fit scrolls inside it.
+             */
+            "zwe-resizable-panel": LocalJSX.IntrinsicElements["zwe-resizable-panel"] & JSXBase.HTMLAttributes<HTMLZweResizablePanelElement>;
+            /**
+             * Two or more panels next to each other or below each other, with dividers between them that people can move.
+             * When there is too little room, the panels are below each other at their own height, without resizing.
+             */
+            "zwe-resizable-panels": LocalJSX.IntrinsicElements["zwe-resizable-panels"] & JSXBase.HTMLAttributes<HTMLZweResizablePanelsElement>;
             /**
              * A field where people choose one option from a menu. It takes part in a surrounding form like the browser's own select.
              * Put `option` and `optgroup` tags inside, like in the browser's own select, or set `options` from code.

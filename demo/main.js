@@ -281,6 +281,11 @@ function currentMarkup(live) {
     node.removeAttribute('aria-expanded');
   }
 
+  // Its place, from the element around it.
+  for (const node of copy.querySelectorAll('zwe-resizable-panel')) {
+    node.removeAttribute('style');
+  }
+
   // What an element made of its `html`.
   for (const node of copy.querySelectorAll('.zwe-html')) {
     node.remove();
@@ -474,6 +479,9 @@ function setUpPlayground(el) {
   };
 
   const refresh = () => {
+    // Before the code is shown, so that it has this too.
+    el.fitPlayground?.(live);
+
     // An element that people don't use as a tag has its own code to show.
     view.querySelector('.markup code').textContent =
       el.playgroundCode?.(live) ?? currentMarkup(live);

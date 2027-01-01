@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > matches the snapshot 1`] = `
+<zwe-resizable-panels class="hydrated">
+  <mock:shadow-root>
+    <div class="panels" style="--line-size: 1px; --handle-edge: 2px; --handle-length: 32px;">
+      <slot></slot>
+      <div class="probe" style></div>
+    </div>
+  </mock:shadow-root>
+  <zwe-resizable-panel class="hydrated" style="box-sizing: content-box; padding-inline-end: var(--divider-size); flex: 33.3333 1 0px; min-inline-size: 5rem; max-inline-size: none;">
+    <mock:shadow-root>
+      <div id="content" part="content" class="content">
+        <slot></slot>
+      </div>
+      <div part="divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize" aria-controls="content" aria-valuenow="33" aria-valuemin="13" aria-valuemax="73">
+        <span part="handle" class="handle"></span>
+      </div>
+    </mock:shadow-root>
+  </zwe-resizable-panel>
+  <zwe-resizable-panel class="hydrated" style="box-sizing: content-box; padding-inline-end: var(--divider-size); flex: 33.3333 1 0px; min-inline-size: 5rem; max-inline-size: none;">
+    <mock:shadow-root>
+      <div id="content" part="content" class="content">
+        <slot></slot>
+      </div>
+      <div part="divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize" aria-controls="content" aria-valuenow="67" aria-valuemin="27" aria-valuemax="87">
+        <span part="handle" class="handle"></span>
+      </div>
+    </mock:shadow-root>
+  </zwe-resizable-panel>
+  <zwe-resizable-panel class="hydrated" style="box-sizing: content-box; padding-inline-end: 0px; flex: 33.3333 1 0px; min-inline-size: 5rem; max-inline-size: none;">
+    <mock:shadow-root>
+      <div id="content" part="content" class="content">
+        <slot></slot>
+      </div>
+    </mock:shadow-root>
+  </zwe-resizable-panel>
+</zwe-resizable-panels>
+`;

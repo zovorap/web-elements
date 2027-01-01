@@ -1,0 +1,65 @@
+/**
+ * @prop --zwe-resizable-panels-divider-size: Room between two panels, which the divider is in the middle of.
+ * @prop --zwe-resizable-panels-divider-color: Color of the line between two panels.
+ * @prop --zwe-resizable-panels-handle-color: Color of the handle on that line.
+ * @prop --zwe-resizable-panels-active-color: Color of the line and the handle while hovered or dragged.
+ * @prop --zwe-resizable-panels-focus-color: Color of the keyboard focus ring around the handle.
+ * @prop --zwe-resizable-panels-padding: Space around the content of each panel, `0` by default.
+ */
+
+@use "@theme/tokens";
+
+:host {
+  display: block;
+  block-size: 100%;
+  font-family: tokens.$font-family;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.panels {
+  // The panels use these. They inherit them from here, because they are in the slot.
+  --divider-size: var(--zwe-resizable-panels-divider-size, #{tokens.space(2)});
+  --divider-color: var(
+    --zwe-resizable-panels-divider-color,
+    #{tokens.$color-border}
+  );
+  --handle-color: var(
+    --zwe-resizable-panels-handle-color,
+    color-mix(in srgb, currentColor 55%, transparent)
+  );
+  --active-color: var(
+    --zwe-resizable-panels-active-color,
+    #{tokens.$color-accent}
+  );
+  --focus-color: var(
+    --zwe-resizable-panels-focus-color,
+    #{tokens.$color-accent}
+  );
+  position: relative;
+  display: flex;
+  block-size: 100%;
+
+  &.--column {
+    flex-direction: column;
+    // For when the smallest sizes together are higher than the element.
+    overflow: auto;
+  }
+
+  &.--stacked {
+    display: block;
+    overflow: auto;
+  }
+}
+
+// Turns any CSS size into pixels.
+.probe {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  padding-inline-end: var(--divider-size);
+  visibility: hidden;
+  pointer-events: none;
+}
