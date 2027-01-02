@@ -1,9 +1,17 @@
 import '@zovorap/web-elements/app.css';
 import appStyles from './app-styles.js';
 import logo from './assets/logo.svg?raw';
+import {
+  defaultCells,
+  defaultColumns,
+  fillDefaults,
+  isColor,
+  themeColors,
+} from './colors.js';
 import { defaultColor } from './default-color.js';
 import docs from './generated/docs.json';
 import elements from './elements/index.js';
+import start from './getting-started.js';
 import theming from './theming.js';
 
 const PACKAGE = __PACKAGE__;
@@ -22,14 +30,25 @@ const code = text =>
 const isNumber = prop => /^number\b/.test(prop.type);
 const docsFor = tag => docs.components.find(component => component.tag === tag);
 
-/** A table that turns into labelled rows on phones. Cells hold HTML. */
+/**
+ * A table that turns into labelled rows on phones. Cells hold HTML. A cell over several columns is an object with that
+ * as `html`, the number of columns as `span`, and its own `label`.
+ */
 const table = (columns, rows) => `
   <table>
     <thead><tr>${columns.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
     <tbody>${rows
       .map(
         row =>
-          `<tr>${row.map((cell, i) => `<td${i > 1 && cell ? ` data-label="${columns[i]}:"` : ''}>${cell}</td>`).join('')}</tr>`,
+          `<tr>${row
+            .map((cell, i) => {
+              const { html, span, label } = cell.html
+                ? cell
+                : { html: cell, label: columns[i] };
+
+              return `<td${span ? ` colspan="${span}"` : ''}${i > 1 && html ? ` data-label="${label}:"` : ''}>${html}</td>`;
+            })
+            .join('')}</tr>`,
       )
       .join('')}</tbody>
   </table>`;
@@ -85,8 +104,8 @@ function reference(tag) {
     [
       'CSS custom properties',
       d.styles,
-      ['Name', 'What it changes'],
-      s => [mono(s.name), prose(s.docs)],
+      ['Name', 'What it changes', ...defaultColumns],
+      s => [mono(s.name), prose(s.docs), ...defaultCells(s.name)],
     ],
   ];
 
@@ -146,87 +165,48 @@ function elementView(el) {
     </div>`;
 }
 
-const first = elements[0];
-const firstImports = first.tags
-  .map(tag => `import '${PACKAGE}/components/${tag}.js';`)
-  .join('\n');
 const startView = `
   <div class="view" id="start" hidden>
     <div class="field">
       <div class="head">
         <h1>Web elements that work in any framework</h1>
-        <p>Accessible custom elements built with Stencil. The guide below is itself one of them.</p>
-      </div>
-      <div class="stage">
-        <zwe-accordion heading-level="2" is-multiple>
-          <zwe-accordion-item heading="Install from npm" is-open>
-            ${code(`npm install ${PACKAGE}`)}
-            <p style="padding-top:16px">Then import the elements you use. Each import registers its own element.</p>
-            <div style="padding-top:16px">${code(firstImports)}</div>
-          </zwe-accordion-item>
-          <zwe-accordion-item heading="Load the styles" is-open>
-            <p style="padding-bottom:16px">${prose('Load one stylesheet, once for the whole page, and choose a theme with `data-zwe-theme`. The themes do nothing without it.')}</p>
-            ${code(`import '${PACKAGE}/theme.css';
-
-<html data-zwe-theme="auto">`)}
-            <div style="padding-top:16px">${table(
-              ['Stylesheet', 'What it has', 'Use it when'],
-              [
-                [
-                  mono('theme.css'),
-                  prose(
-                    'The light and dark [themes](#theming), and the [button](#button) classes',
-                  ),
-                  'Your app has its own styles',
-                ],
-                [
-                  mono('app.css'),
-                  prose(
-                    'The same, and [default styles](#app-styles) for plain tags, such as headings and links',
-                  ),
-                  'You want the library to style the whole app',
-                ],
-              ],
-            )}</div>
-            <p style="padding-top:16px">${prose("Without a stylesheet, the elements use the text color of your page, and the browser's own light or dark colors. So on a dark page without a theme, set `color-scheme: dark` on `html`. Otherwise, a toggle that is on is black, for example. Buttons always need a stylesheet.")}</p>
-          </zwe-accordion-item>
-          <zwe-accordion-item heading="Use it in Stencil">
-            <p style="padding-bottom:16px">${prose('Import the elements in the file that `globalScript` in `stencil.config.ts` points to.')}</p>
-            ${code(firstImports)}
-            <p style="padding-block:16px">${prose('A CSS import has no effect there. Put the stylesheet in the SCSS file that `globalStyle` points to.')}</p>
-            ${code(`@import '~${PACKAGE}/theme.css';`)}
-          </zwe-accordion-item>
-          <zwe-accordion-item heading="Use it without a build step">
-            <p style="padding-bottom:16px">Add the theme and one script tag. Elements load when the page first uses them.</p>
-            ${code(`<link rel="stylesheet" href="${CDN}/web-elements.css">
-<script type="module" src="${CDN}/web-elements.esm.js"></script>
-
-<html data-zwe-theme="auto">`)}
-          </zwe-accordion-item>
-          <zwe-accordion-item heading="Use it in React">
-            <p style="padding-bottom:16px">React 19 passes properties and events to custom elements directly.</p>
-            ${code(`${firstImports}
-
-export function Questions() {
-  return (
-    <zwe-accordion is-multiple>
-      <zwe-accordion-item
-        heading="Can I return something?"
-        onzweToggle={event => console.log(event.detail.isOpen)}
-      >
-        Yes, within 30 days.
-      </zwe-accordion-item>
-    </zwe-accordion>
-  );
-}`)}
-          </zwe-accordion-item>
-        </zwe-accordion>
-        <div class="controls">
-          <h2>Elements</h2>
-          ${elements.map(el => `<div><h3><a href="#${el.id}">${esc(el.title)}</a></h3><p style="padding-top:6px">${prose(el.summary)}</p></div>`).join('')}
-        </div>
+        <p>Accessible custom elements built with Stencil.</p>
+        <p>${prose(start.summary)}</p>
       </div>
     </div>
+    <section class="section" id="start-javascript">
+      <h2>JavaScript</h2>
+      <p>${prose(start.javascriptNote)}</p>
+      ${exampleList(start.javascript({ name: PACKAGE, cdn: CDN }))}
+    </section>
+    <section class="section" id="start-styling">
+      <h2>Styling</h2>
+      <p>${prose(start.stylingNote)}</p>
+      ${exampleList(
+        start.styling({
+          name: PACKAGE,
+          cdn: CDN,
+          stylesheets: table(
+            ['Stylesheet', 'What it has', 'Use it when'],
+            start.stylesheets.map(row => row.map(prose)),
+          ),
+        }),
+      )}
+      <div class="reference">
+        <div>
+          <h3>Color variables</h3>
+          ${table(
+            ['Name', 'What it changes', ...defaultColumns],
+            themeColors.map(v => [
+              mono(v.name),
+              prose(v.docs),
+              ...defaultCells(v.name),
+            ]),
+          )}
+          <p>${prose('There are also variables for the font, the spacing, the corners and the animations. They are on the page about [theming](#theming), with themes for a part of a page. The page with all [colors](#colors) also has the ones of each element.')}</p>
+        </div>
+      </div>
+    </section>
   </div>`;
 
 const themingView = `
@@ -239,8 +219,12 @@ const themingView = `
       <h2>Theme variables</h2>
       <p>${prose(theming.variablesNote)}</p>
       ${table(
-        ['Name', 'What it changes'],
-        theming.variables.map(v => [mono(v.name), prose(v.docs)]),
+        ['Name', 'What it changes', ...defaultColumns],
+        theming.variables.map(v => [
+          mono(v.name),
+          prose(v.docs),
+          ...defaultCells(v.name),
+        ]),
       )}
     </section>
   </div>`;
@@ -257,6 +241,47 @@ const appStylesView = `
         ['Tag', 'What it gets'],
         appStyles.tags.map(row => row.map(prose)),
       )}
+    </section>
+  </div>`;
+
+/** The color variables of each page with elements. An element that is on two pages is only on the first. */
+const elementColors = elements
+  .map(el => ({
+    ...el,
+    colors: docs.components
+      .filter(
+        ({ tag }) => elements.find(({ tags }) => tags.includes(tag)) === el,
+      )
+      .flatMap(({ styles }) => styles)
+      .filter(({ name }) => isColor(name)),
+  }))
+  .filter(({ colors }) => colors.length);
+
+const colorTable = variables =>
+  table(
+    ['Name', 'What it changes', ...defaultColumns],
+    variables.map(v => [mono(v.name), prose(v.docs), ...defaultCells(v.name)]),
+  );
+
+const colorsView = `
+  <div class="view" id="colors" hidden>
+    <div class="field">
+      <div class="head"><h1>Colors</h1><p>${prose('All colors that the library uses, in the light and the dark theme. Each one is a CSS variable, so you can [set your own](#start-styling).')}</p></div>
+    </div>
+    <section class="section" id="colors-theme">
+      <h2>Theme</h2>
+      <p>${prose('All elements and [buttons](#button) share these. Most of the colors further down follow them, so start here to change the look of a whole app.')}</p>
+      ${colorTable(themeColors)}
+    </section>
+    <section class="section" id="colors-elements">
+      <h2>Elements</h2>
+      <p>${prose('What each element uses by default. Set one of these variables to change only that element. A percentage is the opacity, and the box shows the color on the background of the theme. Shades for hovering and pressing are mixed from these colors.')}</p>
+      ${elementColors
+        .map(
+          el =>
+            `<div class="reference"><div><h3><a href="#${el.id}-reference">${esc(el.title)}</a></h3>${colorTable(el.colors)}</div></div>`,
+        )
+        .join('')}
     </section>
   </div>`;
 
@@ -279,10 +304,16 @@ document.querySelector('#links').innerHTML =
   menuGroup('Guide', [
     { id: 'start', title: 'Getting started' },
     { id: 'theming', title: 'Theming' },
+    { id: 'colors', title: 'Colors' },
     { id: 'app-styles', title: 'App styles' },
   ]) + menuGroup('Elements', elements);
 document.querySelector('#main').innerHTML =
-  startView + themingView + appStylesView + elements.map(elementView).join('');
+  startView +
+  themingView +
+  colorsView +
+  appStylesView +
+  elements.map(elementView).join('');
+fillDefaults();
 
 // What an example can only set from code.
 for (const el of elements) {
@@ -423,7 +454,7 @@ function setUpPlayground(el) {
     (styles.length
       ? `<zwe-accordion-item heading="Styling"><fieldset>${styles
           .map(({ name }) => {
-            const isColor = /(color|background)$/.test(name);
+            const hasColor = isColor(name);
             const owner = el.tags.find(tag => name.startsWith(`--${tag}-`));
             const label = name.replace(`--${owner}-`, '').replaceAll('-', ' ');
 
@@ -439,7 +470,7 @@ function setUpPlayground(el) {
             const id = `${el.id}-style${name}`;
 
             // There is no element for colors, or for the slider above.
-            const input = isColor
+            const input = hasColor
               ? field(
                   id,
                   label,

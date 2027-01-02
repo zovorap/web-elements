@@ -467,6 +467,42 @@ legend {
   border-color: var(--tone);
 }
 
+// The elements in the example with your own colors.
+.own-colors {
+  display: grid;
+  gap: 16px;
+}
+
+// A color in a table: a box and its value. `colors.js` fills it.
+.swatch {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.swatch-box {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 4px;
+  // Keeps the color in high contrast mode, because it is what the box is about.
+  forced-color-adjust: none;
+
+  // A diagonal line for a color that isn't there.
+  &.--transparent {
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 1px),
+      currentColor calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+  }
+}
+
 .messages {
   display: grid;
   gap: 12px;

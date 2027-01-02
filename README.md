@@ -111,7 +111,25 @@ To make your own theme, give it a name and set the variables you want to change.
 }
 ```
 
-To change a color in every theme, use the selector `[data-zwe-theme]`.
+To use your own colors in the whole app, set them for every theme with the selector `[data-zwe-theme]`, and then change them for dark:
+
+```css
+[data-zwe-theme] {
+  --zwe-color-accent: #4338ca;
+}
+
+[data-zwe-theme="dark"] {
+  --zwe-color-accent: #a5b4fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zwe-theme="auto"] {
+    --zwe-color-accent: #a5b4fc;
+  }
+}
+```
+
+The same works for all variables below. In SCSS, put a Sass variable in `#{}`, such as `--zwe-color-accent: #{$brand};`.
 
 | Variable                 | What it changes                                                          |
 | ------------------------ | ------------------------------------------------------------------------ |
