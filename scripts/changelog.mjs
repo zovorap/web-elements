@@ -66,15 +66,21 @@ const merge = bodies => {
 };
 
 /**
- * Turns "Unreleased" into the new version, and starts an empty "Unreleased" above it. A full version also takes in the
- * betas before it, because its users never had them.
+ * Turns "Unreleased" into the new version. Without an "Unreleased", the version lists no changes. A full version also
+ * takes in the betas before it, because its users never had them.
  */
 export const release = (text, version, date) => {
   const { intro, sections } = split(text, 2);
-  const [unreleased, ...versions] = sections;
+  const hasUnreleased = sections[0]?.title === UNRELEASED;
+  const unreleased = hasUnreleased ? sections.slice(0, 1) : [];
+  const versions = sections.slice(unreleased.length);
+  const unknown = versions.find(({ title }) => !/^\d/.test(title));
 
-  if (unreleased?.title !== UNRELEASED) {
-    throw new Error(`The first section has to be "## ${UNRELEASED}".`);
+  // Such as a typo in "Unreleased", or one that is not at the top. Its entries would be left out.
+  if (unknown) {
+    throw new Error(
+      `"## ${unknown.title}" has to be a version, or "## ${UNRELEASED}" at the top.`,
+    );
   }
 
   if (versions.some(({ title }) => versionOf(title) === version)) {
@@ -84,10 +90,9 @@ export const release = (text, version, date) => {
   const lastFull = versions.findIndex(({ title }) => !isBeta(versionOf(title)));
   const betas = lastFull < 0 ? versions : versions.slice(0, lastFull);
   const included = isBeta(version) ? [] : betas;
-  const body = merge([unreleased, ...included].map(section => section.body));
+  const body = merge([...unreleased, ...included].map(section => section.body));
 
   const result = [
-    { title: UNRELEASED, body: '' },
     { title: `${version} (${date})`, body: body || NO_CHANGES },
     ...versions.slice(included.length),
   ];

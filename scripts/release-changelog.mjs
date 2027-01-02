@@ -18,7 +18,7 @@ if (process.argv[2] === 'notes') {
   // GitHub shows a line like this as a warning on the page of the run.
   if (!hasChanges) {
     console.log(
-      `::warning::"Unreleased" in ${FILE} was empty, so ${version} lists no changes.`,
+      `::warning::${FILE} had nothing under "Unreleased", so ${version} lists no changes.`,
     );
   }
 }

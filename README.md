@@ -979,9 +979,9 @@ To add an element, create it in `src/components`, with its child components nest
 
 ## Changelog
 
-Each pull request that changes something for apps adds a line to "Unreleased" in `CHANGELOG.md`, below `### Breaking changes`, `### Added`, `### Changed` or `### Fixed`. Write it for people who use the library: what is different, and what they have to change. Leave out what only matters in this repository, such as tests.
+Each pull request that changes something for apps adds a line to "Unreleased" in `CHANGELOG.md`, below `### Breaking changes`, `### Added`, `### Changed` or `### Fixed`. If there is no `## Unreleased` yet, add it above the newest version. Write it for people who use the library: what is different, and what they have to change. Leave out what only matters in this repository, such as tests.
 
-The release turns "Unreleased" into the new version. A full version also takes in the entries of its betas, and their own sections go away. They stay on [GitHub releases](https://github.com/zovorap/web-elements/releases). Read "Unreleased" and the betas once before a full release, and leave out what only mattered between two betas.
+The release turns "Unreleased" into the new version, so the section is gone until the next change. A full version also takes in the entries of its betas, and their own sections go away. They stay on [GitHub releases](https://github.com/zovorap/web-elements/releases). Read "Unreleased" and the betas once before a full release, and leave out what only mattered between two betas.
 
 ## Release
 
@@ -996,4 +996,4 @@ Keep the step on `patch` to continue or finish the current beta. Choose `minor` 
 
 The workflow lints, builds and tests the package, publishes it, and updates the demo page. If a check fails, nothing is published. It saves the new version to `main` as a commit with a tag, so run `git pull` afterwards. For that it needs a deploy key with write access, stored as the repository secret `RELEASE_DEPLOY_KEY`, and "Deploy keys" on the bypass list of the ruleset for `main`.
 
-It also puts the entries from `CHANGELOG.md` on a GitHub release. If "Unreleased" is empty, the release goes on, says that no changes are listed and shows a warning. Don't merge anything while it runs, because a new line in the changelog could end up in the wrong version.
+It also puts the entries from `CHANGELOG.md` on a GitHub release. If there is nothing under "Unreleased", the release goes on, says that no changes are listed and shows a warning. Don't merge anything while it runs, because a new line in the changelog could end up in the wrong version.
