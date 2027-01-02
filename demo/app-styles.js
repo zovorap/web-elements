@@ -32,9 +32,12 @@ import '${name}/app.css';
     },
     {
       title: 'In SCSS',
-      text: 'Sass can put it in your own stylesheet. This needs a build tool that finds npm packages, such as Vite.',
+      text: 'Sass can put it in your own stylesheet. This needs a build tool that finds npm packages, such as Vite. In a Stencil app, use the second line, in the file that `globalStyle` points to.',
       code: `
-@use '${name}/app.css';`,
+@use '${name}/app.css';
+
+// Stencil
+@import '~${name}/app.css';`,
     },
     {
       title: 'Plain tags',

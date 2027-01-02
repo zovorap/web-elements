@@ -51,19 +51,48 @@ import '@zovorap/web-elements/components/zwe-accordion-item.js';
 
 In a [Stencil](https://stenciljs.com) app, put the imports in the file that `globalScript` in `stencil.config.ts` points to.
 
+Then [load a stylesheet](#styles), so that the elements get their colors.
+
 Without a build step, one script tag loads elements when the page uses them:
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@zovorap/web-elements@0.1/dist/web-elements/web-elements.esm.js"></script>
 ```
 
-## Theme
+## Styles
 
-Elements blend into your page as they are. For a shared look, load the theme and choose one with `data-zwe-theme`:
+Load one stylesheet, once for the whole page:
+
+| Stylesheet  | What it has                                                             | Use it when                                 |
+| ----------- | ----------------------------------------------------------------------- | ------------------------------------------- |
+| `theme.css` | The light and dark themes, and the button classes                       | Your app has its own styles                 |
+| `app.css`   | The same, and default styles for plain tags, such as headings and links | You want the library to style the whole app |
 
 ```js
 import '@zovorap/web-elements/theme.css';
 ```
+
+```html
+<html data-zwe-theme="auto">
+```
+
+The themes do nothing without `data-zwe-theme`. In a Stencil app, a CSS import in JavaScript has no effect. Put this in the SCSS file that `globalStyle` in `stencil.config.ts` points to:
+
+```scss
+@import "~@zovorap/web-elements/theme.css";
+```
+
+Without a build step:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@zovorap/web-elements@0.1/dist/web-elements/web-elements.css">
+```
+
+Without a stylesheet, the elements still work. They use the text color of your page, and the browser's own light or dark colors for the rest. The browser only uses the dark ones if your page asks for them, so on a dark page without a theme, set `color-scheme: dark` on `html`. Otherwise, a toggle that is on is black, for example. Buttons always need a stylesheet, because they are CSS classes.
+
+## Theme
+
+After you load a [stylesheet](#styles), choose a theme with `data-zwe-theme`:
 
 ```html
 <html data-zwe-theme="auto">
@@ -117,6 +146,8 @@ In SCSS, with a build tool that finds npm packages, such as Vite:
 ```scss
 @use "@zovorap/web-elements/app.css";
 ```
+
+In a Stencil app, use `@import "~@zovorap/web-elements/app.css";`.
 
 Without a build step:
 

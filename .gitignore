@@ -2,6 +2,8 @@ node_modules/
 dist/
 loader/
 /components/
+/theme.css
+/app.css
 www/
 .stencil/
 demo/generated/

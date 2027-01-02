@@ -7,7 +7,7 @@ import elements from './elements/index.js';
 import theming from './theming.js';
 
 const PACKAGE = __PACKAGE__;
-const CDN = `https://cdn.jsdelivr.net/npm/${PACKAGE}@${__VERSION__}/dist/web-elements/web-elements.esm.js`;
+const CDN = `https://cdn.jsdelivr.net/npm/${PACKAGE}@${__VERSION__}/dist/web-elements`;
 
 const esc = text =>
   String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -164,9 +164,44 @@ const startView = `
             <p style="padding-top:16px">Then import the elements you use. Each import registers its own element.</p>
             <div style="padding-top:16px">${code(firstImports)}</div>
           </zwe-accordion-item>
+          <zwe-accordion-item heading="Load the styles" is-open>
+            <p style="padding-bottom:16px">${prose('Load one stylesheet, once for the whole page, and choose a theme with `data-zwe-theme`. The themes do nothing without it.')}</p>
+            ${code(`import '${PACKAGE}/theme.css';
+
+<html data-zwe-theme="auto">`)}
+            <div style="padding-top:16px">${table(
+              ['Stylesheet', 'What it has', 'Use it when'],
+              [
+                [
+                  mono('theme.css'),
+                  prose(
+                    'The light and dark [themes](#theming), and the [button](#button) classes',
+                  ),
+                  'Your app has its own styles',
+                ],
+                [
+                  mono('app.css'),
+                  prose(
+                    'The same, and [default styles](#app-styles) for plain tags, such as headings and links',
+                  ),
+                  'You want the library to style the whole app',
+                ],
+              ],
+            )}</div>
+            <p style="padding-top:16px">${prose("Without a stylesheet, the elements use the text color of your page, and the browser's own light or dark colors. So on a dark page without a theme, set `color-scheme: dark` on `html`. Otherwise, a toggle that is on is black, for example. Buttons always need a stylesheet.")}</p>
+          </zwe-accordion-item>
+          <zwe-accordion-item heading="Use it in Stencil">
+            <p style="padding-bottom:16px">${prose('Import the elements in the file that `globalScript` in `stencil.config.ts` points to.')}</p>
+            ${code(firstImports)}
+            <p style="padding-block:16px">${prose('A CSS import has no effect there. Put the stylesheet in the SCSS file that `globalStyle` points to.')}</p>
+            ${code(`@import '~${PACKAGE}/theme.css';`)}
+          </zwe-accordion-item>
           <zwe-accordion-item heading="Use it without a build step">
-            <p style="padding-bottom:16px">Add one script tag. Elements load when the page first uses them.</p>
-            ${code(`<script type="module" src="${CDN}"></script>`)}
+            <p style="padding-bottom:16px">Add the theme and one script tag. Elements load when the page first uses them.</p>
+            ${code(`<link rel="stylesheet" href="${CDN}/web-elements.css">
+<script type="module" src="${CDN}/web-elements.esm.js"></script>
+
+<html data-zwe-theme="auto">`)}
           </zwe-accordion-item>
           <zwe-accordion-item heading="Use it in React">
             <p style="padding-bottom:16px">React 19 passes properties and events to custom elements directly.</p>
