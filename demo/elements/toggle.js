@@ -33,6 +33,12 @@ export default {
 </div>`,
     },
     {
+      title: 'Small',
+      text: 'With `variant="small"`, the switch is smaller, and the label keeps its size. That suits a part of a page, such as a card or a table.',
+      html: `
+<zwe-toggle variant="small" label="Show weekends" is-checked></zwe-toggle>`,
+    },
+    {
       title: 'Rich label',
       text: 'Put text and links inside the tag when `label` is not enough. A click on a link opens it and leaves the toggle as it is.',
       html: `

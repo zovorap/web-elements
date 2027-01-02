@@ -2,7 +2,7 @@
  * @prop --zwe-toggle-active-color: Color of the track while it is on, a hovered border and the keyboard focus ring.
  * @prop --zwe-toggle-mark-color: Color of the thumb while it is on.
  * @prop --zwe-toggle-border-color: Color of the border and the thumb while it is off.
- * @prop --zwe-toggle-size: Height of the switch. The width follows it.
+ * @prop --zwe-toggle-size: Height of the switch. The width follows it. `1.25rem` by default, and `1rem` in the `small` variant.
  */
 
 @use "@components/_internal/form-errors/form-errors";
@@ -10,13 +10,19 @@
 @use "@theme/tokens";
 
 $name: toggle;
-$size: choice.size($name);
+$size: choice.size($name, var(--default-size));
 
 @include choice.host;
 @include form-errors.errors;
 
 .choice {
+  --default-size: 1.25rem;
+
   @include choice.choice;
+
+  &.--small {
+    --default-size: 1rem;
+  }
 }
 
 .control {
@@ -24,7 +30,7 @@ $size: choice.size($name);
 }
 
 .track {
-  @include choice.box($name);
+  @include choice.box($name, $size);
 
   appearance: none;
   inline-size: calc(#{$size} * 1.8);
@@ -51,7 +57,8 @@ $size: choice.size($name);
   justify-self: start;
   // A margin and not a transform, so that it also moves the right way in right-to-left text.
   margin-inline-start: calc(#{$size} * 0.2);
-  border: calc(#{$size} * 0.3) solid choice.border-color($name);
+  // Browsers round borders down. This gives whole pixels in the small variant, and the same as 0.3 in the normal one.
+  border: calc(#{$size} * 0.3125) solid choice.border-color($name);
   border-radius: 50%;
   pointer-events: none;
   transition-property: margin-inline-start, border-color;

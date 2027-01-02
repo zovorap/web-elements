@@ -96,3 +96,22 @@ exports[`markup > matches the snapshot: rich label 1`] = `
   </small>
 </zwe-toggle>
 `;
+
+exports[`markup > matches the snapshot: small 1`] = `
+<zwe-toggle label="News" variant="small" label-position="end" class="hydrated">
+  <mock:shadow-root shadowrootdelegatesfocus>
+    <label class="choice --small">
+      <span class="control">
+        <input part="track" class="track" type="checkbox" role="switch" aria-label="News" aria-describedby="errors">
+        <span part="thumb" class="thumb"></span>
+      </span>
+      <span part="label" class="label">
+        <slot>
+          News
+        </slot>
+      </span>
+    </label>
+    <div id="errors" part="errors" class="errors" aria-live="polite"></div>
+  </mock:shadow-root>
+</zwe-toggle>
+`;

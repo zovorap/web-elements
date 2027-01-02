@@ -27,7 +27,7 @@ import {
   updateTooltipIcon,
 } from '@components/_internal/label-tooltip/label-tooltip';
 import { hasErrors, onInvalid, onLeave } from '@utils/form-errors';
-import type { ToggleChangeDetail } from '@models/toggle.model';
+import type { ToggleChangeDetail, ToggleVariant } from '@models/toggle.model';
 
 /**
  * A switch that people turn on or off. It works like `zwe-checkbox`, also in a form, but looks different.
@@ -61,6 +61,9 @@ export class ZweToggle {
 
   /** Whether the label is before (`start`) or after (`end`) the switch. */
   @Prop({ reflect: true }) labelPosition: LabelPosition = 'end';
+
+  /** With `small`, the switch is smaller, and the label keeps its size. That suits a part of a page, such as a card or a table. */
+  @Prop() variant: ToggleVariant = 'default';
 
   /** Name of the field in the form. */
   @Prop({ reflect: true }) name?: string;
@@ -167,6 +170,7 @@ export class ZweToggle {
             choice: true,
             '--disabled': isOff,
             '--error': hasErrors(this),
+            '--small': this.variant === 'small',
             '--label-start': this.labelPosition === 'start',
             '--with-help': hasHelp,
           }}

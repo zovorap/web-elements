@@ -27,8 +27,8 @@ $button-radius: var(--zwe-radius, 0.25rem);
   );
 }
 
-@function size($name) {
-  @return var(--zwe-#{$name}-size, 1.25rem);
+@function size($name, $default: 1.25rem) {
+  @return var(--zwe-#{$name}-size, #{$default});
 }
 
 // The box of "select all" and the space next to it, so that the boxes below it start under its label.
@@ -82,10 +82,10 @@ $button-radius: var(--zwe-radius, 0.25rem);
   }
 }
 
-@mixin box($name) {
+@mixin box($name, $size: size($name)) {
   box-sizing: border-box;
-  inline-size: size($name);
-  block-size: size($name);
+  inline-size: $size;
+  block-size: $size;
   border: 2px solid border-color($name);
   // Without this, iPhones paint their own black background in an indeterminate checkbox.
   background-color: transparent;

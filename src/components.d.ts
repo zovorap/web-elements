@@ -27,7 +27,7 @@ import { ResizablePanelsResizeDetail } from "./models/resizable-panels.model";
 import { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 import { TextareaChangeDetail } from "./models/textarea.model";
 import { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
-import { ToggleChangeDetail } from "./models/toggle.model";
+import { ToggleChangeDetail, ToggleVariant } from "./models/toggle.model";
 export { HeadingLevel, ToggleDetail } from "./models/accordion.model";
 export { BusyPlacement, BusyType } from "./models/busy-indicator.model";
 export { CalendarChangeDetail, CalendarVariant, DisabledDates } from "./models/calendar.model";
@@ -50,7 +50,7 @@ export { ResizablePanelsResizeDetail } from "./models/resizable-panels.model";
 export { TabsChangeDetail, TabsVariant } from "./models/tabs.model";
 export { TextareaChangeDetail } from "./models/textarea.model";
 export { ToastCloseDetail, ToastOptions, ToastPosition } from "./models/toast.model";
-export { ToggleChangeDetail } from "./models/toggle.model";
+export { ToggleChangeDetail, ToggleVariant } from "./models/toggle.model";
 export namespace Components {
     /**
      * Groups accordion items, so that opening one closes the others and arrow keys move between them.
@@ -1283,6 +1283,11 @@ export namespace Components {
           * @default 'on'
          */
         "value": string;
+        /**
+          * With `small`, the switch is smaller, and the label keeps its size. That suits a part of a page, such as a card or a table.
+          * @default 'default'
+         */
+        "variant": ToggleVariant;
     }
     /**
      * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
@@ -3276,6 +3281,11 @@ declare namespace LocalJSX {
           * @default 'on'
          */
         "value"?: string;
+        /**
+          * With `small`, the switch is smaller, and the label keeps its size. That suits a part of a page, such as a card or a table.
+          * @default 'default'
+         */
+        "variant"?: ToggleVariant;
     }
     /**
      * A short text about the element inside it, which shows on hover and on keyboard focus. Escape hides it, but a click doesn't.
@@ -3576,6 +3586,7 @@ declare namespace LocalJSX {
         "label": string;
         "tooltip": string | LabelTooltipOptions;
         "labelPosition": LabelPosition;
+        "variant": ToggleVariant;
         "name": string;
         "value": string;
         "isChecked": boolean;
