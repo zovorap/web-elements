@@ -76,6 +76,7 @@
     "components/",
     "dist/",
     "loader/",
+    "CHANGELOG.md",
     "THIRD_PARTY_LICENSES.md",
     "!dist/cjs",
     "!**/*.cjs.js"
@@ -92,7 +93,8 @@
   },
   "scripts": {
     "build": "stencil build --prod",
-    "test": "vitest run",
+    "test": "npm run test:scripts && vitest run",
+    "test:scripts": "node --test scripts/test/changelog.test.mjs",
     "start": "npm run build && node scripts/start.mjs",
     "demo": "npm run build && vite",
     "demo:build": "npm run build && vite build",
@@ -102,6 +104,7 @@
     "lint": "biome check",
     "lint:fix": "biome check --fix",
     "check:package": "node scripts/check-package.mjs",
+    "version": "node scripts/release-changelog.mjs && git add CHANGELOG.md",
     "prepublishOnly": "npm run build && npm run check:package && npm test"
   },
   "devDependencies": {

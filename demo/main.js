@@ -238,7 +238,7 @@ for (const place of document.querySelectorAll('.logo')) {
 
 // Links to the package and not to this exact version, which may not be published yet.
 document.querySelector('#version').innerHTML =
-  `<a href="https://www.npmjs.com/package/${PACKAGE}" aria-label="v${__VERSION__} on npm" target="_blank">v${__VERSION__}</a>`;
+  `<a href="https://www.npmjs.com/package/${PACKAGE}" aria-label="v${__VERSION__} on npm" target="_blank">v${__VERSION__}</a> · <a href="https://github.com/zovorap/web-elements/blob/main/CHANGELOG.md" target="_blank">Changelog</a>`;
 
 document.querySelector('#links').innerHTML =
   menuGroup('Guide', [
