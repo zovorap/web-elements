@@ -4,6 +4,8 @@ What changes for apps that use `@zovorap/web-elements`, newest version first. Un
 
 ## Unreleased
 
+## 0.1.0-beta.23 (2027-01-02)
+
 ### Changed
 
 - **Getting started** has one complete section for JavaScript and one for styling, which also explains how to use your own colors in light and dark.
