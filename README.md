@@ -731,7 +731,7 @@ A toggle does the same as a single checkbox and has the same properties and even
 <zwe-toggle name="notifications" label="Notifications" is-checked></zwe-toggle>
 ```
 
-`label-position="start"` puts the label before the switch. There is no `is-indeterminate`, because a switch is either on or off.
+`label-position="start"` puts the label before the switch. There is no `is-indeterminate`, because a switch is either on or off. With `variant="small"`, the switch is smaller, for example in a card or a table. The label keeps its size.
 
 ## Tooltip
 

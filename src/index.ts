@@ -64,6 +64,7 @@ export type {
 export type {
   ToggleChangeDetail,
   ToggleLabelPosition,
+  ToggleVariant,
 } from './models/toggle.model';
 export type {
   LabelTooltipOptions,

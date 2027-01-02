@@ -24,6 +24,7 @@ Use it for a single setting, usually one that takes effect right away.
 | `name`          | `name`           | Name of the field in the form.                                                                                                                                                                                      | `string \| undefined`                                                          | `undefined` |
 | `tooltip`       | `tooltip`        | Explains the toggle on a question mark icon next to the label. Only use it for something that needs an explanation. It is a text or simple HTML, or from code an object with that as `content` and your own `icon`. | `string \| undefined \| { content: string; icon?: string \| undefined; }`      | `undefined` |
 | `value`         | `value`          | What the form sends for the name while the toggle is on.                                                                                                                                                            | `string`                                                                       | `'on'`      |
+| `variant`       | `variant`        | With `small`, the switch is smaller, and the label keeps its size. That suits a part of a page, such as a card or a table.                                                                                          | `"default" \| "small"`                                                         | `'default'` |
 
 
 ## Events
@@ -52,12 +53,12 @@ Use it for a single setting, usually one that takes effect right away.
 
 ## CSS Custom Properties
 
-| Name                        | Description                                                                      |
-| --------------------------- | -------------------------------------------------------------------------------- |
-| `--zwe-toggle-active-color` | Color of the track while it is on, a hovered border and the keyboard focus ring. |
-| `--zwe-toggle-border-color` | Color of the border and the thumb while it is off.                               |
-| `--zwe-toggle-mark-color`   | Color of the thumb while it is on.                                               |
-| `--zwe-toggle-size`         | Height of the switch. The width follows it.                                      |
+| Name                        | Description                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--zwe-toggle-active-color` | Color of the track while it is on, a hovered border and the keyboard focus ring.                     |
+| `--zwe-toggle-border-color` | Color of the border and the thumb while it is off.                                                   |
+| `--zwe-toggle-mark-color`   | Color of the thumb while it is on.                                                                   |
+| `--zwe-toggle-size`         | Height of the switch. The width follows it. `1.25rem` by default, and `1rem` in the `small` variant. |
 
 
 ----------------------------------------------

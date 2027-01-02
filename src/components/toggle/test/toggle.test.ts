@@ -41,6 +41,7 @@ describe('markup', () => {
       'disabled and required',
       '<zwe-toggle label="News" is-disabled is-required></zwe-toggle>',
     ],
+    ['small', '<zwe-toggle label="News" variant="small"></zwe-toggle>'],
     ['rich label', '<zwe-toggle>News <small>daily</small></zwe-toggle>'],
   ])('matches the snapshot: %s', async (_name, html) => {
     const { toggle } = await mount(html);
@@ -186,6 +187,32 @@ describe('style', () => {
     toggle.isChecked = true;
     await settle();
     expect(left(thumb) - left(input)).toBeCloseTo(on);
+  });
+
+  it('has a smaller switch with the small variant, in the middle of the same label', async () => {
+    const { toggle, input } = await mount(
+      '<div style="font: 16px sans-serif"><zwe-toggle label="News"></zwe-toggle></div>',
+    );
+    const label = toggle.shadowRoot!.querySelector('.label')!;
+
+    const middle = (element: Element) => {
+      const { top, height } = element.getBoundingClientRect();
+
+      return top + height / 2;
+    };
+
+    const { offsetHeight } = toggle;
+    expect(input.offsetHeight).toBe(20);
+    expect(input.offsetWidth).toBe(36);
+    toggle.variant = 'small';
+    await settle();
+    expect(input.offsetHeight).toBe(16);
+    expect(input.offsetWidth).toBe(29);
+    expect(getComputedStyle(label).fontSize).toBe('16px');
+    expect(toggle.offsetHeight).toBe(offsetHeight);
+    expect(middle(input)).toBeCloseTo(middle(label), 0);
+    toggle.style.setProperty('--zwe-toggle-size', '30px');
+    expect(input.offsetHeight).toBe(30);
   });
 
   it('puts the label before or after the switch', async () => {
