@@ -76,6 +76,15 @@ export default {
 </zwe-resizable-panels>`,
     },
     {
+      title: 'With the keyboard',
+      text: 'By default, people move the dividers with a mouse or touch, and the keyboard skips them. With `has-keyboard-resizing`, Tab also reaches the dividers, and the arrow keys move them. People who can’t use a mouse or touch need this to resize. Keep it off if the app uses the arrow keys for something else, such as the next slide.',
+      html: `
+<zwe-resizable-panels has-keyboard-resizing stack-below="300" style="height: 160px; --zwe-resizable-panels-padding: 12px">
+  <zwe-resizable-panel label="Notes">Press Tab to get to the divider.</zwe-resizable-panel>
+  <zwe-resizable-panel label="Tasks">Then press an arrow key.</zwe-resizable-panel>
+</zwe-resizable-panels>`,
+    },
+    {
       title: 'Hide a panel',
       text: 'Set `hidden` on a panel, for example with a toggle. Its divider goes too, and the others take its room.',
       html: `
@@ -182,7 +191,7 @@ export default {
   keyboard: [
     [
       'Tab',
-      'Moves to the content of a panel, and then to the divider after it',
+      'Moves to the content of a panel. With has-keyboard-resizing, also to the divider after it, for the keys below',
     ],
     ['Left arrow, Right arrow', 'Moves the divider between two columns'],
     ['Up arrow, Down arrow', 'Moves the divider between two rows'],
@@ -190,10 +199,11 @@ export default {
   ],
 
   accessibility: [
-    'Set a `label` on each panel. Screen readers call the divider after it “Resize Folders”, for example, and say where it is in percent.',
+    'People who can’t use a mouse or touch can only resize with `has-keyboard-resizing`. It is off by default, and a divider is only a line for screen readers then.',
+    'With `has-keyboard-resizing`, set a `label` on each panel. Screen readers call the divider after it “Resize Folders”, for example, and say where it is in percent.',
     'The area to grab is wider than the divider looks, and wider still on touch screens.',
     'When the panels are stacked, the dividers are only lines, and the keyboard skips them.',
     'In right-to-left text, the first panel is on the right, and the arrow keys follow.',
-    'A double-click on a divider brings back the first sizes. With the keyboard, people move it back with the arrow keys.',
+    'A double-click on a divider brings back the first sizes. With `has-keyboard-resizing`, people move it back with the arrow keys.',
   ],
 };

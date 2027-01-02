@@ -806,7 +806,7 @@ Change the colors of a type with `--zwe-pill-success-color` and `--zwe-pill-succ
 
 ## Resizable panels
 
-Two or more panels with dividers between them, which people move with a mouse, a finger or the keyboard:
+Two or more panels with dividers between them, which people move with a mouse or a finger, and with the keyboard if you turn that on:
 
 ```html
 <zwe-resizable-panels>
@@ -819,6 +819,8 @@ Two or more panels with dividers between them, which people move with a mouse, a
 The element is as high as what it is in, and each panel scrolls by itself. With `orientation="column"`, the panels are below each other. The element then needs a height, such as one you set in CSS. Make it clearly more than the smallest sizes together, or there is nothing to resize. For both directions at once, put one element inside a panel of another.
 
 **Sizes:** `size` is where a panel starts. A percentage follows the room, and any other CSS size, such as `240px` or `20rem`, stays the same when the window changes. A number without a unit is in pixels. Percentages are shares of what those fixed panels leave. Panels without a `size` share the rest. If all panels are fixed, the last one fills the room anyway. `min-size` (`5rem` by default) and `max-size` are the limits, and their percentages are of the whole element. When a panel can't get any smaller, the divider pushes the one behind it.
+
+**Room between panels:** the background of a panel reaches the line, and people can also grab the divider a little next to it. Use `--zwe-resizable-panels-padding` for space around the content, and `--zwe-resizable-panels-divider-size`, such as `16px`, for room between the panels.
 
 **Narrow screens:** when the element is narrower than `stack-below` (480 pixels), or when the smallest sizes don't fit, the panels of a row are stacked at their own height, and can't be resized. What counts is the width of the element, not the one of the screen. `stack-below="0"` only looks at the smallest sizes.
 
@@ -836,7 +838,15 @@ load()?.forEach((size, index) => {
 
 A double-click on a divider brings back the sizes that you set. From code, you can add and remove panels at any time, or hide one with the `hidden` attribute, for example with a button. Its divider goes too, and the others take its room.
 
-Give each panel a `label`, because screen readers call the divider after it "Resize Folders", for example. Translate that with `divider-label="Breedte van {label}"`.
+**Keyboard:** by default, the keyboard skips the dividers, so they never use a key that your app needs. People who can't use a mouse or touch can't resize the panels then. With `has-keyboard-resizing`, Tab also reaches the dividers, and the arrow keys, Home and End move them:
+
+```html
+<zwe-resizable-panels has-keyboard-resizing>…</zwe-resizable-panels>
+```
+
+Those keys still reach your own key handlers. If your app also uses them, ignore the ones that come from a `zwe-resizable-panel`.
+
+With `has-keyboard-resizing`, give each panel a `label`, because screen readers call the divider after it "Resize Folders", for example. Translate that with `divider-label="Breedte van {label}"`. Without it, a divider is only a line for them.
 
 ## Icons
 

@@ -1,5 +1,5 @@
 /**
- * @prop --zwe-resizable-panels-divider-size: Room between two panels, which the divider is in the middle of.
+ * @prop --zwe-resizable-panels-divider-size: Room between two panels, with the line in the middle. By default, only the line itself, so that the backgrounds of the panels reach it.
  * @prop --zwe-resizable-panels-divider-color: Color of the line between two panels.
  * @prop --zwe-resizable-panels-handle-color: Color of the handle on that line.
  * @prop --zwe-resizable-panels-active-color: Color of the line and the handle while hovered or dragged.
@@ -21,7 +21,7 @@
 
 .panels {
   // The panels use these. They inherit them from here, because they are in the slot.
-  --divider-size: var(--zwe-resizable-panels-divider-size, #{tokens.space(2)});
+  --divider-size: var(--zwe-resizable-panels-divider-size, var(--line-size));
   --divider-color: var(
     --zwe-resizable-panels-divider-color,
     #{tokens.$color-border}

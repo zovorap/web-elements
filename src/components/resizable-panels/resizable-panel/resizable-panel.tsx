@@ -53,6 +53,9 @@ export class ZweResizablePanel {
   @Prop() hasDivider = false;
 
   /** @internal Set by the parent. */
+  @Prop() hasKeyboardResizing = false;
+
+  /** @internal Set by the parent. */
   @Prop() dividerLabel = '';
 
   /** @internal Set by the parent. */
@@ -94,6 +97,8 @@ export class ZweResizablePanel {
 
   private renderDivider() {
     const isColumn = this.orientation === 'column' || this.isStacked;
+    // Otherwise it is only a line for screen readers, because they can't move it.
+    const isOperable = this.hasKeyboardResizing && !this.isStacked;
 
     return (
       // biome-ignore lint/a11y/useSemanticElements: an <hr> can't have a handle inside
@@ -105,13 +110,13 @@ export class ZweResizablePanel {
           '--fixed': this.isStacked,
         }}
         role="separator"
-        tabindex={this.isStacked ? undefined : 0}
+        tabindex={isOperable ? 0 : undefined}
         aria-orientation={isColumn ? 'horizontal' : 'vertical'}
-        aria-label={this.dividerLabel.trim() || undefined}
-        aria-controls={this.isStacked ? undefined : 'content'}
-        aria-valuenow={this.isStacked ? undefined : this.dividerNow}
-        aria-valuemin={this.isStacked ? undefined : this.dividerMin}
-        aria-valuemax={this.isStacked ? undefined : this.dividerMax}
+        aria-label={(isOperable && this.dividerLabel.trim()) || undefined}
+        aria-controls={isOperable ? 'content' : undefined}
+        aria-valuenow={isOperable ? this.dividerNow : undefined}
+        aria-valuemin={isOperable ? this.dividerMin : undefined}
+        aria-valuemax={isOperable ? this.dividerMax : undefined}
       >
         <span part="handle" class="handle"></span>
       </div>
