@@ -58,6 +58,8 @@ $button-radius: var(--zwe-radius, 0.25rem);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
+  // Only as wide as its content, because a click anywhere on it changes the choice.
+  inline-size: fit-content;
   padding-block: tokens.space(0.5);
   cursor: pointer;
 
@@ -147,6 +149,8 @@ $button-radius: var(--zwe-radius, 0.25rem);
 @mixin label-start {
   .choice.--label-start {
     grid-template-columns: minmax(0, 1fr) auto;
+    // As wide as the element, so that boxes below each other line up at the end.
+    inline-size: auto;
 
     .control {
       order: 1;
@@ -192,6 +196,7 @@ $button-radius: var(--zwe-radius, 0.25rem);
     display: flex;
     align-items: center;
     justify-content: center;
+    inline-size: auto;
     block-size: 100%;
     // As large as .zwe-button.
     padding: tokens.space(3) tokens.space(4);

@@ -2,6 +2,12 @@
 
 What changes for apps that use `@zovorap/web-elements`, newest version first. Until the first full version, a beta can contain breaking changes.
 
+## Unreleased
+
+### Fixed
+
+- **Toggles and checkboxes:** a click on the empty space after the label no longer changes them. With `label-position="start"`, the whole row still reacts.
+
 ## 0.1.0-beta.24 (2027-01-02)
 
 ### Added

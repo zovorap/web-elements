@@ -86,6 +86,30 @@ describe('switching', () => {
   });
 });
 
+describe('the empty space next to the label', () => {
+  const mountWide = (attributes = '') =>
+    mount(
+      `<div style="inline-size: 400px"><zwe-toggle label="News" style="inline-size: 100%" ${attributes}></zwe-toggle></div>`,
+    );
+
+  it('does nothing on a click', async () => {
+    const { toggle } = await mountWide();
+    await userEvent.click(toggle, { position: { x: 250, y: 12 } });
+    expect(toggle.isChecked).toBe(false);
+    await userEvent.click(toggle, { position: { x: 50, y: 12 } });
+    expect(toggle.isChecked).toBe(true);
+  });
+
+  it('belongs to the row when the label comes first', async () => {
+    const { toggle, input } = await mountWide('label-position="start"');
+    expect(input.getBoundingClientRect().right).toBeCloseTo(
+      toggle.getBoundingClientRect().right,
+    );
+    await userEvent.click(toggle, { position: { x: 250, y: 12 } });
+    expect(toggle.isChecked).toBe(true);
+  });
+});
+
 describe('tab order', () => {
   it.each([
     ['', ['before', 'x', 'after']],

@@ -122,6 +122,30 @@ describe('checking', () => {
   });
 });
 
+describe('the empty space next to the label', () => {
+  const mountWide = (attributes = '') =>
+    mount(
+      `<div style="inline-size: 400px"><zwe-checkbox label="News" style="inline-size: 100%" ${attributes}></zwe-checkbox></div>`,
+    );
+
+  it('does nothing on a click', async () => {
+    const { checkbox } = await mountWide();
+    await userEvent.click(checkbox, { position: { x: 250, y: 12 } });
+    expect(checkbox.isChecked).toBe(false);
+    await userEvent.click(checkbox, { position: { x: 50, y: 12 } });
+    expect(checkbox.isChecked).toBe(true);
+  });
+
+  it('belongs to the row when the label comes first', async () => {
+    const { checkbox, input } = await mountWide('label-position="start"');
+    expect(input.getBoundingClientRect().right).toBeCloseTo(
+      checkbox.getBoundingClientRect().right,
+    );
+    await userEvent.click(checkbox, { position: { x: 250, y: 12 } });
+    expect(checkbox.isChecked).toBe(true);
+  });
+});
+
 describe('tab order', () => {
   it.each([
     ['', ['before', 'x', 'after']],
