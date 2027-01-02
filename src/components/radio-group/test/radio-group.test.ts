@@ -70,6 +70,17 @@ describe('choosing', () => {
     expect(log.mock.calls).toEqual([['l']]);
   });
 
+  it('chooses with a click anywhere on a button', async () => {
+    await mount('variant="buttons" orientation="column"');
+    const { width, height } = radio('m').getBoundingClientRect();
+    const surface = radio('m').shadowRoot!.querySelector('.choice')!;
+    expect(surface.getBoundingClientRect().width).toBeCloseTo(width);
+    await userEvent.click(radio('m'), {
+      position: { x: width - 4, y: height - 4 },
+    });
+    expect(group().value).toBe('m');
+  });
+
   it('does nothing for disabled options', async () => {
     await mount();
     radio('s').isDisabled = true;
