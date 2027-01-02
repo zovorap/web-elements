@@ -4,6 +4,8 @@ What changes for apps that use `@zovorap/web-elements`, newest version first. Un
 
 ## Unreleased
 
+## 0.1.0-beta.22 (2027-01-02)
+
 ### Added
 
 - **Getting started** explains which stylesheet you need, and how to load it.
