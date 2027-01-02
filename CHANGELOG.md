@@ -4,6 +4,11 @@ What changes for apps that use `@zovorap/web-elements`, newest version first. Un
 
 ## Unreleased
 
+### Changed
+
+- **Getting started** has one complete section for JavaScript and one for styling, which also explains how to use your own colors in light and dark.
+- **Demo page:** a new page shows all colors of the library, and the reference of each element shows the default of each CSS variable: its color in light and dark, or its value.
+
 ## 0.1.0-beta.22 (2027-01-02)
 
 ### Added

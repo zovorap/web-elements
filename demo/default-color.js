@@ -18,9 +18,19 @@ function isInUse({ shadowRoot }, { selectorText }) {
   );
 }
 
-/** What a rule uses when a CSS variable is not set: the second part of `var(--name, …)`. */
-function fallbackIn({ style }, name) {
-  const css = style.cssText;
+/** Where the bracket is that closes the one before `from`. */
+function closingBracket(css, from) {
+  let end = from;
+
+  for (let depth = 1; depth > 0; end++) {
+    depth += { '(': 1, ')': -1 }[css[end]] ?? 0;
+  }
+
+  return end - 1;
+}
+
+/** What a piece of CSS uses when a CSS variable is not set: the second part of `var(--name, …)`. */
+export function fallbackIn(css, name) {
   const [start] = css.match(new RegExp(`var\\(\\s*${name}\\s*,`)) ?? [];
 
   if (!start) {
@@ -28,14 +38,8 @@ function fallbackIn({ style }, name) {
   }
 
   const from = css.indexOf(start) + start.length;
-  let end = from;
 
-  // The value ends at the bracket that closes var().
-  for (let depth = 1; depth > 0; end++) {
-    depth += { '(': 1, ')': -1 }[css[end]] ?? 0;
-  }
-
-  return css.slice(from, end - 1).trim();
+  return css.slice(from, closingBracket(css, from)).trim();
 }
 
 /** Red, green and blue from 0 to 255, and the opacity from 0 to 1. */
@@ -53,37 +57,23 @@ const hex = rgb =>
   `#${rgb.map(channel => Math.round(channel).toString(16).padStart(2, '0')).join('')}`;
 
 /**
- * The color that an element uses while its CSS variable `name` is not set, as `#rrggbb`, with the opacity in percent.
- * Comes from the element's own styles, so it follows the theme and never differs from the real one.
+ * A CSS color as `#rrggbb`, with the opacity in percent. The browser works it out in `place`, so it can use the
+ * variables that are set there. `variables` has more of them, as pairs of a name and a value.
  */
-export function defaultColor(element, name) {
-  const rules = element?.shadowRoot
-    ? rulesOf(element).filter(rule => fallbackIn(rule, name))
-    : [];
-
-  // A message that isn't there and a hovered heading have no element now, but their rule still tells the color.
-  const rule = rules.findLast(each => isInUse(element, each)) ?? rules[0];
-
-  if (!rule) {
-    return undefined;
-  }
-
-  // The browser works out the color, in the place where the element would.
+export function colorIn(place, color, variables = []) {
   const probe = document.createElement('span');
 
-  for (const property of rule.style) {
-    if (property.startsWith('--')) {
-      probe.style.setProperty(property, rule.style.getPropertyValue(property));
-    }
+  for (const [name, value] of variables) {
+    probe.style.setProperty(name, value);
   }
 
   probe.style.display = 'none';
-  probe.style.color = fallbackIn(rule, name);
+  probe.style.color = color;
   probe.style.backgroundColor = 'var(--zwe-color-background, Canvas)';
-  element.shadowRoot.append(probe);
-  const { color, backgroundColor } = getComputedStyle(probe);
-  const { rgb, opacity } = channels(color);
-  const page = channels(backgroundColor).rgb;
+  place.append(probe);
+  const style = getComputedStyle(probe);
+  const { rgb, opacity } = channels(style.color);
+  const page = channels(style.backgroundColor).rgb;
   probe.remove();
 
   return {
@@ -94,4 +84,79 @@ export function defaultColor(element, name) {
       rgb.map((channel, i) => channel * opacity + page[i] * (1 - opacity)),
     ),
   };
+}
+
+/** The rule that sets what an element uses while its CSS variable `name` is not set. */
+function ruleFor(element, name) {
+  const rules = element?.shadowRoot
+    ? rulesOf(element).filter(
+        ({ style }) => fallbackIn(style.cssText, name) !== undefined,
+      )
+    : [];
+
+  // A message that isn't there and a hovered heading have no element now, but their rule still tells the value.
+  return rules.findLast(each => isInUse(element, each)) ?? rules[0];
+}
+
+/**
+ * The value that an element uses while its CSS variable `name` is not set, such as `0.75rem`. For variables that hold
+ * no color. Comes from the element's own styles, like `defaultColor`.
+ */
+export function defaultValue(element, name) {
+  const rule = ruleFor(element, name);
+
+  if (!rule) {
+    return undefined;
+  }
+
+  const place = rule.selectorText.includes(':host')
+    ? element
+    : (element.shadowRoot.querySelector(rule.selectorText) ?? element);
+  const style = getComputedStyle(place);
+  let value = fallbackIn(rule.style.cssText, name);
+
+  // Puts in the values of other variables, also of the ones in their own fallback.
+  for (
+    let start = value.indexOf('var(');
+    start >= 0;
+    start = value.indexOf('var(')
+  ) {
+    const end = closingBracket(value, start + 'var('.length);
+    const [other] = value.slice(start).match(/--[\w-]+/);
+
+    value =
+      value.slice(0, start) +
+      (style.getPropertyValue(other).trim() || fallbackIn(value, other)) +
+      value.slice(end + 1);
+  }
+
+  if (!value.includes('calc(')) {
+    return value;
+  }
+
+  // The browser does the sum, and keeps the unit.
+  const probe = document.createElement('span');
+  probe.style.width = value;
+
+  return probe.style.width.replace(/^calc\((.*)\)$/, '$1');
+}
+
+/**
+ * The color that an element uses while its CSS variable `name` is not set, as in `colorIn`.
+ * Comes from the element's own styles, so it follows the theme and never differs from the real one.
+ */
+export function defaultColor(element, name) {
+  const rule = ruleFor(element, name);
+
+  if (!rule) {
+    return undefined;
+  }
+
+  return colorIn(
+    element.shadowRoot,
+    fallbackIn(rule.style.cssText, name),
+    [...rule.style]
+      .filter(property => property.startsWith('--'))
+      .map(property => [property, rule.style.getPropertyValue(property)]),
+  );
 }
