@@ -32,6 +32,8 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     env:
       TYPE: ${{ inputs.type }}
       STEP: ${{ inputs.step }}
@@ -60,7 +62,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run lint
+      # Also turns "Unreleased" in CHANGELOG.md into this version (the script "version" in package.json), in the same commit.
       - name: Set the version
+        id: version
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -72,6 +76,8 @@ jobs:
           else
             npm version "pre$STEP" --preid beta
           fi
+
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       # Builds and tests first (prepublishOnly). If that fails, nothing is published or pushed.
       - name: Publish to npm
         run: |
@@ -81,13 +87,53 @@ jobs:
             npm publish --tag beta
           fi
       - name: Save the version to main
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          git push origin "v$(node -p "require('./package.json').version")"
-          # The rebase is for commits that were pushed to main during the release.
-          git pull --rebase --autostash origin main
+          git push origin "v$VERSION"
+
+          git fetch origin main
+          if ! git diff --quiet HEAD^ FETCH_HEAD -- CHANGELOG.md; then
+            echo "::warning::CHANGELOG.md changed on main during the release. Check that the new lines are still there, under Unreleased."
+          fi
+
+          # The rebase is for commits that were pushed to main during the release. The package is already on npm,
+          # so a conflict must not stop this: the released text wins.
+          git pull --rebase --autostash -X theirs origin main
           git push origin HEAD:main
       # The demo is deployed only when it is started, so a push to main doesn't update it.
       - name: Update the demo page
         run: gh workflow run deploy-demo.yml --ref main
         env:
+          GH_TOKEN: ${{ github.token }}
+
+  # A job of its own, so that only this part may write to the repository with the workflow's token.
+  # If it fails, the package is already on npm: choose "Re-run failed jobs", and not a new release.
+  github-release:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: v${{ needs.release.outputs.version }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Publish the changes on GitHub
+        run: |
+          node scripts/release-changelog.mjs notes > "$RUNNER_TEMP/notes.md"
+
+          if [ "$TYPE" = full ]; then
+            FLAG=--latest
+          else
+            FLAG=--prerelease
+          fi
+
+          gh release create "v$VERSION" "$FLAG" --verify-tag --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          TYPE: ${{ inputs.type }}
+          VERSION: ${{ needs.release.outputs.version }}
           GH_TOKEN: ${{ github.token }}

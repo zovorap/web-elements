@@ -4,7 +4,7 @@
 
 Library of web elements. They are accessible custom elements built with [Stencil](https://stenciljs.com), so they work with or without a framework.
 
-Try them on the [demo page](https://webelements.web.app).
+Try them on the [demo page](https://webelements.web.app). The [changelog](https://github.com/zovorap/web-elements/blob/main/CHANGELOG.md) says what is new in each version.
 
 | Element          | Tags                                          |
 | ---------------- | --------------------------------------------- |
@@ -928,6 +928,12 @@ To add an icon, add its name and path to `src/constants/icon.const.ts`. The comm
 
 To add an element, create it in `src/components`, with its child components nested in the same folder. A component that also works without the other, such as a checkbox, gets its own folder. Then add a file for it in `demo/elements` and list that file in `demo/elements/index.js`. The demo's options and reference tables come from the comments in the element's source.
 
+## Changelog
+
+Each pull request that changes something for apps adds a line to "Unreleased" in `CHANGELOG.md`, below `### Breaking changes`, `### Added`, `### Changed` or `### Fixed`. Write it for people who use the library: what is different, and what they have to change. Leave out what only matters in this repository, such as tests.
+
+The release turns "Unreleased" into the new version. A full version also takes in the entries of its betas, and their own sections go away. They stay on [GitHub releases](https://github.com/zovorap/web-elements/releases). Read "Unreleased" and the betas once before a full release, and leave out what only mattered between two betas.
+
 ## Release
 
 Merge your changes into `main`, then open [Release](https://github.com/zovorap/web-elements/actions/workflows/release.yml) on GitHub and choose "Run workflow":
@@ -940,3 +946,5 @@ Merge your changes into `main`, then open [Release](https://github.com/zovorap/w
 Keep the step on `patch` to continue or finish the current beta. Choose `minor` or `major` to start a bigger version, such as `0.2.0-beta.0`.
 
 The workflow lints, builds and tests the package, publishes it, and updates the demo page. If a check fails, nothing is published. It saves the new version to `main` as a commit with a tag, so run `git pull` afterwards. For that it needs a deploy key with write access, stored as the repository secret `RELEASE_DEPLOY_KEY`, and "Deploy keys" on the bypass list of the ruleset for `main`.
+
+It also puts the entries from `CHANGELOG.md` on a GitHub release. If "Unreleased" is empty, the release goes on, says that no changes are listed and shows a warning. Don't merge anything while it runs, because a new line in the changelog could end up in the wrong version.
