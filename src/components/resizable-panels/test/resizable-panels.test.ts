@@ -414,6 +414,72 @@ describe('the focus', () => {
   });
 });
 
+describe('the line', () => {
+  it.each([
+    ['in a row', ''],
+    ['in a column', 'orientation="column"'],
+    ['in right-to-left text', 'dir="rtl"'],
+    ['while stacked', 'stack-below="900"'],
+  ])('touches the panels on both sides, %s', async (_, attributes) => {
+    const { box, panels, divider } = await mount(THREE, attributes);
+    box.style.removeProperty('--zwe-resizable-panels-divider-size');
+    await settle();
+    const [before, after] = panels().map(panel =>
+      panel.shadowRoot!.querySelector('.content')!.getBoundingClientRect(),
+    );
+    const line = divider(0).getBoundingClientRect();
+    const isRow = line.height > line.width;
+    const isReversed = attributes.includes('rtl');
+    const [first, second] = isReversed ? [after, before] : [before, after];
+
+    const [thickness, start, end] = isRow
+      ? [line.width, line.left - first.right, second.left - line.right]
+      : [line.height, line.top - first.bottom, second.top - line.bottom];
+
+    expect(thickness * devicePixelRatio).toBeCloseTo(
+      Math.round(devicePixelRatio),
+      1,
+    );
+    expect(start).toBeCloseTo(0, 1);
+    expect(end).toBeCloseTo(0, 1);
+  });
+
+  it.each([
+    ['in a row', ''],
+    ['in a column', 'orientation="column"'],
+    ['in right-to-left text', 'dir="rtl"'],
+  ])(
+    'can be grabbed next to it, and leaves room for a scrollbar, %s',
+    async (_, attributes) => {
+      const { box, divider, panels } = await mount(THREE, attributes);
+      box.style.removeProperty('--zwe-resizable-panels-divider-size');
+      await settle();
+      // Nothing is found outside the visible part of the page.
+      divider(0).scrollIntoView({ block: 'center', inline: 'center' });
+      const line = divider(0).getBoundingClientRect();
+
+      // Negative is on the side of the panel before the line, where its scrollbar is.
+      const isDividerAt = (distance: number) => {
+        const isAfter = distance > 0;
+        const way = attributes.includes('rtl') ? -1 : 1;
+        const edge = isAfter === way > 0 ? line.right : line.left;
+
+        const [x, y] = attributes.includes('column')
+          ? [
+              line.left + line.width / 2,
+              (isAfter ? line.bottom : line.top) + distance,
+            ]
+          : [edge + way * distance, line.top + 20];
+
+        return panels()[0].shadowRoot!.elementFromPoint(x, y) === divider(0);
+      };
+
+      expect([-3, 7].map(isDividerAt)).toEqual([true, true]);
+      expect([-5, 9].map(isDividerAt)).toEqual([false, false]);
+    },
+  );
+});
+
 describe('the handle', () => {
   it.each(['row', 'column'])(
     'is in the middle of the line at every position, in a %s',

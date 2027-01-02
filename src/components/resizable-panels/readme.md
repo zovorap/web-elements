@@ -36,14 +36,14 @@ When there is too little room, the panels are below each other at their own heig
 
 ## CSS Custom Properties
 
-| Name                                   | Description                                                     |
-| -------------------------------------- | --------------------------------------------------------------- |
-| `--zwe-resizable-panels-active-color`  | Color of the line and the handle while hovered or dragged.      |
-| `--zwe-resizable-panels-divider-color` | Color of the line between two panels.                           |
-| `--zwe-resizable-panels-divider-size`  | Room between two panels, which the divider is in the middle of. |
-| `--zwe-resizable-panels-focus-color`   | Color of the keyboard focus ring around the handle.             |
-| `--zwe-resizable-panels-handle-color`  | Color of the handle on that line.                               |
-| `--zwe-resizable-panels-padding`       | Space around the content of each panel, `0` by default.         |
+| Name                                   | Description                                                                                                                             |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `--zwe-resizable-panels-active-color`  | Color of the line and the handle while hovered or dragged.                                                                              |
+| `--zwe-resizable-panels-divider-color` | Color of the line between two panels.                                                                                                   |
+| `--zwe-resizable-panels-divider-size`  | Room between two panels, with the line in the middle. By default, only the line itself, so that the backgrounds of the panels reach it. |
+| `--zwe-resizable-panels-focus-color`   | Color of the keyboard focus ring around the handle.                                                                                     |
+| `--zwe-resizable-panels-handle-color`  | Color of the handle on that line.                                                                                                       |
+| `--zwe-resizable-panels-padding`       | Space around the content of each panel, `0` by default.                                                                                 |
 
 
 ----------------------------------------------

@@ -9,7 +9,7 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 60));
 
 async function mount(attributes = '', content = 'Text') {
   root.innerHTML = `
-    <zwe-resizable-panels style="inline-size: 608px; block-size: 200px">
+    <zwe-resizable-panels style="inline-size: 601px; block-size: 200px">
       <zwe-resizable-panel label="First" ${attributes}>${content}</zwe-resizable-panel>
       <zwe-resizable-panel>Other</zwe-resizable-panel>
     </zwe-resizable-panels>`;
@@ -38,7 +38,7 @@ describe('content', () => {
       '',
       '<div style="inline-size: 900px; block-size: 900px"></div>',
     );
-    expect([panel.offsetWidth, panel.offsetHeight]).toEqual([308, 200]);
+    expect([panel.offsetWidth, panel.offsetHeight]).toEqual([301, 200]);
     expect(content.scrollHeight).toBeGreaterThan(content.clientHeight);
   });
 
@@ -57,7 +57,7 @@ describe('content', () => {
       '12px',
     );
     expect(getComputedStyle(content).padding).toBe('12px');
-    expect(panel.offsetWidth).toBe(308);
+    expect(panel.offsetWidth).toBe(301);
     panel.style.setProperty('--zwe-resizable-panels-padding', '0');
     expect(getComputedStyle(content).padding).toBe('0px');
   });

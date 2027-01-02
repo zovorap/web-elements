@@ -820,6 +820,8 @@ The element is as high as what it is in, and each panel scrolls by itself. With 
 
 **Sizes:** `size` is where a panel starts. A percentage follows the room, and any other CSS size, such as `240px` or `20rem`, stays the same when the window changes. A number without a unit is in pixels. Percentages are shares of what those fixed panels leave. Panels without a `size` share the rest. If all panels are fixed, the last one fills the room anyway. `min-size` (`5rem` by default) and `max-size` are the limits, and their percentages are of the whole element. When a panel can't get any smaller, the divider pushes the one behind it.
 
+**Room between panels:** the background of a panel reaches the line, and people can also grab the divider a little next to it. Use `--zwe-resizable-panels-padding` for space around the content, and `--zwe-resizable-panels-divider-size`, such as `16px`, for room between the panels.
+
 **Narrow screens:** when the element is narrower than `stack-below` (480 pixels), or when the smallest sizes don't fit, the panels of a row are stacked at their own height, and can't be resized. What counts is the width of the element, not the one of the screen. `stack-below="0"` only looks at the smallest sizes.
 
 `zweResize` fires after people resize something, and not for changes from code. `size` changes along, so you can save the sizes and set them again later:
