@@ -4,6 +4,8 @@ What changes for apps that use `@zovorap/web-elements`, newest version first. Un
 
 ## Unreleased
 
+## 0.1.0-beta.21 (2027-01-02)
+
 ### Breaking changes
 
 - **Resizable panels:** the keyboard skips the dividers by default, so that they never use a key that your app needs. To let people resize the panels with the keyboard, add `has-keyboard-resizing`.
