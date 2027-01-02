@@ -17,7 +17,7 @@ exports[`matches the snapshot > with a divider 1`] = `
     <div id="content" part="content" class="content">
       <slot></slot>
     </div>
-    <div part="divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize First" aria-controls="content" aria-valuenow="40" aria-valuemin="13" aria-valuemax="87">
+    <div part="divider" class="divider" role="separator" aria-orientation="vertical">
       <span part="handle" class="handle"></span>
     </div>
   </mock:shadow-root>

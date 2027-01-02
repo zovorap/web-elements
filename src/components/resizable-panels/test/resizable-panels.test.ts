@@ -10,6 +10,7 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 60));
 
 // With dividers of 10 pixels, three panels share 600 of these.
 const WIDTH = 620;
+const KEYBOARD = 'has-keyboard-resizing';
 const THREE = '<zwe-resizable-panel></zwe-resizable-panel>'.repeat(3);
 
 const panelsWith = (...attributes: string[]) =>
@@ -99,6 +100,11 @@ afterEach(() => root.remove());
 describe('markup', () => {
   it('matches the snapshot', async () => {
     const { el } = await mount();
+    expect(el).toMatchSnapshot();
+  });
+
+  it('matches the snapshot with the keyboard', async () => {
+    const { el } = await mount(THREE, KEYBOARD);
     expect(el).toMatchSnapshot();
   });
 
@@ -281,13 +287,13 @@ describe('the keyboard', () => {
     ['{Home}', [80, 320, 200]],
     ['{ArrowDown}', [200, 200, 200]],
   ])('moves a divider with %s', async (keys, expected) => {
-    const { divider, widths } = await mount();
+    const { divider, widths } = await mount(THREE, KEYBOARD);
     await press(divider(0), keys);
     expect(widths()).toEqual(expected);
   });
 
   it('follows right-to-left text', async () => {
-    const { divider, widths } = await mount(THREE, 'dir="rtl"');
+    const { divider, widths } = await mount(THREE, `dir="rtl" ${KEYBOARD}`);
     await press(divider(0), '{ArrowLeft}');
     expect(widths()).toEqual([216, 184, 200]);
   });
@@ -295,6 +301,7 @@ describe('the keyboard', () => {
   it('does nothing inside the content', async () => {
     const { widths } = await mount(
       '<zwe-resizable-panel><input></zwe-resizable-panel><zwe-resizable-panel></zwe-resizable-panel>',
+      KEYBOARD,
     );
     const before = widths();
     root.querySelector('input')!.focus();
@@ -306,6 +313,7 @@ describe('the keyboard', () => {
   it('reaches each divider after the content before it', async () => {
     const { el } = await mount(
       '<zwe-resizable-panel><button>A</button></zwe-resizable-panel><zwe-resizable-panel><button>B</button></zwe-resizable-panel>',
+      KEYBOARD,
     );
     const order: string[] = [];
     el.querySelector('button')!.focus();
@@ -320,6 +328,40 @@ describe('the keyboard', () => {
 
     expect(order).toEqual(['A', 'divider', 'B']);
   });
+
+  it('skips the dividers by default', async () => {
+    const { divider, widths } = await mount(
+      '<zwe-resizable-panel><button>A</button></zwe-resizable-panel><zwe-resizable-panel><button>B</button></zwe-resizable-panel>',
+    );
+    const before = widths();
+    const [first, second] = root.querySelectorAll('button');
+    first.focus();
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement).toBe(second);
+    divider(0).dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        bubbles: true,
+        composed: true,
+      }),
+    );
+    await settle();
+    expect(widths()).toEqual(before);
+  });
+
+  it('can be turned on and off later', async () => {
+    const { el, divider, widths } = await mount();
+    el.hasKeyboardResizing = true;
+    await settle();
+    await press(divider(0), '{ArrowRight}');
+    expect(widths()).toEqual([216, 184, 200]);
+    el.hasKeyboardResizing = false;
+    await settle();
+    await userEvent.keyboard('{ArrowRight}');
+    await settle();
+    expect(divider(0).hasAttribute('tabindex')).toBe(false);
+    expect(widths()).toEqual([216, 184, 200]);
+  });
 });
 
 describe('the focus', () => {
@@ -328,7 +370,7 @@ describe('the focus', () => {
   it.each(['click', 'dblClick', 'dragAndDrop'] as const)(
     'stays where it was after: %s',
     async action => {
-      const { divider, widths, panels } = await mount(INPUT_BEFORE);
+      const { divider, widths, panels } = await mount(INPUT_BEFORE, KEYBOARD);
       const input = root.querySelector('input')!;
       input.focus();
 
@@ -350,19 +392,19 @@ describe('the focus', () => {
   );
 
   it('does not go to a divider when nothing had it', async () => {
-    const { divider } = await mount();
+    const { divider } = await mount(THREE, KEYBOARD);
     await userEvent.click(divider(0));
     expect(document.activeElement).toBe(document.body);
   });
 
   it('still goes to the content that people click', async () => {
-    await mount(INPUT_BEFORE);
+    await mount(INPUT_BEFORE, KEYBOARD);
     await userEvent.click(root.querySelector('input')!);
     expect(document.activeElement).toBe(root.querySelector('input'));
   });
 
   it('stays on a divider that people reached with the keyboard', async () => {
-    const { divider, widths } = await mount(INPUT_BEFORE);
+    const { divider, widths } = await mount(INPUT_BEFORE, KEYBOARD);
     root.querySelector('input')!.focus();
     await userEvent.keyboard('{Tab}');
     await userEvent.click(divider(0));
@@ -414,7 +456,10 @@ describe('the handle', () => {
 
 describe('screen readers', () => {
   it('get the name of a divider and where it is', async () => {
-    const { divider } = await mount(panelsWith('label="Folders"', '', ''));
+    const { divider } = await mount(
+      panelsWith('label="Folders"', '', ''),
+      KEYBOARD,
+    );
     const read = () =>
       ['label', 'orientation', 'valuenow', 'valuemin', 'valuemax'].map(name =>
         divider(0).getAttribute(`aria-${name}`),
@@ -423,6 +468,16 @@ describe('screen readers', () => {
     await drag(divider(0), 60);
     expect(read()[2]).toBe('43');
     expect(divider(1).getAttribute('aria-label')).toBe('Resize');
+  });
+
+  it('only get a line when the keyboard can not move it', async () => {
+    const { divider } = await mount(panelsWith('label="Folders"', '', ''));
+    expect(divider(0).getAttributeNames().sort()).toEqual([
+      'aria-orientation',
+      'class',
+      'part',
+      'role',
+    ]);
   });
 });
 
@@ -443,7 +498,7 @@ describe('too little room', () => {
   });
 
   it('can not be resized while stacked, and comes back with its sizes', async () => {
-    const { box, divider, widths, log } = await mount();
+    const { box, divider, widths, log } = await mount(THREE, KEYBOARD);
     await drag(divider(0), 60);
     box.style.inlineSize = '300px';
     await settle();
@@ -456,7 +511,11 @@ describe('too little room', () => {
   });
 
   it('never stacks a column', async () => {
-    const { divider } = await mount(THREE, 'orientation="column"', 200);
+    const { divider } = await mount(
+      THREE,
+      `orientation="column" ${KEYBOARD}`,
+      200,
+    );
     expect(divider(0).tabIndex).toBe(0);
   });
 });
@@ -484,7 +543,7 @@ describe('changes from code', () => {
   });
 
   it('still works after moving to another place', async () => {
-    const { el, box, divider, widths } = await mount();
+    const { el, box, divider, widths } = await mount(THREE, KEYBOARD);
     el.remove();
     box.append(el);
     await settle();

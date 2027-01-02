@@ -54,8 +54,14 @@ export class ZweResizablePanels {
   /** Stacks the panels of a row when the element is narrower than this many pixels. With 0, only when their smallest sizes don't fit. */
   @Prop() stackBelow = 480;
 
-  /** What screen readers call a divider. `{label}` is the `label` of the panel before it. */
+  /** What screen readers call a divider with `hasKeyboardResizing`. `{label}` is the `label` of the panel before it. */
   @Prop() dividerLabel = 'Resize {label}';
+
+  /**
+   * Lets people also move the dividers with the keyboard: with Tab, and then the arrow keys, Home and End. Turn it on
+   * for people who can't use a mouse or touch, unless the app needs the arrow keys for something else.
+   */
+  @Prop() hasKeyboardResizing = false;
 
   @State() isStacked = false;
 
@@ -116,6 +122,7 @@ export class ZweResizablePanels {
   @Watch('orientation')
   @Watch('stackBelow')
   @Watch('dividerLabel')
+  @Watch('hasKeyboardResizing')
   update() {
     const panels = this.panels();
     const flex = resizablePanelsLayoutService.flexOf(panels.map(sizeOf));
@@ -137,6 +144,7 @@ export class ZweResizablePanels {
       panel.orientation = this.orientation;
       panel.isStacked = this.isStacked;
       panel.hasDivider = index < panels.length - 1;
+      panel.hasKeyboardResizing = this.hasKeyboardResizing;
       panel.dividerLabel = this.dividerLabel.replaceAll('{label}', label);
     }
 
@@ -228,6 +236,7 @@ export class ZweResizablePanels {
     const { divider, index } = this.dividerAt(event);
 
     if (
+      !this.hasKeyboardResizing ||
       !divider ||
       event.altKey ||
       event.ctrlKey ||

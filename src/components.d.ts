@@ -932,6 +932,10 @@ export namespace Components {
         /**
           * @default false
          */
+        "hasKeyboardResizing": boolean;
+        /**
+          * @default false
+         */
         "isStacked": boolean;
         /**
           * What the panel is, such as “Orders”. Only for the name of the divider after it, which screen readers announce.
@@ -962,10 +966,15 @@ export namespace Components {
      */
     interface ZweResizablePanels {
         /**
-          * What screen readers call a divider. `{label}` is the `label` of the panel before it.
+          * What screen readers call a divider with `hasKeyboardResizing`. `{label}` is the `label` of the panel before it.
           * @default 'Resize {label}'
          */
         "dividerLabel": string;
+        /**
+          * Lets people also move the dividers with the keyboard: with Tab, and then the arrow keys, Home and End. Turn it on for people who can't use a mouse or touch, unless the app needs the arrow keys for something else.
+          * @default false
+         */
+        "hasKeyboardResizing": boolean;
         /**
           * Whether the panels are next to each other (`row`) or below each other (`column`). A column needs a height.
           * @default 'row'
@@ -2870,6 +2879,10 @@ declare namespace LocalJSX {
         /**
           * @default false
          */
+        "hasKeyboardResizing"?: boolean;
+        /**
+          * @default false
+         */
         "isStacked"?: boolean;
         /**
           * What the panel is, such as “Orders”. Only for the name of the divider after it, which screen readers announce.
@@ -2901,10 +2914,15 @@ declare namespace LocalJSX {
      */
     interface ZweResizablePanels {
         /**
-          * What screen readers call a divider. `{label}` is the `label` of the panel before it.
+          * What screen readers call a divider with `hasKeyboardResizing`. `{label}` is the `label` of the panel before it.
           * @default 'Resize {label}'
          */
         "dividerLabel"?: string;
+        /**
+          * Lets people also move the dividers with the keyboard: with Tab, and then the arrow keys, Home and End. Turn it on for people who can't use a mouse or touch, unless the app needs the arrow keys for something else.
+          * @default false
+         */
+        "hasKeyboardResizing"?: boolean;
         /**
           * Fires after a person resizes panels, not after a change from code. While dragging, it waits until the end. It doesn't bubble.
          */
@@ -3490,6 +3508,7 @@ declare namespace LocalJSX {
         "orientation": Orientation;
         "isStacked": boolean;
         "hasDivider": boolean;
+        "hasKeyboardResizing": boolean;
         "dividerLabel": string;
         "dividerNow": number;
         "dividerMin": number;
@@ -3499,6 +3518,7 @@ declare namespace LocalJSX {
         "orientation": Orientation;
         "stackBelow": number;
         "dividerLabel": string;
+        "hasKeyboardResizing": boolean;
     }
     interface ZweSelectAttributes {
         "label": string;

@@ -806,7 +806,7 @@ Change the colors of a type with `--zwe-pill-success-color` and `--zwe-pill-succ
 
 ## Resizable panels
 
-Two or more panels with dividers between them, which people move with a mouse, a finger or the keyboard:
+Two or more panels with dividers between them, which people move with a mouse or a finger, and with the keyboard if you turn that on:
 
 ```html
 <zwe-resizable-panels>
@@ -836,7 +836,15 @@ load()?.forEach((size, index) => {
 
 A double-click on a divider brings back the sizes that you set. From code, you can add and remove panels at any time, or hide one with the `hidden` attribute, for example with a button. Its divider goes too, and the others take its room.
 
-Give each panel a `label`, because screen readers call the divider after it "Resize Folders", for example. Translate that with `divider-label="Breedte van {label}"`.
+**Keyboard:** by default, the keyboard skips the dividers, so they never use a key that your app needs. People who can't use a mouse or touch can't resize the panels then. With `has-keyboard-resizing`, Tab also reaches the dividers, and the arrow keys, Home and End move them:
+
+```html
+<zwe-resizable-panels has-keyboard-resizing>…</zwe-resizable-panels>
+```
+
+Those keys still reach your own key handlers. If your app also uses them, ignore the ones that come from a `zwe-resizable-panel`.
+
+With `has-keyboard-resizing`, give each panel a `label`, because screen readers call the divider after it "Resize Folders", for example. Translate that with `divider-label="Breedte van {label}"`. Without it, a divider is only a line for them.
 
 ## Icons
 
