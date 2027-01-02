@@ -13,7 +13,7 @@ export default {
   examples: name => [
     {
       title: 'Light, dark or automatic',
-      text: 'Load the theme once and put `data-zwe-theme` on the page. `auto` follows the system setting, and `light` and `dark` are fixed. Without the theme, elements take their colors from the text around them.',
+      text: "Load the theme once and put `data-zwe-theme` on the page. `auto` follows the system setting, and `light` and `dark` are fixed. Without a theme, elements use the text color of the page, and the browser's light or dark colors. So a dark page without a theme needs `color-scheme: dark`.",
       code: `
 import '${name}/theme.css';
 

@@ -4,6 +4,14 @@ What changes for apps that use `@zovorap/web-elements`, newest version first. Un
 
 ## Unreleased
 
+### Added
+
+- **Getting started** explains which stylesheet you need, and how to load it.
+
+### Fixed
+
+- **Styles:** `theme.css` and `app.css` can also be imported in the SCSS of a Stencil app, including ones with an older Stencil, such as 4.21: `@import "~@zovorap/web-elements/theme.css";`.
+
 ## 0.1.0-beta.21 (2027-01-02)
 
 ### Breaking changes

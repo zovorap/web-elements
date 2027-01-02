@@ -6,6 +6,7 @@ import { componentFiles } from './scripts/component-files.mjs';
 import { entry } from './scripts/entry.mjs';
 import { inlineStyles } from './scripts/inline-styles.mjs';
 import { singleModules } from './scripts/single-modules.mjs';
+import { styleFiles } from './scripts/style-files.mjs';
 
 export const config: Config = {
   namespace: 'web-elements',
@@ -34,6 +35,8 @@ export const config: Config = {
     entry,
     // Makes components/, for build tools that don't read `exports` in package.json.
     componentFiles,
+    // Makes theme.css and app.css in the root, for the same build tools.
+    styleFiles,
     { type: 'docs-readme', footer: '' },
     // Read by the demo page to build its reference tables and controls.
     { type: 'docs-json', file: 'demo/generated/docs.json' },

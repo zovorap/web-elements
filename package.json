@@ -76,12 +76,15 @@
     "components/",
     "dist/",
     "loader/",
+    "app.css",
+    "theme.css",
     "CHANGELOG.md",
     "THIRD_PARTY_LICENSES.md",
     "!dist/cjs",
     "!**/*.cjs.js"
   ],
   "sideEffects": [
+    "./*.css",
     "./components/*.js",
     "./dist/main.js",
     "./dist/components/*.js",
